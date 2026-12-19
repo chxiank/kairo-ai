@@ -1,0 +1,61 @@
+{
+  "name": "@local/kairo-ai",
+  "version": "0.2.0",
+  "author": "coxok",
+  "license": "MIT",
+  "type": "module",
+  "description": "开罗AI：像素风 AI 办公室，按多级团队树看主 agent 与子 agent 的分工、花名册和汇报链，带慢节奏的跑腿互动、气泡详情和回放。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "harness",
+    "pixel-art",
+    "multi-agent",
+    "visualization"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chxiank/kairo-ai.git"
+  },
+  "homepage": "https://github.com/chxiank/kairo-ai#readme",
+  "bugs": {
+    "url": "https://github.com/chxiank/kairo-ai/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "icon.png",
+    "README.md",
+    "preview.png",
+    "preview-hover.png"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    },
+    "manifestVersion": 1
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  }
+}

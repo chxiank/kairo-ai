@@ -1,0 +1,4 @@
+# Inserts the Kairo AI office bundle into the profile.
+- insert:
+    - id: kairo-ai
+      name: '@local/kairo-ai'
