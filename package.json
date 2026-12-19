@@ -38,7 +38,8 @@
     "icon.png",
     "README.md",
     "preview.png",
-    "preview-hover.png"
+    "preview-hover.png",
+    "screenshots.json"
   ],
   "dsh": {
     "bundle": {
