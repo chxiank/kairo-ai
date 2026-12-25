@@ -130,6 +130,102 @@ function toolGroup(name) {
   return 'other';
 }
 
+function toolMeaning(name, args, group, detail) {
+  const a = args && typeof args === 'object' ? args : {};
+  const lower = String(name || '').toLowerCase();
+  let file = baseName(a.file_path || a.filePath || a.path || a.target_file || a.filename || '');
+  const meaningPatch = typeof a.patch === 'string' ? a.patch : (typeof a.input === 'string' ? a.input : '');
+  if (!file && meaningPatch) {
+    const touched = meaningPatch.match(/\*\*\* (?:Add|Update|Delete) File: ([^\n]+)/);
+    if (touched) file = baseName(touched[1].trim());
+  }
+  const description = cleanText(a.description || a.title || a.label || '', 42);
+  const command = cleanText(a.command || a.cmd || a.script || '', 58);
+  const query = cleanText(a.queries || a.query || a.q || a.url || a.href || '', 34);
+  const pattern = cleanText(a.pattern || '', 26);
+  const target = cleanText(describeTargetFromArgs(a) || '', 26);
+  const message = cleanText(describeMessageFromArgs(a) || '', 26);
+  const prompt = cleanText(a.description || a.name || a.prompt || '', 32);
+  if (group === 'read') {
+    if (lower.includes('image') || /\.(png|jpe?g|webp|gif|bmp)$/i.test(file)) {
+      return file ? `端详「${file}」这张图，看看画面里的小细节` : '端详一张图片，看看画面里的小细节';
+    }
+    return file ? `翻开「${file}」，把有用的内容记下来` : '翻开一份资料，把有用的内容记下来';
+  }
+  if (group === 'search') {
+    if (pattern) return `在资料堆里找找「${pattern}」的线索`;
+    if (/glob|list|find_files/.test(lower)) return '清点一下文件，找出需要的那几份';
+    return '在资料堆里翻一翻，找找需要的东西';
+  }
+  if (group === 'edit') {
+    const patch = typeof a.patch === 'string' ? a.patch : (typeof a.input === 'string' ? a.input : '');
+    const added = (patch.match(/\*\*\* Add File:/g) || []).length;
+    const deleted = (patch.match(/\*\*\* Delete File:/g) || []).length;
+    if (file) {
+      if (added && !patch.match(/\*\*\* (?:Update|Delete) File:/)) return `给「${file}」落笔起草，写下一份新内容`;
+      if (deleted && !patch.match(/\*\*\* (?:Add|Update) File:/)) return `把「${file}」这件旧摆设轻轻收起来`;
+      return `给「${file}」动个小手术，把想法落成文字`;
+    }
+    if (/write|create_file/.test(lower)) return '落笔写下一份新内容，给办公室添砖加瓦';
+    if (/apply_patch/.test(lower)) return '展开一块小补丁，把细节修得更顺眼';
+    return '给手头的东西做一处精细修改';
+  }
+  if (group === 'shell') {
+    const c = command.toLowerCase();
+    if (/\b(test|vitest|jest|pytest|playwright|node\s+--test|qa[-_.])/.test(c)) return '跑一轮小测试，看看有没有藏着的小虫子';
+    if (/\bgit\b/.test(c)) return '理一理版本记录，把改动收进小账本';
+    if (/\b(install|ci|add)\b|pnpm\s+i\b|npm\s+i\b/.test(c)) return '添置一些趁手的小零件，把工具台备齐';
+    if (/\b(build|compile|tsc)\b/.test(c)) return '把零件组装起来，看看能不能顺利运转';
+    if (/\b(lint|check|typecheck)\b/.test(c)) return '拿放大镜检查一遍，看看哪里不够整齐';
+    if (description) return `动手做个小实验：${shorten(description, 34)}`;
+    if (command) return `敲一敲终端，让「${shorten(command, 32)}」帮忙干活`;
+    return '敲一敲终端，让小程序帮忙干活';
+  }
+  if (group === 'web') {
+    if (query) return `出门查一查「${query}」的新鲜资料`;
+    return '翻开网页资料，看看外面有什么新点子';
+  }
+  if (group === 'message') {
+    const who = target || '小伙伴';
+    if (message) return `给 ${who} 递张小纸条，悄悄说「${shorten(message, 24)}」`;
+    return `给 ${who} 递张小纸条，交换一下小情报`;
+  }
+  if (group === 'spawn') {
+    const helper = cleanText(a.name || a.label || '', 24) || '小伙伴';
+    return prompt ? `把「${shorten(prompt, 34)}」托付给 ${helper}，请人搭把手` : `请 ${helper} 来搭把手，一起把事情办好`;
+  }
+  if (group === 'workflow') return '把几件小活排成流水线，一步步往前推进';
+  if (group === 'skill') {
+    const skill = cleanText(a.name || a.skill || '', 24);
+    return skill ? `翻开《${skill}》秘籍，找一件趁手的办法` : '翻开秘籍，找一件趁手的办法';
+  }
+  if (group === 'plan') return '整理今日待办，把要做的事排成小队';
+  if (group === 'image') return '端详一张图片，看看画面里的小细节';
+  return detail && detail !== '…' ? `拿起趁手的小工具，处理「${shorten(detail, 36)}」` : '拿起趁手的小工具，认真琢磨一番';
+}
+
+function toolCommandText(name, args, group, detail) {
+  const a = args && typeof args === 'object' ? args : {};
+  const lower = String(name || '').toLowerCase();
+  if (group === 'shell') return cleanText(a.command || a.cmd || a.script || detail || '', 520);
+  if (group === 'edit') {
+    const patch = typeof a.patch === 'string' ? a.patch : (typeof a.input === 'string' ? a.input : '');
+    if (patch) {
+      const files = [...patch.matchAll(/\*\*\* (?:Add|Update|Delete) File: ([^\n]+)/g)].map((m) => m[1].trim());
+      return cleanText(`${name}${files.length ? ' · ' + files.join(', ') : ''}`, 520);
+    }
+    return cleanText(`${name} · ${detail}`, 520);
+  }
+  if (/web_search|web_fetch/.test(lower)) return cleanText(`${name} · ${detail}`, 520);
+  if (group === 'message') {
+    const target = describeTargetFromArgs(a);
+    const msg = describeMessageFromArgs(a);
+    return cleanText(`${name}${target ? ' → ' + target : ''}${msg ? '：' + msg : ''}`, 520);
+  }
+  if (group === 'read') return cleanText(`${name} · ${detail}`, 520);
+  return cleanText(a.command || detail || JSON.stringify(args || {}), 520);
+}
+
 function describeToolArgs(name, rawArgs) {
   const args = safeJson(rawArgs);
   const group = toolGroup(name);
@@ -179,7 +275,246 @@ function describeToolArgs(name, rawArgs) {
     if (raw && raw !== '{}' && raw !== '[]') detail = raw;
   }
   const cleanDetail = shorten(detail || '…', 260);
-  return { group, detail: cleanDetail, summary: shorten(cleanDetail, 76) };
+  const command = cleanText(toolCommandText(name, args, group, cleanDetail), 520);
+  return {
+    group,
+    detail: cleanDetail,
+    summary: shorten(cleanDetail, 76),
+    meaning: shorten(toolMeaning(name, args, group, cleanDetail), 96),
+    command,
+  };
+}
+
+function extractPlainText(content, max = 2000) {
+  if (typeof content === 'string') return multilineText(content, max);
+  let value = content;
+  if (!Array.isArray(value) && value && typeof value === 'object' && 'content' in value) value = value.content;
+  if (Array.isArray(value)) {
+    const parts = [];
+    for (const block of value) {
+      if (!block) continue;
+      if (block.type === 'text' && typeof block.text === 'string') parts.push(block.text);
+      else if (typeof block === 'string') parts.push(block);
+    }
+    return multilineText(parts.join('\n').trim(), max);
+  }
+  if (value && typeof value === 'object' && typeof value.text === 'string') return multilineText(value.text, max);
+  return '';
+}
+
+function stripAgentEnvelope(text) {
+  let out = String(text || '').replace(/\r/g, '').trim();
+  out = out.replace(/^Agent\s+[^\n:]+?\s+sent a message:\s*/i, '');
+  const cut = out.search(/\n\s*\n(?:Your final answer is delivered automatically|你的最终(?:答复|回答)会自动)/i);
+  if (cut >= 0) out = out.slice(0, cut);
+  return out.trim();
+}
+
+function isAgentMessageText(text) {
+  return /^Agent\s+[^\n:]+?\s+sent a message:/i.test(String(text || '').trim());
+}
+
+function errorSummary(error, fallback = '') {
+  if (!error) return cleanText(fallback || '', 500);
+  if (typeof error === 'string') return cleanText(error || fallback, 500);
+  if (typeof error === 'object') {
+    const pieces = [error.name, error.code, error.reason, error.message].filter((x) => typeof x === 'string' && x.trim());
+    if (pieces.length) return cleanText(pieces.join(' · '), 500);
+    try { return cleanText(JSON.stringify(error), 500); } catch { return '工具报告了错误'; }
+  }
+  return cleanText(String(error), 500);
+}
+
+// Build a read-only, on-demand history from raw session events. In particular:
+// * paired calls/results keep their real status (the `meaning` is only a label);
+// * only visible text blocks are returned, never reasoning blocks;
+// * report delivery is claimed only when the parent log contains the settled notice.
+function buildHistory(agent, log, parentLog = null, parentInfo = null) {
+  const MAX_HISTORY = 500;
+  const inherited = Math.max(0, Number(log?.inheritedEventCount) || 0);
+  const events = (Array.isArray(log?.events) ? log.events : [])
+    .filter((event) => event && typeof event.seq === 'number' && event.seq > inherited)
+    .slice()
+    .sort((a, b) => a.seq - b.seq || (Number(a.time) || 0) - (Number(b.time) || 0));
+  const items = [];
+  const openCalls = new Map();
+  const rawCalls = new Map();
+  let lastOpenCallId = '';
+  let inboundCount = 0;
+  let delegation = agent?.delegation && typeof agent.delegation === 'object'
+    ? { ...agent.delegation }
+    : { state: 'none', source: 'none', parentId: agent?.parentId || null, name: '', label: '', description: '', prompt: '', at: null };
+
+  for (const event of events) {
+    const data = event.data || {};
+    const time = Number(event.time) || null;
+    const type = event.type;
+    if (type === 'user/message') {
+      const raw = extractPlainText(data.content, 2000) || extractPlainText(data.message?.content, 2000);
+      if (!raw) continue;
+      const source = data.source && typeof data.source === 'object' ? data.source : {};
+      if (source.kind === 'subagent-settled') {
+        items.push({
+          kind: 'message', id: 'msg-' + event.seq, seq: event.seq, at: time,
+          role: 'assistant', origin: 'subagent-settled', senderSessionId: source.senderSessionId || '',
+          text: stripAgentEnvelope(raw),
+        });
+        continue;
+      }
+      const inbound = !agent?.isRoot && (source.kind === 'agent-message' || isAgentMessageText(raw));
+      if (inbound) {
+        inboundCount++;
+        const text = stripAgentEnvelope(raw);
+        if (inboundCount === 1) {
+          if (!delegation || delegation.state === 'none') {
+            delegation = {
+              state: 'message_only', source: 'child-message', exact: false,
+              parentId: agent.parentId || null, name: '', label: agent.label || '',
+              description: shorten(text, 120), prompt: shorten(text, 1200), at: time,
+            };
+          }
+          continue; // represented by the pinned delegation card, not a chat item
+        }
+        items.push({
+          kind: 'message', id: 'msg-' + event.seq, seq: event.seq, at: time,
+          role: 'user', origin: 'agent-message', senderSessionId: source.senderSessionId || '',
+          text: shorten(text, 1600),
+        });
+        continue;
+      }
+      if (source.kind === 'user') {
+        items.push({
+          kind: 'message', id: 'msg-' + event.seq, seq: event.seq, at: time,
+          role: 'user', origin: 'user', text: shorten(raw, 1600),
+        });
+      }
+      continue;
+    }
+    if (type === 'assistant/message') {
+      const text = extractPlainText(data.message?.content ?? data.content, 2000);
+      if (text) {
+        items.push({
+          kind: 'message', id: 'msg-' + event.seq, seq: event.seq, at: time,
+          role: 'assistant', origin: 'assistant', text: text,
+        });
+      }
+      continue;
+    }
+    if (type === 'tool/call') {
+      const name = String(data.name || 'tool');
+      const args = safeJson(data.arguments);
+      const spec = describeToolArgs(name, data.arguments);
+      const callId = data.callId || ('call-' + event.seq);
+      const item = {
+        kind: 'tool', id: 'tool-' + event.seq, seq: event.seq, at: time,
+        turn: event.turn ?? null, step: event.step ?? null, callId,
+        name, group: spec.group, meaning: spec.meaning, command: spec.command,
+        detail: spec.detail, status: 'pending', startedAt: time, endedAt: null,
+        durationMs: null, resultText: '', errorText: '', orphan: false,
+      };
+      items.push(item);
+      openCalls.set(callId, item);
+      rawCalls.set(callId, { item, args: args || {}, spec });
+      lastOpenCallId = callId;
+      continue;
+    }
+    if (type === 'tool/result') {
+      const message = data.message && typeof data.message === 'object' ? data.message : {};
+      const explicitId = message.toolCallId || data.callId || message.source?.callId || '';
+      const callId = explicitId || lastOpenCallId;
+      let item = callId ? openCalls.get(callId) : null;
+      const rawResult = extractPlainText(message.content, 1600);
+      const failed = !!data.error || message.isError === true;
+      if (!item) {
+        items.push({
+          kind: 'tool', id: 'result-' + event.seq, seq: event.seq, at: time,
+          callId: explicitId || '', name: message.toolName || 'tool', group: 'other',
+          meaning: '找到一张工具回执，但没找到它对应的动作', command: '', detail: '',
+          status: failed ? 'error' : 'ok', startedAt: null, endedAt: time,
+          durationMs: null, resultText: rawResult, errorText: errorSummary(data.error, rawResult),
+          orphan: true,
+        });
+        continue;
+      }
+      openCalls.delete(item.callId);
+      if (lastOpenCallId === item.callId) lastOpenCallId = '';
+      item.endedAt = time;
+      item.durationMs = item.startedAt != null && time != null ? Math.max(0, time - item.startedAt) : null;
+      item.status = failed ? 'error' : 'ok';
+      item.resultText = rawResult;
+      item.errorText = failed ? errorSummary(data.error, rawResult || '工具报告了错误') : '';
+      continue;
+    }
+  }
+
+  for (const item of openCalls.values()) {
+    const stillRunning = agent?.status === 'running' && agent?.current?.callId && agent.current.callId === item.callId;
+    item.status = stillRunning ? 'pending' : 'incomplete';
+  }
+
+  // The parent log is the authority for a delivered report.
+  let settled = null;
+  const parentEvents = Array.isArray(parentLog?.events) ? parentLog.events : [];
+  for (const event of parentEvents) {
+    if (!event || event.type !== 'user/message') continue;
+    const source = event.data?.source;
+    if (source?.kind !== 'subagent-settled' || source.senderSessionId !== agent?.id) continue;
+    settled = {
+      state: 'delivered', source: 'parent-log',
+      at: event.data?.source?.settledAt || Number(event.time) || null,
+      stopReason: source.stopReason || source.reason || '',
+      text: shorten(stripAgentEnvelope(extractPlainText(event.data?.content, 1200)), 1200),
+    };
+  }
+  let report = settled;
+  if (!report) {
+    let outgoing = null;
+    const parentAliases = new Set(['lead', 'main', 'root', 'manager']);
+    if (parentInfo) {
+      for (const alias of [parentInfo.name, parentInfo.label, parentInfo.path ? parentInfo.path.split('/').pop() : '']) {
+        if (alias) parentAliases.add(String(alias).toLowerCase());
+      }
+    }
+    for (const [callId, raw] of rawCalls) {
+      if (raw.spec.group !== 'message') continue;
+      const target = describeTargetFromArgs(raw.args).toLowerCase();
+      if (!target || !parentAliases.has(target)) continue;
+      if (raw.item.status === 'error') continue;
+      outgoing = {
+        state: 'outgoing', source: 'child-tool-call', at: raw.item.at,
+        stopReason: '', text: shorten(describeMessageFromArgs(raw.args) || raw.spec.detail, 600),
+      };
+    }
+    if (outgoing) report = outgoing;
+    else if (agent?.status === 'running') report = { state: 'pending', source: 'none', at: null, stopReason: '', text: '' };
+    else report = {
+      state: 'unconfirmed', source: 'none', at: items.length ? (items[items.length - 1].endedAt || items[items.length - 1].at) : null,
+      stopReason: '', text: shorten(agent?.lastAssistant || '', 500),
+    };
+  }
+
+  const toolItems = items.filter((item) => item.kind === 'tool');
+  const summary = {
+    items: items.length,
+    toolCalls: toolItems.length,
+    succeeded: toolItems.filter((item) => item.status === 'ok').length,
+    failed: toolItems.filter((item) => item.status === 'error').length,
+    pending: toolItems.filter((item) => item.status === 'pending').length,
+    incomplete: toolItems.filter((item) => item.status === 'incomplete').length,
+    firstAt: items.length ? Math.min(...items.map((item) => Number(item.at) || Infinity)) : null,
+    lastAt: items.length ? Math.max(...items.map((item) => Number(item.endedAt || item.at) || 0)) : null,
+  };
+  if (summary.firstAt === Infinity) summary.firstAt = null;
+  const omitted = Math.max(0, items.length - MAX_HISTORY);
+  return {
+    availability: events.length ? 'available' : 'empty',
+    inheritedEventCount: inherited,
+    summary,
+    delegation,
+    report,
+    items: omitted ? items.slice(-MAX_HISTORY) : items,
+    omitted,
+  };
 }
 
 function makeNode(rec, id, parentId, header, isRoot = false) {
@@ -207,6 +542,7 @@ function makeNode(rec, id, parentId, header, isRoot = false) {
     current: { kind: 'idle', startedAt: null, updatedAt: header?.createdAt || now },
     calls: new Map(),
     pendingDelegate: null,
+    delegation: null,
     stats: { tools: 0, edits: 0, reads: 0, searches: 0, commands: 0, spawns: 0, messages: 0, web: 0 },
     colorIndex: rec.nodeIds.size,
   };
@@ -244,6 +580,7 @@ export function apply(ctx) {
         projectName: '',
         cwd: '',
         createdAt: 0,
+        rawLogs: new Map(),
       };
       roots.set(id, rec);
     }
@@ -457,6 +794,61 @@ export function apply(ctx) {
     }
   }
 
+  function resolveDelegation(rec, node) {
+    if (!node || node.isRoot || !node.parentId) return false;
+    const parentLog = rec.rawLogs.get(node.parentId);
+    if (!parentLog || !Array.isArray(parentLog.events)) return false;
+    const aliases = new Set([node.name, node.path ? node.path.split('/').filter(Boolean).pop() : ''].filter(Boolean));
+    const description = cleanText(node.label || '', 120);
+    const claims = rec.delegationClaims || (rec.delegationClaims = new Map());
+    let best = null;
+    let nearest = null;
+    for (const event of parentLog.events) {
+      if (!event || event.type !== 'tool/call' || !event.data) continue;
+      const name = String(event.data.name || '');
+      if (toolGroup(name) !== 'spawn') continue;
+      const args = safeJson(event.data.arguments);
+      if (!args) continue;
+      const callId = event.data.callId || ('seq-' + event.seq);
+      if (claims.has(callId) && claims.get(callId) !== node.id) continue;
+      let score = 0;
+      if (args.name && aliases.has(String(args.name))) score += 10;
+      const desc = cleanText(args.description || args.label || '', 120);
+      if (desc && (desc === description || desc === node.name || (node.task && node.task.includes(desc)))) score += 5;
+      const callTime = Number(event.time) || 0;
+      const distance = Math.abs(callTime - (node.createdAt || callTime));
+      // Parent logs often only contain the short brief while the child's first
+      // inbound message carries the expanded prompt. If no exact name/label
+      // matches, the spawn call closest to the child's creation is the brief.
+      if (!nearest || distance < nearest.distance) nearest = { event, args, callId, distance };
+      if (!score) continue;
+      if (!best || score > best.score || (score === best.score && distance < best.distance)) {
+        best = { score, distance, event, args, callId };
+      }
+    }
+    if (!best && nearest) best = nearest;
+    if (!best) return false;
+    const { args, event, callId } = best;
+    if (callId) claims.set(callId, node.id);
+    node.name = cleanText(args.name || node.name || '', 80) || node.name;
+    node.delegation = {
+      state: 'exact',
+      exact: true,
+      source: 'parent-tool-call',
+      parentId: node.parentId,
+      name: cleanText(args.name || node.name || '', 80),
+      label: cleanText(args.label || args.title || '', 80),
+      description: shorten(args.description || args.label || args.name || node.label || node.name || '', 120),
+      prompt: shorten(args.prompt || args.description || node.task || '', 1200),
+      at: Number(event.time) || node.createdAt || null,
+      seq: Number(event.seq) || null,
+      callId: event.data?.callId || null,
+    };
+    if (args.prompt) node.task = shorten(args.prompt, 420);
+    else if (args.description && !node.task) node.task = shorten(args.description, 420);
+    return true;
+  }
+
   async function ingestLog(rec, node, log, replay = true) {
     if (!log || !Array.isArray(log.events)) return;
     if (log.session) {
@@ -470,11 +862,21 @@ export function apply(ctx) {
     }
   }
 
-  async function hydrateNode(rec, node) {
+  async function hydrateNode(rec, node, { freshParent = false } = {}) {
     const query = getService(ctx, 'sessionQuery');
     if (!query || typeof query.readSession !== 'function') return;
     const log = await query.readSession(node.id);
+    if (node.isRoot) rec.rawLogs.set(node.id, log);
     await ingestLog(rec, node, log, true);
+    if (!node.isRoot && node.parentId && (freshParent || !rec.rawLogs.has(node.parentId))) {
+      try {
+        const parentLog = await query.readSession(node.parentId);
+        rec.rawLogs.set(node.parentId, parentLog);
+      } catch (error) {
+        logError('parent-log', error);
+      }
+    }
+    if (!node.isRoot) resolveDelegation(rec, node);
     if (node.isRoot) {
       rec.createdAt = rec.createdAt || node.createdAt;
       if (node.task && !rec.title) rec.title = shorten(node.task, 44);
@@ -522,7 +924,7 @@ export function apply(ctx) {
         try {
           await hydrateNode(rec, node);
           const parent = nodes.get(node.parentId) || rootNode;
-          const detail = node.task || parent.pendingDelegate?.description || node.label || '';
+          const detail = node.delegation?.description || node.task || parent.pendingDelegate?.description || node.label || '';
           emitAssign(rec, node, detail);
           if (node.status !== 'running' && node.status !== 'error') {
             const live = getService(ctx, 'agents')?.get?.(node.id);
@@ -542,6 +944,11 @@ export function apply(ctx) {
       }
       // Reload entries once more: names are often durably visible a moment later.
       await refreshEntries(rec);
+      for (const id of rec.nodeIds) {
+        const node = nodes.get(id);
+        if (node && !node.isRoot) resolveDelegation(rec, node);
+      }
+      rec.rawLogs.clear();
       rec.loaded = true;
       if (rec.lastActiveAt === 0) rec.lastActiveAt = rec.createdAt;
     })().catch((error) => {
@@ -603,21 +1010,35 @@ export function apply(ctx) {
       if (node.status === 'idle') node.status = 'running';
       if (!node.current || node.current.kind !== 'tool') setCurrent(node, { kind: 'thinking' }, time);
     } else if (type === 'user/message') {
-      const text = contentOfMessage(data);
+      const rawText = extractPlainText(data.content, 2400) || contentOfMessage(data);
+      const source = data.source && typeof data.source === 'object' ? data.source : {};
+      const inbound = !node.isRoot && (source.kind === 'agent-message' || isAgentMessageText(rawText));
+      const text = inbound ? stripAgentEnvelope(rawText) : rawText;
       if (text) {
         if (!node.task) node.task = shorten(text, 420);
         if (node.isRoot) {
-          node.status = 'running';
-          setCurrent(node, { kind: 'reading', preview: shorten(text, 130) }, time);
+          if (source.kind !== 'subagent-settled') {
+            node.status = 'running';
+            setCurrent(node, { kind: 'reading', preview: shorten(text, 130) }, time);
+          }
         } else if (node.current?.kind === 'idle' || node.current?.kind === 'done' || node.current?.kind === 'error') {
-          node.status = 'running';
+          if (inbound) {
+            node.status = 'running';
+            if (!node.delegation && source.kind === 'agent-message') {
+              node.delegation = {
+                state: 'message_only', exact: false, source: 'child-message',
+                parentId: node.parentId, name: '', label: node.label || '',
+                description: node.label || '', prompt: shorten(text, 1200), at: time,
+              };
+            }
+          }
           setCurrent(node, { kind: 'readingInbox', preview: shorten(text, 130) }, time);
         } else {
-          setCurrent(node, { kind: 'readingInbox', preview: shorten(text, 130) }, time);
+          if (inbound || !source.kind || source.kind === 'user') setCurrent(node, { kind: 'readingInbox', preview: shorten(text, 130) }, time);
         }
       }
     } else if (type === 'assistant/message') {
-      const text = contentOfMessage(data.message);
+      const text = extractPlainText(data.message?.content ?? data.content, 1400) || contentOfMessage(data.message);
       if (text) node.lastAssistant = shorten(text, 420);
       if (!node.current || node.current.kind !== 'tool') setCurrent(node, { kind: 'thinking' }, time);
     } else if (type === 'tool/call') {
@@ -652,7 +1073,10 @@ export function apply(ctx) {
     incrementGroup(node, spec.group);
     node.startedAt = node.startedAt || time;
     node.status = 'running';
-    node.calls.set(callId, { name, startedAt: time, group: spec.group });
+    node.calls.set(callId, {
+      name, startedAt: time, group: spec.group,
+      meaning: spec.meaning, command: spec.command, detail: spec.detail,
+    });
     if (node.calls.size > 24) {
       const oldest = node.calls.keys().next().value;
       node.calls.delete(oldest);
@@ -663,6 +1087,8 @@ export function apply(ctx) {
       group: spec.group,
       detail: spec.detail,
       summary: spec.summary,
+      meaning: spec.meaning,
+      command: spec.command,
       callId,
     }, time);
 
@@ -714,7 +1140,12 @@ export function apply(ctx) {
     const toolName = callMeta?.name || (node.current && node.current.tool) || '';
     if (data && data.error) {
       const reason = data.error.reason || data.error.code || data.error.name || '';
-      setCurrent(node, { kind: 'toolError', tool: toolName, preview: shorten(reason, 130) }, time);
+      const meta = data.message?.toolCallId ? node.calls.get(data.message.toolCallId) : null;
+      setCurrent(node, {
+        kind: 'toolError', tool: toolName, preview: shorten(reason, 130),
+        group: meta?.group || node.current?.group || '', meaning: meta?.meaning || node.current?.meaning || '',
+        command: meta?.command || node.current?.command || '',
+      }, time);
     } else {
       const resultText = contentOfMessage(data.message);
       if (resultText && !node.lastAssistant) node.lastAssistant = shorten(resultText, 180);
@@ -739,14 +1170,19 @@ export function apply(ctx) {
       node.startedAt = Date.now();
       node.endedAt = null;
       if (!node.parentId) node.parentId = parentId;
-      const detail = node.task || parent.pendingDelegate?.description || node.label || node.name || '';
+      touch(rec, node, Date.now());
+      await hydrateNode(rec, node, { freshParent: true }).catch((error) => logError('live-child-log', error));
+      // Replaying durable history must not leave a live child looking finished.
+      node.status = 'running';
+      node.endedAt = null;
+      if (!node.current || ['idle', 'done', 'waiting', 'error'].includes(node.current.kind)) {
+        setCurrent(node, { kind: 'thinking' }, Date.now());
+      }
+      await refreshEntries(rec);
+      resolveDelegation(rec, node);
+      const detail = node.delegation?.description || node.task || parent.pendingDelegate?.description || node.label || node.name || '';
       emitAssign(rec, node, detail);
       parent.pendingDelegate = null;
-      touch(rec, node, Date.now());
-      await hydrateNode(rec, node).catch((error) => logError('live-child-log', error));
-      if (node.task) emitAssign(rec, node, node.task);
-      await refreshEntries(rec);
-      if (node.task) emitAssign(rec, node, node.task);
       if (!node.name || node.name === 'helper') {
         node.name = node.label || (node.path ? node.path.split('/').pop() : '') || ('helper-' + (node.colorIndex + 1));
       }
@@ -890,6 +1326,8 @@ export function apply(ctx) {
         group: cur.group || '',
         detail: cur.detail || '',
         summary: cur.summary || '',
+        meaning: cur.meaning || '',
+        command: cur.command || '',
         preview: cur.preview || '',
         startedAt: cur.startedAt || null,
         updatedAt: cur.updatedAt || node.updatedAt,
@@ -900,6 +1338,17 @@ export function apply(ctx) {
       startedAt: node.startedAt,
       endedAt: node.endedAt,
       colorIndex: node.colorIndex,
+      delegation: node.delegation ? {
+        state: node.delegation.state || 'message_only',
+        exact: node.delegation.exact === true,
+        source: node.delegation.source || '',
+        parentId: node.delegation.parentId || node.parentId || null,
+        name: node.delegation.name || '',
+        label: node.delegation.label || '',
+        description: node.delegation.description || '',
+        prompt: node.delegation.prompt || '',
+        at: node.delegation.at || null,
+      } : null,
     };
   }
 
@@ -969,11 +1418,69 @@ export function apply(ctx) {
     }
   }
 
+  async function handleHistoryRequest(request) {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return jsonResponse({ ok: false, error: 'method_not_allowed' }, 405);
+    }
+    try {
+      const url = new URL(request.url, 'http://127.0.0.1');
+      const agentId = cleanText(url.searchParams.get('agentId') || url.searchParams.get('agent') || '', 180);
+      if (!agentId) return jsonResponse({ ok: false, error: 'agent_required' }, 400);
+      await syncCatalog(false);
+      let rootId = cleanText(url.searchParams.get('root') || '', 180) || canonicalRootId(agentId);
+      rootId = canonicalRootId(rootId);
+      if (!headerOf(rootId) && !roots.has(rootId)) return jsonResponse({ ok: false, error: 'not_found' }, 404);
+      await ensureRoot(rootId);
+      const rec = roots.get(rootId);
+      const node = nodes.get(agentId);
+      if (!rec || !node || node.rootId !== rootId) return jsonResponse({ ok: false, error: 'not_found' }, 404);
+      const query = getService(ctx, 'sessionQuery');
+      if (!query || typeof query.readSession !== 'function') {
+        return jsonResponse({ ok: false, error: 'history_unavailable' }, 503);
+      }
+      let log;
+      try {
+        log = await query.readSession(node.id);
+      } catch (error) {
+        logError('history-read', error);
+        return jsonResponse({ ok: false, error: 'history_unavailable' }, 503);
+      }
+      let parentLog = null;
+      let parentInfo = null;
+      if (!node.isRoot && node.parentId) {
+        const parentNode = nodes.get(node.parentId);
+        if (parentNode) parentInfo = serializeNode(parentNode);
+        try { parentLog = await query.readSession(node.parentId); } catch (error) { logError('history-parent-read', error); }
+      }
+      const agent = serializeNode(node);
+      const history = buildHistory(agent, log, parentLog, parentInfo);
+      return jsonResponse({
+        ok: true,
+        version: 1,
+        schemaVersion: 1,
+        generatedAt: Date.now(),
+        rootId,
+        agent,
+        history,
+      });
+    } catch (error) {
+      logError('history-route', error);
+      return jsonResponse({ ok: false, error: 'history_failed', message: cleanText(error?.message || error, 180) }, 500);
+    }
+  }
+
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
     path: ROUTE,
     auth: 'required',
     resource: handleStateRequest,
+  }));
+
+  ctx.effect(() => ctx.webServer.register({
+    kind: 'exact',
+    path: '/api/kairo-ai/history',
+    auth: 'required',
+    resource: handleHistoryRequest,
   }));
 
   ctx.on('session/event', (session, event) => onSessionEvent(session, event));
@@ -986,4 +1493,7 @@ export function apply(ctx) {
 }
 
 // Export pure helpers for `node --test` style sanity checks without loading Harness.
-export const __test = { cleanText, extractText, describeToolArgs, toolGroup };
+export const __test = {
+  cleanText, extractText, extractPlainText, stripAgentEnvelope, describeToolArgs, toolGroup,
+  toolMeaning, buildHistory,
+};

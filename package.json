@@ -1,10 +1,10 @@
 {
   "name": "@local/kairo-ai",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": "coxok",
   "license": "MIT",
   "type": "module",
-  "description": "开罗AI：像素风 AI 办公室，按多级团队树看主 agent 与子 agent 的分工、花名册和汇报链，带慢节奏的跑腿互动、气泡详情和回放。",
+  "description": "开罗AI：会跟着当前对话走的像素风 AI 办公室。用短委托气泡、动作意义、多级团队树和可翻阅的工作手账，看懂主 agent 与每位子 agent 在忙什么；还有慢节奏跑腿互动与四套治愈场景。",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -39,6 +39,8 @@
     "README.md",
     "preview.png",
     "preview-hover.png",
+    "preview-journal.png",
+    "preview-night.png",
     "screenshots.json"
   ],
   "dsh": {

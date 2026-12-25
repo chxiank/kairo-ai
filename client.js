@@ -158,6 +158,65 @@ window.__ModuleLoader__.load({
         chainLead: '带着 {n} 位伙伴一起干',
         hoverRank: '第 {depth} 层 · 向 {parent} 汇报',
         hoverRootRank: '办公室主理人 · 大家向你汇报',
+        followMode: '跟随对话',
+        fixedMode: '固定项目',
+        followSwitchTitle: '跟随当前对话：换一个对话，办公室也会自动跟过去',
+        fixedSwitchTitle: '固定一个项目：办公室停在这里，不随对话切换',
+        followWaitingTitle: '还没找到你正在看的对话',
+        followWaitingHint: '打开一个对话，办公室就会自动跟过去；也可以切到「固定项目」。',
+        followSynced: '办公室跟着当前对话走',
+        fixedSynced: '办公室固定在所选项目',
+        missionLabel: '收到的小委托',
+        missionFallback: '把今天的小事认真办好',
+        meaningTitle: '这件事的意义',
+        meaningHint: '看懂了为什么做，再来看具体命令',
+        commandLabel: '具体命令',
+        journalOpen: '工作手账',
+        journalOpenTitle: '双击小人，翻看他的工作手账',
+        journalFor: '{name}的工作手账',
+        journalSubtitle: '每一条命令背后，都有一点小心思',
+        journalLoading: '正在翻开手账…',
+        journalError: '手账暂时翻不开',
+        journalRetry: '重新翻翻',
+        journalRefresh: '刷新手账',
+        journalClose: '合上手账',
+        journalOmitted: '更早的 {n} 件事已收进档案盒',
+        journalEmpty: '手账还是空白页，等第一件小事落笔。',
+        journalDelegated: '收到的委托',
+        journalDelegatedBy: '来自 {name} 的委托',
+        journalRootBrief: '店长的今日任务',
+        journalNoBrief: '还没有正式的委托便签',
+        journalReport: '交付回执',
+        journalReportDelivered: '报告已稳稳送到 {name} 手上',
+        journalReportOutgoing: '报告已寄出，等对方查收',
+        journalReportPending: '还在认真办事，报告尚未交付',
+        journalReportUnconfirmed: '暂未查到交付回执',
+        journalSummary: '记了 {tools} 件小事 · {ok} 件办妥 · {bad} 件出了小状况',
+        journalOlder: '再看 {n} 件更早的事',
+        journalResult: '查看这条命令的回执',
+        journalDuration: '用时 {d}',
+        journalToolPending: '正在做',
+        journalToolOk: '办妥了',
+        journalToolError: '遇到小状况',
+        journalToolIncomplete: '没有等到回执',
+        journalToolOrphan: '只有回执的小纸条',
+        journalMysteryMessage: '一条悄悄话',
+        journalDelivered: '交付回执',
+        journalSubagentSettled: '同事送来的汇报',
+        journalFromAgent: '同事捎来的话',
+        journalAssistantNote: '工作随笔',
+        journalYou: '你',
+        journalScene: '场景',
+        sceneMorning: '🌤 晨光',
+        sceneRain: '🌧 雨日',
+        sceneSunset: '🌇 落日',
+        sceneNight: '🌙 夜灯',
+        doubleClickHistory: '双击看工作手账',
+        journalAll: '全部',
+        journalTools: '工具',
+        journalNotes: '对话',
+        journalBriefFull: '查看委托全文',
+        journalLoadingHint: '正在把做过的每件小事轻轻理好…',
       },
       en: {
         lang: 'en',
@@ -302,6 +361,65 @@ window.__ModuleLoader__.load({
         chainLead: 'guiding {n} teammates',
         hoverRank: 'Level {depth} · reports to {parent}',
         hoverRootRank: 'Office steward · everyone reports here',
+        followMode: 'Follow chat',
+        fixedMode: 'Pin project',
+        followSwitchTitle: 'Follow the current chat: the office moves along when you switch conversations',
+        fixedSwitchTitle: 'Pin one project: the office stays right here',
+        followWaitingTitle: 'No active conversation in view yet',
+        followWaitingHint: 'Open a chat and the office will follow along. You can also switch to a pinned project.',
+        followSynced: 'The office is following your current chat',
+        fixedSynced: 'The office is pinned to the chosen project',
+        missionLabel: 'Little assignment',
+        missionFallback: 'Do today’s little tasks with care',
+        meaningTitle: 'Why this matters',
+        meaningHint: 'See the purpose first, then the exact command',
+        commandLabel: 'Exact command',
+        journalOpen: 'Work journal',
+        journalOpenTitle: 'Double-click a worker to open their work journal',
+        journalFor: '{name}’s work journal',
+        journalSubtitle: 'Behind every command is a little bit of care',
+        journalLoading: 'Opening the journal…',
+        journalError: 'Couldn’t open the journal',
+        journalRetry: 'Try flipping again',
+        journalRefresh: 'Refresh journal',
+        journalClose: 'Close journal',
+        journalOmitted: '{n} earlier moments are tucked in the archive box',
+        journalEmpty: 'These pages are still blank — waiting for the first small task.',
+        journalDelegated: 'The assignment',
+        journalDelegatedBy: 'A note from {name}',
+        journalRootBrief: 'The manager’s brief',
+        journalNoBrief: 'No formal assignment note yet',
+        journalReport: 'Delivery receipt',
+        journalReportDelivered: 'The report reached {name} safely',
+        journalReportOutgoing: 'The report is on its way',
+        journalReportPending: 'Still working — the report is not delivered yet',
+        journalReportUnconfirmed: 'No delivery receipt found yet',
+        journalSummary: '{tools} moments logged · {ok} wrapped up · {bad} little hiccups',
+        journalOlder: 'Show {n} earlier moments',
+        journalResult: 'View this command’s receipt',
+        journalDuration: 'took {d}',
+        journalToolPending: 'In progress',
+        journalToolOk: 'Done',
+        journalToolError: 'Small hiccup',
+        journalToolIncomplete: 'No receipt arrived',
+        journalToolOrphan: 'A receipt without its note',
+        journalMysteryMessage: 'A quiet note',
+        journalDelivered: 'Delivery receipt',
+        journalSubagentSettled: 'A report from a teammate',
+        journalFromAgent: 'A note from a teammate',
+        journalAssistantNote: 'Work note',
+        journalYou: 'You',
+        journalScene: 'Scene',
+        sceneMorning: '🌤 Morning',
+        sceneRain: '🌧 Rainy day',
+        sceneSunset: '🌇 Sunset',
+        sceneNight: '🌙 Lantern night',
+        doubleClickHistory: 'Double-click for the work journal',
+        journalAll: 'All',
+        journalTools: 'Tools',
+        journalNotes: 'Notes',
+        journalBriefFull: 'Read the full assignment',
+        journalLoadingHint: 'Tucking every little moment neatly into place…',
       },
     };
 
@@ -582,6 +700,118 @@ window.__ModuleLoader__.load({
       if (node.status === 'running') return { text: t('bubble.unknown'), icon: ACTION_ICON.unknown, tone: 'work', working: true };
       return { text: t('bubble.waiting'), icon: ACTION_ICON.waiting, tone: 'idle', working: false };
     }
+    const SCENES = ['morning', 'rain', 'sunset', 'night'];
+    const MISSION_FALLBACK = {
+      zh: {
+        roleScout: '去给大家找新灵感', roleDesigner: '去画一张新图纸', roleWriter: '去把好故事写下来',
+        roleTester: '去给作品做做体检', rolePlanner: '去把今天的活排整齐', roleCoder: '去敲出新的小机关', roleHelper: '去帮大家搭把手',
+      },
+      en: {
+        roleScout: 'Go find a fresh spark', roleDesigner: 'Go sketch a bright idea', roleWriter: 'Go spin a lovely tale',
+        roleTester: 'Go give it a gentle check-up', rolePlanner: 'Go line up today’s little steps', roleCoder: 'Go build a clever little gadget', roleHelper: 'Go lend a helping hand',
+      },
+    };
+    const MEANING_FALLBACK = {
+      zh: {
+        read: '先把资料看明白，后面的主意才有根有据。', search: '在信息里翻找线索，给下一步指个方向。',
+        edit: '把想法落成具体的改动，让作品再往前走一步。', shell: '跑一遍检查，看看手上的活儿有没有小疏漏。',
+        web: '上网找找灵感，看看外面有什么新点子。', spawn: '请来新的搭档，把任务分给合适的人。',
+        message: '和伙伴通个气，把消息和想法稳稳接上。', workflow: '让多双手一起配合，把事情推进一大步。',
+        skill: '翻开工作秘籍，照着好办法把事做稳。', plan: '先把路线画清楚，再稳稳地开工。',
+        image: '看一眼画面，确认细节都在该在的位置。', other: '认真处理好手边这件小事，为大目标添一块砖。',
+      },
+      en: {
+        read: 'Understand the material first, so the next idea has solid ground to stand on.',
+        search: 'Look through the clues and point the next step in a useful direction.',
+        edit: 'Turn an idea into a real change and move the work one step forward.',
+        shell: 'Run a quick check to make sure nothing small slipped through.',
+        web: 'Look outside for fresh inspiration and a new angle.',
+        spawn: 'Invite a new teammate and hand the right task to the right hands.',
+        message: 'Check in with a teammate and pass the thought along.',
+        workflow: 'Bring several pairs of hands together for a bigger step.',
+        skill: 'Open the trusted playbook and follow a well-tested way of working.',
+        plan: 'Draw the route clearly before setting off.',
+        image: 'Take a look at the picture and make sure every detail sits just right.',
+        other: 'Take good care of this small task and add one more brick to the bigger goal.',
+      },
+    };
+
+    function missionText(node, t) {
+      if (!node) return '';
+      const lang = t('lang') === 'en' ? 'en' : 'zh';
+      const role = node.personaRole || roleKey(node);
+      const raw = node.delegation && (node.delegation.description || node.delegation.prompt)
+        ? (node.delegation.description || node.delegation.prompt)
+        : (node.task || '');
+      const fallback = (MISSION_FALLBACK[lang] && MISSION_FALLBACK[lang][role]) || t('missionFallback');
+      let text = clean(raw, 1400);
+      if (!text) return fallback;
+      if (lang === 'zh') {
+        text = text.replace(/^\[[^\]]{1,24}\]\s*/, '')
+          .replace(/^(?:任务|目标|要求|委托|请求|task|goal|request)\s*[:：]\s*/i, '')
+          .replace(/^(?:请你|请|麻烦你|麻烦|帮我|帮忙帮忙|帮忙|我们现在|我们|你现在|你|现在|先|可以的话)\s*/i, '')
+          .replace(/^[`"'“”‘’]+|[`"'“”‘’]+$/g, '');
+        // A first clause is usually the clearest, friendliest summary of the brief.
+        const firstClause = text.split(/[\n\r。！？!?；;，,]/).map((part) => part.trim()).find(Boolean) || '';
+        if (firstClause && firstClause.length >= 4) text = firstClause;
+        const verbMap = [
+          [/^(?:检索|搜索|查找|搜集|调研|调查|寻找)(?:一下|一些)?/, '去找'],
+          [/^(?:审查|检查|核对|验证|验收|排查)(?:一下)?/, '去检查'],
+          [/^(?:修复|修改|更新|优化|整理|改进|调整|打磨)(?:一下)?/, '去打磨'],
+          [/^(?:运行|执行)(?:一遍|一下|一次|一轮)?/, '去跑跑'],
+          [/^(?:编写|撰写|起草)(?:一份|一个|一篇)?/, '去写'],
+          [/^写(?:一份|一个|一篇|一段)?/, '去写'],
+          [/^(?:设计|绘制|制作)(?:一份|一个|一张|一套)?/, '去画'],
+          [/^画(?:一份|一个|一张|一套)?/, '去画'],
+          [/^(?:分析|研究|琢磨)(?:一下)?/, '去琢磨'],
+          [/^(?:部署|发布|上传|推送)(?:一下)?/, '去上线'],
+          [/^(?:测试|做实验)(?:一下)?/, '去试试'],
+        ];
+        let changed = false;
+        for (const [pattern, replacement] of verbMap) {
+          if (pattern.test(text)) { text = text.replace(pattern, replacement); changed = true; break; }
+        }
+        if (!changed) text = '去' + text.replace(/^去/, '');
+        text = text.replace(/(一份|一个|一篇|一张|一套|一下|一些|能够|可以|非常|相当|足够|更加|尽可能|尽量|相关的|有关的|并且|而且|同时|然后)/g, '')
+          .replace(/\s+/g, '').replace(/^去+/, '去');
+        const chars = Array.from(text);
+        if (chars.length > 12) {
+          let short = chars.slice(0, 11).join('');
+          // Do not leave half a version number or a half-finished English word.
+          if (/[A-Za-z0-9×]$/.test(short)) short = short.replace(/[A-Za-z0-9×._-]+$/u, '');
+          short = short.replace(/[，,、的得地和与及把被在就都还也又很太更最]$/u, '');
+          text = short + '…';
+        }
+        return text;
+      }
+      text = text.replace(/^(?:please\s+|kindly\s+|can you\s+|could you\s+|would you\s+|help me\s+|i need you to\s+)+/i, '')
+        .replace(/^[`"'“”‘’]+|[`"'“”‘’]+$/g, '');
+      const sentence = text.split(/[\n\r.!?;]/).map((part) => part.trim()).find(Boolean) || '';
+      if (sentence) text = sentence;
+      text = text.replace(/\s+/g, ' ');
+      if (text) text = text[0].toUpperCase() + text.slice(1);
+      if (text.length > 34) text = text.slice(0, 33).replace(/\s+\S*$/, '') + '…';
+      return text || fallback;
+    }
+
+    function agentBubbleInfo(node, t) {
+      const base = bubbleInfo(node, t);
+      if (!node || node.isRoot || !base.working) return base;
+      const mission = missionText(node, t);
+      if (!mission) return base;
+      return { text: mission, icon: ROLE_ICON[node.personaRole || roleKey(node)] || base.icon, tone: 'mission', working: true };
+    }
+
+    function currentMeaning(node, t) {
+      if (!node || !node.current || node.current.kind !== 'tool') return '';
+      const cur = node.current;
+      const given = clean(cur.meaning || '', 280);
+      if (given) return given;
+      const lang = t('lang') === 'en' ? 'en' : 'zh';
+      const group = cur.group && MEANING_FALLBACK[lang][cur.group] ? cur.group : 'other';
+      return MEANING_FALLBACK[lang][group];
+    }
+
     function currentDetail(node, max = 600) {
       if (!node) return '';
       const cur = node.current || {};
@@ -625,9 +855,11 @@ window.__ModuleLoader__.load({
     const bus = {
       state: {
         open: true, rootId: null, snapshot: null, loading: true, error: null,
+        mode: 'follow', fixedRootId: null, scene: 'morning',
         paused: false, speed: 'normal', sound: false, showIdle: true, maximized: false,
         pos: null, selectedId: null, activeMove: null, queueCount: 0,
         transients: {}, flash: null,
+        history: { open: false, agentId: null, loading: false, error: null, data: null },
       },
       listeners: new Set(),
       translate: null,
@@ -639,6 +871,12 @@ window.__ModuleLoader__.load({
       fetchAgain: false,
       fetchSeq: 0,
       audio: null,
+      _mainList: null,
+      _unsubMain: null,
+      _syncMain: null,
+      _mainId: undefined,
+      _observedMainId: null,
+      historySeq: 0,
 
       getState() { return this.state; },
       subscribe(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); },
@@ -803,9 +1041,22 @@ window.__ModuleLoader__.load({
           window.localStorage.setItem(SEEN_KEY, '1');
         } catch {}
         const speed = saved.speed === 'slow' || saved.speed === 'normal' || saved.speed === 'fast' ? saved.speed : 'normal';
+        const scene = SCENES.includes(saved.scene) ? saved.scene : 'morning';
+        let mode = saved.mode === 'fixed' || saved.mode === 'follow' ? saved.mode : null;
+        let fixedRootId = typeof saved.fixedRootId === 'string' && saved.fixedRootId ? saved.fixedRootId : null;
+        if (!mode) {
+          // Older versions always remembered a project. Keep it pinned, but a
+          // fresh install now follows whichever conversation is in view.
+          if (typeof saved.rootId === 'string' && saved.rootId) { mode = 'fixed'; fixedRootId = fixedRootId || saved.rootId; }
+          else mode = 'follow';
+        }
+        if (mode === 'fixed' && !fixedRootId) mode = 'follow';
         return {
           open: firstRun ? true : saved.open !== false,
-          rootId: typeof saved.rootId === 'string' && saved.rootId ? saved.rootId : null,
+          rootId: mode === 'fixed' ? fixedRootId : null,
+          fixedRootId,
+          mode,
+          scene,
           paused: !!saved.paused,
           speed,
           sound: !!saved.sound,
@@ -818,8 +1069,8 @@ window.__ModuleLoader__.load({
         try {
           const s = this.state;
           window.localStorage.setItem(PREFS_KEY, JSON.stringify({
-            open: s.open, rootId: s.rootId, paused: s.paused, speed: s.speed, sound: s.sound,
-            showIdle: s.showIdle, maximized: s.maximized, pos: s.pos,
+            open: s.open, rootId: s.fixedRootId, mode: s.mode, fixedRootId: s.fixedRootId, scene: s.scene,
+            paused: s.paused, speed: s.speed, sound: s.sound, showIdle: s.showIdle, maximized: s.maximized, pos: s.pos,
           }));
         } catch {}
       },
@@ -847,27 +1098,53 @@ window.__ModuleLoader__.load({
         this.set({ maximized: !this.state.maximized }); this.savePrefs();
       },
       setPos(pos) { this.set({ pos }); },
-      openOffice(rootId) {
-        const patch = { open: true };
-        if (rootId) patch.rootId = rootId;
-        const rootChanged = !!(rootId && rootId !== this.state.rootId);
-        if (rootChanged) {
-          this.engine.reset();
-          this.seen = new Set();
-          Object.assign(patch, { rootId, snapshot: null, loading: true, error: null, selectedId: null });
-        }
-        this.set(patch); this.savePrefs();
-        if (rootChanged) this.fetchNow();
+      setScene(scene) {
+        if (!SCENES.includes(scene) || scene === this.state.scene) return;
+        this.set({ scene }); this.savePrefs();
       },
-      closeOffice() { this.set({ open: false }); this.savePrefs(); },
-      setRoot(rootId) {
-        if (!rootId || rootId === this.state.rootId) return;
+      _closedHistory() {
+        this.historySeq++;
+        return { open: false, agentId: null, loading: false, error: null, data: null };
+      },
+      retarget(rootId) {
+        const next = rootId || null;
+        if (next === this.state.rootId) return;
+        this.fetchSeq++;
         this.engine.reset();
         this.seen = new Set();
-        this.set({ rootId, snapshot: null, loading: true, error: null, selectedId: null, open: true });
-        this.savePrefs();
-        this.fetchNow();
+        this.set({
+          rootId: next, snapshot: null, loading: !!next, error: null, selectedId: null,
+          activeMove: null, queueCount: 0, transients: {}, flash: null, history: this._closedHistory(),
+        });
+        if (next) this.fetchNow();
       },
+      setFixedProject(rootId) {
+        if (!rootId) return;
+        this.set({ open: true, mode: 'fixed', fixedRootId: rootId });
+        this.savePrefs();
+        if (rootId !== this.state.rootId) this.retarget(rootId);
+      },
+      setRoot(rootId) { this.setFixedProject(rootId); },
+      setFollowMode(follow) {
+        const on = !!follow;
+        if (on) {
+          if (this.state.mode === 'follow') return;
+          this.set({ mode: 'follow' }); this.savePrefs();
+          if (this._mainId !== undefined) this.retarget(this._mainId);
+          return;
+        }
+        if (this.state.mode === 'fixed') return;
+        const freeze = this.state.fixedRootId || (this.state.snapshot && this.state.snapshot.rootId)
+          || this.state.rootId || (this._mainId || null) || this._observedMainId || null;
+        this.set({ mode: 'fixed', fixedRootId: freeze || null }); this.savePrefs();
+        if (freeze && freeze !== this.state.rootId) this.retarget(freeze);
+      },
+      toggleFollow() { this.setFollowMode(this.state.mode !== 'follow'); },
+      openOffice(rootId) {
+        if (rootId) { this.setFixedProject(rootId); return; }
+        this.set({ open: true }); this.savePrefs();
+      },
+      closeOffice() { this.set({ open: false }); this.savePrefs(); },
       selectAgent(id) { this.set({ selectedId: id || null }); },
       replay() {
         const snap = this.state.snapshot;
@@ -889,11 +1166,10 @@ window.__ModuleLoader__.load({
           this.engine.reset();
           this.seen = new Set(interactions.map((i) => i.id));
           this.set({
-            snapshot: snap, rootId: snap.rootId || null, loading: false, error: null,
+            snapshot: snap, loading: false, error: null,
             selectedId: null, activeMove: null, queueCount: 0, transients: {}, flash: null,
           });
           this.engine.enqueueAll(interactions.slice(-3), true);
-          this.savePrefs();
         } else {
           const unseen = interactions.filter((i) => i && i.id && !this.seen.has(i.id));
           for (const item of interactions) if (item && item.id) this.seen.add(item.id);
@@ -903,6 +1179,10 @@ window.__ModuleLoader__.load({
       },
 
       async fetchNow() {
+        // With the session watcher attached, a null target means “waiting for
+        // the next main-view conversation”. Don't fall back to some unrelated
+        // project while following an empty screen.
+        if (!this.state.rootId && this._mainList) { this.fetchAgain = false; return; }
         if (this.inFlight) { this.fetchAgain = true; return; }
         this.inFlight = true;
         const requestedRoot = this.state.rootId;
@@ -921,8 +1201,82 @@ window.__ModuleLoader__.load({
           }
         } finally {
           this.inFlight = false;
-          if (this.fetchAgain) { this.fetchAgain = false; this.fetchNow(); }
+          const again = this.fetchAgain;
+          this.fetchAgain = false;
+          if (again && (this.state.rootId || !this._mainList)) this.fetchNow();
         }
+      },
+
+      openHistory(agentId) {
+        if (!agentId) return;
+        const previous = this.state.history || {};
+        const keep = previous.open && previous.agentId === agentId ? previous.data : null;
+        const seq = ++this.historySeq;
+        this.set({ history: { open: true, agentId, loading: true, error: null, data: keep } });
+        this.loadHistory(agentId, seq);
+      },
+      async loadHistory(agentId, seq) {
+        const root = this.state.rootId || '';
+        const url = '/api/kairo-ai/history?agentId=' + encodeURIComponent(agentId)
+          + (root ? '&root=' + encodeURIComponent(root) : '');
+        try {
+          const response = await fetch(url, { method: 'GET', credentials: 'same-origin', cache: 'no-store', headers: { accept: 'application/json' } });
+          const data = await response.json().catch(() => null);
+          if (!response.ok || !data || data.ok === false) throw new Error((data && (data.message || data.error)) || ('HTTP ' + response.status));
+          if (seq !== this.historySeq) return;
+          const current = this.state.history;
+          if (!current.open || current.agentId !== agentId) return;
+          this.set({ history: { open: true, agentId, loading: false, error: null, data } });
+        } catch (error) {
+          if (seq !== this.historySeq) return;
+          const current = this.state.history;
+          if (!current.open || current.agentId !== agentId) return;
+          this.set({ history: { open: true, agentId, loading: false, error: clean(error && error.message ? error.message : error, 180), data: null } });
+        }
+      },
+      refreshHistory() {
+        const history = this.state.history;
+        if (!history || !history.open || !history.agentId) return;
+        const seq = ++this.historySeq;
+        this.set({ history: Object.assign({}, history, { loading: true, error: null }) });
+        this.loadHistory(history.agentId, seq);
+      },
+      closeHistory() { this.set({ history: this._closedHistory() }); },
+
+      readMainTarget() {
+        try {
+          const list = this._mainList;
+          const snap = list && typeof list.getSnapshot === 'function' ? list.getSnapshot() : null;
+          const byId = snap && snap.byId && typeof snap.byId === 'object' ? snap.byId : null;
+          if (!byId) return undefined;
+          const isMain = (row) => !!(row && typeof row === 'object' && ((row.retainedBy && Number(row.retainedBy.mainView) > 0) || Number(row.mainView) > 0));
+          // The controller exposes mainView through retainedBy references. Keep
+          // the previous target while it is still retained, so the brief overlap
+          // during an A -> B navigation doesn't flash in the wrong office.
+          const prev = this._mainId;
+          let next = typeof prev === 'string' && byId[prev] && isMain(byId[prev]) ? prev : undefined;
+          if (next === undefined) next = Object.keys(byId).find((id) => isMain(byId[id]));
+          return next === undefined ? null : next;
+        } catch { return undefined; }
+      },
+      syncMain() {
+        const next = this.readMainTarget();
+        if (next === undefined) return;
+        this._mainId = next;
+        if (next) this._observedMainId = next;
+        if (this.state.mode === 'follow' && this.state.rootId !== next) this.retarget(next);
+      },
+      attachMainWatcher(ctx) {
+        const list = ctx && ctx.sessions && ctx.sessions.list;
+        if (!list || typeof list.getSnapshot !== 'function' || typeof list.subscribe !== 'function') return false;
+        this._mainList = list;
+        this._syncMain = () => this.syncMain();
+        try {
+          const off = list.subscribe(this._syncMain);
+          this._unsubMain = typeof off === 'function' ? off : null;
+        } catch { this._unsubMain = null; }
+        this.syncMain();
+        return true;
       },
 
       playTone(kind) {
@@ -954,9 +1308,11 @@ window.__ModuleLoader__.load({
         this.initEngine();
         const prefs = this.readPrefs();
         this.state = Object.assign({}, this.state, prefs, {
-          snapshot: null, loading: true, error: null, selectedId: null,
+          snapshot: null, loading: prefs.mode === 'fixed' && !!prefs.rootId, error: null, selectedId: null,
           activeMove: null, queueCount: 0, transients: {}, flash: null,
+          history: { open: false, agentId: null, loading: false, error: null, data: null },
         });
+        this._mainList = null; this._unsubMain = null; this._syncMain = null; this._mainId = undefined; this._observedMainId = null;
         if (prefs.paused) this.engine.pause();
         this.emit();
         this._onOpen = (event) => {
@@ -966,13 +1322,17 @@ window.__ModuleLoader__.load({
           } catch {}
         };
         window.addEventListener('kairo-ai:open-root', this._onOpen);
+        const watching = this.attachMainWatcher(ctx);
         this.pollTimer = setInterval(() => { this.fetchNow(); }, 950);
-        this.fetchNow();
+        if (prefs.mode === 'fixed' && prefs.rootId) this.fetchNow();
+        else if (!watching) this.fetchNow();
         if (!prefs.paused) this.engine.kick(0);
       },
       stop() {
         if (this.pollTimer) { clearInterval(this.pollTimer); this.pollTimer = null; }
         if (this._onOpen) { window.removeEventListener('kairo-ai:open-root', this._onOpen); this._onOpen = null; }
+        if (this._unsubMain) { try { this._unsubMain(); } catch {} this._unsubMain = null; }
+        this._mainList = null; this._syncMain = null; this._mainId = undefined; this._observedMainId = null;
         if (this.engine) this.engine.reset();
         this.inFlight = false; this.fetchAgain = false; this.fetchSeq++;
       },
@@ -1105,9 +1465,9 @@ window.__ModuleLoader__.load({
 
     function Worker({
       node, isRoot = false, selected = false, hovered = false, transient = null, flash = null,
-      registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, t,
+      registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory, t,
     }) {
-      const info = bubbleInfo(node, t);
+      const info = agentBubbleInfo(node, t);
       const active = transient && transient.text ? transient : null;
       const text = active ? active.text : info.text;
       const tone = active ? active.tone : info.tone;
@@ -1121,9 +1481,14 @@ window.__ModuleLoader__.load({
       const choose = () => onSelect(node.id);
       return h('div', {
         className, role: 'button', tabIndex: 0, 'aria-label': name + ' · ' + role + ' · ' + text,
-        'aria-pressed': selected, 'data-agent-id': node.id, 'data-depth': node.orgDepth || 0,
+        'aria-pressed': selected, 'aria-haspopup': onOpenHistory ? 'dialog' : undefined,
+        'data-agent-id': node.id, 'data-depth': node.orgDepth || 0, 'data-role': node.personaRole || roleKey(node),
         ref: (el) => registerRef(node.id, el),
-        onClick: choose,
+        onClick: (event) => { if (event && event.detail > 1) return; choose(); },
+        onDoubleClick: (event) => {
+          if (event) { event.preventDefault(); event.stopPropagation(); }
+          if (onOpenHistory) onOpenHistory(node.id);
+        },
         onKeyDown: (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(); } },
         onMouseEnter: () => onHoverAgent(node.id),
         onMouseLeave: () => onLeaveAgent(node.id),
@@ -1321,7 +1686,50 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function TeamBranch({ entry, byId, t, selectedId, hoveredId, transients, flash, registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip }) {
+    function SceneFx({ scene }) {
+      if (scene === 'rain') {
+        return h('div', { className: 'kairo-scene-fx kairo-fx-rain', 'aria-hidden': 'true' },
+          h('span', { className: 'kairo-rain-glass kairo-rain-glass-l' }),
+          h('span', { className: 'kairo-rain-glass kairo-rain-glass-r' }),
+          h('span', { className: 'kairo-rain-ripple kairo-rain-ripple-0' }),
+          h('span', { className: 'kairo-rain-ripple kairo-rain-ripple-1' }),
+          h('span', { className: 'kairo-rain-ripple kairo-rain-ripple-2' }),
+          h('span', { className: 'kairo-rain-ripple kairo-rain-ripple-3' })
+        );
+      }
+      if (scene === 'sunset') {
+        return h('div', { className: 'kairo-scene-fx kairo-fx-sunset', 'aria-hidden': 'true' },
+          h('span', { className: 'kairo-dusk-sun' }),
+          h('span', { className: 'kairo-dusk-haze' }),
+          ['a', 'b', 'c', 'd', 'e'].map((key) => h('span', { key, className: 'kairo-dusk-leaf kairo-dusk-leaf-' + key }))
+        );
+      }
+      if (scene === 'night') {
+        return h('div', { className: 'kairo-scene-fx kairo-fx-night', 'aria-hidden': 'true' },
+          Array.from({ length: 18 }, (_, i) => h('i', {
+            key: 'star' + i, className: 'kairo-star',
+            style: {
+              left: ((i % 2 ? 78.7 : 62) + ((i * 7 + 3) % 12)) + '%',
+              top: (5.5 + ((i * 5 + 1) % 12)) + '%',
+              animationDelay: ((-i * 0.37) % 3).toFixed(2) + 's',
+            },
+          })),
+          h('span', { className: 'kairo-moon' }),
+          h('div', { className: 'kairo-lanterns' }, Array.from({ length: 9 }, (_, i) => h('i', { key: i }))),
+          [0, 1, 2, 3].map((i) => h('span', { key: 'fly' + i, className: 'kairo-firefly kairo-firefly-' + i }))
+        );
+      }
+      return h('div', { className: 'kairo-scene-fx kairo-fx-morning', 'aria-hidden': 'true' },
+        h('span', { className: 'kairo-sunbeam kairo-sunbeam-a' }),
+        h('span', { className: 'kairo-sunbeam kairo-sunbeam-b' }),
+        Array.from({ length: 9 }, (_, i) => h('i', {
+          key: 'mote' + i, className: 'kairo-mote',
+          style: { left: ((i * 31 + 14) % 93) + '%', top: ((i * 17 + 8) % 72) + '%', animationDelay: ((-i * 0.7) % 5).toFixed(2) + 's' },
+        }))
+      );
+    }
+
+    function TeamBranch({ entry, byId, t, selectedId, hoveredId, transients, flash, registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory }) {
       const node = entry.node;
       const parent = node.orgParentId ? byId.get(node.orgParentId) : null;
       const direct = !parent || parent.isRoot;
@@ -1330,7 +1738,7 @@ window.__ModuleLoader__.load({
       const fullRoute = direct ? t('teamDirect') : t('teamReportsTo', { name: parentName });
       const depth = node.orgDepth || 1;
       const title = personaTitle(node, t);
-      const shared = { byId, t, selectedId, hoveredId, transients, flash, registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip };
+      const shared = { byId, t, selectedId, hoveredId, transients, flash, registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory };
       return h('section', {
         className: 'kairo-team ' + (entry.children.length ? 'is-branch' : 'is-leaf') + (direct ? ' is-direct' : ' is-nested'),
         'data-agent-id': node.id, 'data-depth': depth, 'data-tone': node.roleTone || 'sage',
@@ -1345,7 +1753,7 @@ window.__ModuleLoader__.load({
         h(Worker, {
           node, isRoot: false, selected: selectedId === node.id, hovered: hoveredId === node.id,
           transient: transients[node.id] || null, flash: flash && flash.id === node.id ? flash : null,
-          registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, t,
+          registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory, t,
         }),
         entry.children.length
           ? h('div', { className: 'kairo-team-kids' },
@@ -1355,10 +1763,11 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function Dossier({ node, snapshot, agents, byId, nameOf, t, now, onBack, pinned = false, onPin }) {
+    function Dossier({ node, snapshot, agents, byId, nameOf, t, now, onBack, pinned = false, onPin, onOpenHistory }) {
       if (!node) return null;
       const cur = node.current || {};
-      const info = bubbleInfo(node, t);
+      const info = agentBubbleInfo(node, t);
+      const meaning = currentMeaning(node, t);
       const teamAgents = Array.isArray(agents) ? agents : [];
       const chain = chainOf(node, byId);
       const parent = node.orgParentId ? byId.get(node.orgParentId) : null;
@@ -1419,7 +1828,14 @@ window.__ModuleLoader__.load({
             ),
             cur.kind === 'tool'
               ? h('div', null,
-                  h('span', { className: 'kairo-detail-code', title: cur.tool || '' }, cur.tool || 'tool'),
+                  h('div', { className: 'kairo-meaning' },
+                    h('span', { className: 'kairo-meaning-kicker' }, '💡 ' + t('meaningTitle')),
+                    h('p', { className: 'kairo-meaning-text' }, meaning)
+                  ),
+                  h('span', { className: 'kairo-command-label' }, '⌨ ' + t('commandLabel')),
+                  h('div', { className: 'kairo-command-line' },
+                    h('span', { className: 'kairo-detail-code', title: cur.tool || '' }, cur.tool || 'tool')
+                  ),
                   h('p', { className: 'kairo-detail' }, clean(cur.detail || cur.summary || '', 600) || t('detailToolNone'))
                 )
               : (currentDetail(node, 600) ? h('p', { className: 'kairo-detail' }, currentDetail(node, 600)) : null)
@@ -1446,9 +1862,16 @@ window.__ModuleLoader__.load({
           )
         ),
         h('div', { className: 'kairo-dossier-foot' },
-          !node.isRoot
-            ? h('button', { type: 'button', className: 'kairo-dossier-btn', onClick: onBack }, '← ' + t('backToManager'))
-            : h('p', { className: 'kairo-empty-small' }, t('hoverHint'))
+          h('div', { className: 'kairo-dossier-actions' },
+            !node.isRoot
+              ? h('button', { type: 'button', className: 'kairo-dossier-btn', onClick: onBack }, '← ' + t('backToManager'))
+              : null,
+            h('button', {
+              type: 'button', className: 'kairo-dossier-btn kairo-journal-btn',
+              onClick: () => { if (onOpenHistory) onOpenHistory(node.id); }, title: t('journalOpenTitle'),
+            }, '📒 ' + t('journalOpen'))
+          ),
+          node.isRoot ? h('p', { className: 'kairo-empty-small' }, t('hoverHint')) : null
         )
       );
     }
@@ -1456,16 +1879,18 @@ window.__ModuleLoader__.load({
     function HoverCard({ tip, node, snapshot, byId, nameOf, t, vw, vh }) {
       if (!tip || !node) return null;
       const cur = node.current || {};
-      const info = bubbleInfo(node, t);
+      const info = agentBubbleInfo(node, t);
+      const meaning = currentMeaning(node, t);
       const parent = node.orgParentId ? byId.get(node.orgParentId) : null;
       const rank = node.isRoot
         ? t('hoverRootRank')
         : t('hoverRank', { depth: node.orgDepth || 1, parent: parent ? displayName(parent, t) : t('rootName') }) + (node.childCount ? ' · ' + t('teamLead', { n: node.childCount }) : '');
       const width = Math.min(326, vw - 16);
       const left = clamp(tip.rect.left + tip.rect.width / 2 - width / 2, 8, Math.max(8, vw - width - 8));
-      let top = tip.rect.top - 176;
+      const estimate = meaning ? 292 : 190;
+      let top = tip.rect.top - estimate;
       if (top < 8) top = tip.rect.bottom + 10;
-      top = clamp(top, 8, Math.max(8, vh - 210));
+      top = clamp(top, 8, Math.max(8, vh - Math.min(estimate, vh - 16) - 8));
       const task = clean(node.task, 320) || (node.isRoot ? t('rootTaskEmpty') : t('noTask'));
       const detail = currentDetail(node, 600) || t('hoverToPreview');
       return h('div', { className: 'kairo-hovercard', role: 'tooltip', style: { left, top, width } },
@@ -1482,12 +1907,17 @@ window.__ModuleLoader__.load({
           h('span', { 'aria-hidden': 'true' }, info.icon),
           h('span', null, info.text)
         ),
+        meaning ? h('div', { className: 'kairo-hover-meaning' },
+          h('span', { className: 'kairo-meaning-kicker' }, '💡 ' + t('meaningTitle')),
+          h('p', { className: 'kairo-meaning-text' }, meaning)
+        ) : null,
         cur.kind === 'tool' ? h('code', { className: 'kairo-hovercard-code' }, t('detailTool', { tool: cur.tool || 'tool' })) : null,
         h('div', { className: 'kairo-hovercard-detail' }, detail),
         h('div', { className: 'kairo-hovercard-rule' }),
         h('div', { className: 'kairo-hovercard-task' }, '📌 ' + task),
         h('div', { className: 'kairo-hovercard-hint' },
           h('span', null, t('clickToFollow')),
+          h('span', null, '📒 ' + t('doubleClickHistory')),
           node.status === 'running' && node.startedAt ? h('span', null, '⏱ ' + formatElapsed(Math.max(0, Date.now() - node.startedAt), t)) : null
         )
       );
@@ -1546,7 +1976,7 @@ window.__ModuleLoader__.load({
 
 .kairo-body { position: relative; flex: 1 1 auto; min-height: 0; display: flex; overflow: hidden; background: var(--dsw-alias-bg-base, #f2e6ce); }
 .kairo-main { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden; }
-.kairo-state { width: 100%; height: 100%; min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; color: var(--dsw-alias-label-secondary, #6d5a46); background: var(--dsw-alias-bg-base, #f7efdc); }
+        .kairo-state { width: 100%; height: 100%; min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; color: #7a6247; background: radial-gradient(circle at 50% 30%, #fffaf0 0%, #f8ebd0 64%, #eddcb9 100%); }
 .kairo-state-icon { font-size: 32px; line-height: 1; animation: kairo-float 2.4s steps(4, end) infinite; }
 .kairo-state-title { font-size: 15px; font-weight: 700; color: var(--dsw-alias-label-primary, #3c2d20); }
 .kairo-state-hint { font-size: 12px; max-width: 300px; line-height: 1.6; }
@@ -1648,9 +2078,10 @@ window.__ModuleLoader__.load({
 .kairo-root-worker .kairo-nameplate-name { font-size: 12px; }
 .kairo-root-worker .kairo-nameplate-title { font-size: 9px; }
 
-.kairo-org.is-dense .kairo-worker { padding: 9px 1px 24px; }
-.kairo-org.is-dense .kairo-bubble { font-size: 10px; padding: 3px 5px; max-width: 100%; gap: 3px; }
+.kairo-org.is-dense .kairo-worker { padding: 6px 1px 21px; }
+.kairo-org.is-dense .kairo-bubble { font-size: 10px; padding: 3px 5px; max-width: 100%; gap: 3px; white-space: normal; align-items: flex-start; }
 .kairo-org.is-dense .kairo-bubble-icon { font-size: 10px; }
+.kairo-org.is-dense .kairo-bubble-text { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-overflow: clip; overflow-wrap: anywhere; word-break: break-word; line-height: 1.25; }
 .kairo-org.is-dense .kairo-person-wrap { width: 34px; height: 48px; margin-bottom: -7px; }
 .kairo-org.is-dense .kairo-desk { min-width: 62px; max-width: 78px; height: 18px; margin-top: -8px; }
 .kairo-org.is-dense .kairo-monitor { width: 20px; height: 15px; bottom: 10px; left: 5px; }
@@ -1659,6 +2090,9 @@ window.__ModuleLoader__.load({
 .kairo-org.is-dense .kairo-nameplate { padding: 0 5px 1px; }
 .kairo-org.is-dense .kairo-nameplate-name { font-size: 9.5px; }
 .kairo-org.is-dense .kairo-nameplate-title { font-size: 8px; }
+.kairo-org.is-dense .kairo-org-head { margin-bottom: 5px; }
+.kairo-org.is-dense .kairo-team { margin-bottom: 6px; }
+.kairo-org.is-dense .kairo-team-kids > .kairo-team { margin-bottom: 3px; }
 
 .kairo-recruit-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 14px; margin: auto; color: #6a5037; max-width: 260px; }
 .kairo-recruit-face { font-size: 28px; line-height: 1; animation: kairo-float 2.6s steps(4, end) infinite; }
@@ -1730,7 +2164,7 @@ window.__ModuleLoader__.load({
     .kairo-dossier-btn { flex: 0 0 auto; align-self: flex-start; border: 2px solid #8e6238; background: #fff0cf; color: #4e341b; border-radius: 8px; font-size: 11px; font-weight: 700; padding: 4px 9px; box-shadow: 0 2px 0 rgba(80, 50, 25, .2); }
 .kairo-dossier-btn:hover { background: #fff8e6; }
 
-.kairo-hovercard { position: fixed; z-index: 2000; pointer-events: none; background: #fffaf0; color: #362719; border: 3px solid #5a3e28; border-radius: 11px; padding: 9px 11px; box-shadow: 0 4px 0 #3c2918, 0 14px 28px rgba(0, 0, 0, .28); font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif; line-height: 1.4; text-align: left; animation: kairo-tipin .12s ease-out both; max-height: 72vh; overflow: hidden; }
+.kairo-hovercard { position: fixed; z-index: 2000; pointer-events: none; background: #fffaf0; color: #362719; border: 3px solid #5a3e28; border-radius: 11px; padding: 9px 11px; box-shadow: 0 4px 0 #3c2918, 0 14px 28px rgba(0, 0, 0, .28); font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif; line-height: 1.4; text-align: left; animation: kairo-tipin .12s ease-out both; max-height: calc(100vh - 16px); overflow-y: auto; }
 .kairo-hovercard-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
 .kairo-hovercard-kicker { font-size: 10px; font-weight: 800; letter-spacing: .7px; color: #875c2d; }
 .kairo-hovercard-name { font-size: 13px; font-weight: 800; color: #33210f; margin-bottom: 5px; display: flex; align-items: baseline; gap: 6px; min-width: 0; }
@@ -1742,7 +2176,7 @@ window.__ModuleLoader__.load({
 .kairo-hovercard-detail { font-size: 11.5px; line-height: 1.5; color: #5d4833; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .kairo-hovercard-rule { border-top: 1px dashed #c5a77e; margin: 6px 0 5px; }
 .kairo-hovercard-task { font-size: 11px; line-height: 1.45; color: #6b553d; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-.kairo-hovercard-hint { margin-top: 6px; font-size: 10px; color: #8a6b47; display: flex; justify-content: space-between; gap: 8px; }
+.kairo-hovercard-hint { margin-top: 6px; font-size: 10px; color: #8a6b47; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; }
 
 .kairo-ticker { display: flex; align-items: center; gap: 8px; min-height: 34px; flex: 0 0 34px; padding: 0 12px; border-top: 2px solid #9b7247; background: var(--dsw-alias-bg-layer-1, #f4e7cf); color: var(--dsw-alias-label-primary, #3e2d1c); overflow: hidden; }
 .kairo-ticker-label { flex: 0 0 auto; font-size: 10px; font-weight: 800; letter-spacing: .4px; background: #5a3c25; color: #ffedcd; border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
@@ -1773,6 +2207,169 @@ window.__ModuleLoader__.load({
 .kairo-clock-hand { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-clock 24s linear infinite; }
 .kairo-clock-hand-hour { animation-duration: 150s; }
 
+.kairo-follow-switch { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; padding: 2px; border: 2px solid #8f633a; border-radius: 9px; background: #f4dfb5; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45); }
+.kairo-follow-btn { display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: 23px; padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: #6c5035; font-size: 10px; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; box-shadow: none; }
+.kairo-follow-btn:hover { background: rgba(255, 248, 229, .64); }
+.kairo-follow-btn.is-on { background: #fff7e5; color: #4b311a; font-weight: 800; box-shadow: 0 1px 0 rgba(96, 62, 31, .28); }
+.kairo-follow-btn:focus-visible, .kairo-scene-select:focus-visible, .kairo-journal-btn:focus-visible, .kairo-journal-icon-btn:focus-visible, .kairo-journal-filter:focus-visible, .kairo-journal-brief-full summary:focus-visible, .kairo-journal-receipt summary:focus-visible { outline: 2px solid #d0872e; outline-offset: 1px; }
+.kairo-scene-picker { position: relative; display: inline-flex; align-items: center; height: 27px; padding: 0 0 0 5px; border: 1.5px solid #b59b79; border-radius: 7px; background: #fff7e7; flex: 0 0 auto; }
+.kairo-scene-glyph { font-size: 12px; line-height: 1; }
+.kairo-scene-select { height: 24px; max-width: 102px; padding: 0 2px 0 2px; border: 0; outline: none; background: transparent; color: #44311f; font-size: 11px; font-weight: 650; cursor: pointer; }
+
+.kairo-meaning { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 5px; padding: 6px 7px 7px; border: 1.5px solid #d8b56c; border-radius: 7px; background: linear-gradient(135deg, #fff6d9, #fffbea); box-shadow: 0 1px 0 rgba(120, 86, 34, .12); }
+.kairo-meaning-kicker { font-size: 9.5px; font-weight: 800; color: #89601f; letter-spacing: .3px; }
+.kairo-meaning-text { margin: 0; font-size: 11.5px; line-height: 1.48; color: #45311c; font-weight: 600; overflow-wrap: anywhere; }
+.kairo-command-label { display: block; margin-top: 4px; font-size: 9.5px; font-weight: 800; color: #8a6b47; letter-spacing: .25px; }
+.kairo-command-line { display: flex; align-items: center; gap: 4px; margin-top: 2px; flex-wrap: wrap; min-width: 0; }
+.kairo-command-line .kairo-detail-code { margin-top: 0; max-width: 100%; }
+.kairo-hover-meaning { margin: 5px 0 4px; padding: 5px 7px 6px; border: 1.5px solid #d9b879; border-radius: 7px; background: #fff4d6; }
+.kairo-hover-meaning .kairo-meaning-text { font-size: 11px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.kairo-dossier-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 2px; }
+.kairo-dossier-actions .kairo-dossier-btn { margin-left: 0; }
+.kairo-dossier-btn.kairo-journal-btn { margin-left: auto; background: #e6f2de; border-color: #67855c; color: #365232; }
+.kairo-dossier-btn.kairo-journal-btn:hover { background: #f1faeb; }
+.kairo-dossier-foot .kairo-empty-small { margin-top: 2px; line-height: 1.35; }
+
+.kairo-scene-fx { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.kairo-sunbeam { position: absolute; top: 3.5%; width: 90px; height: 74%; background: linear-gradient(108deg, rgba(255, 244, 190, .38), rgba(255, 245, 200, .16) 48%, rgba(255, 247, 214, 0) 76%); filter: blur(2.5px); transform-origin: top left; animation: kairo-beam 7s ease-in-out infinite alternate; }
+.kairo-sunbeam-a { left: 63%; transform: rotate(21deg); }
+.kairo-sunbeam-b { left: 83%; opacity: .72; transform: rotate(19deg) scale(.86); animation-delay: -3s; }
+.kairo-mote { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff8c9; box-shadow: 0 0 7px 2px rgba(255, 233, 150, .7); opacity: .65; animation: kairo-mote 6s ease-in-out infinite alternate; }
+.kairo-mote-0 { left: 68%; top: 36%; animation-delay: -1s; }
+.kairo-mote-1 { left: 75%; top: 47%; animation-delay: -4s; }
+.kairo-mote-2 { left: 58%; top: 55%; animation-delay: -2.5s; }
+.kairo-mote-3 { left: 87%; top: 42%; animation-delay: -5s; }
+.kairo-mote-4 { left: 80%; top: 64%; animation-delay: -3s; }
+.kairo-mote-5 { left: 46%; top: 65%; animation-delay: -0.6s; }
+.kairo-mote-6 { left: 64%; top: 75%; animation-delay: -4.6s; }
+.kairo-mote-7 { left: 91%; top: 70%; animation-delay: -2s; }
+.kairo-mote-8 { left: 72%; top: 26%; animation-delay: -5.4s; }
+
+.kairo-fx-rain { background: linear-gradient(180deg, rgba(69, 105, 141, .16), rgba(73, 112, 149, .06) 54%, rgba(69, 100, 127, .02)); }
+.kairo-rain-glass { position: absolute; top: 5.1%; height: 13.7%; overflow: hidden; border-radius: 3px; opacity: .8; background-image: repeating-linear-gradient(103deg, transparent 0 8px, rgba(226, 244, 255, .78) 8px 9px, transparent 9px 19px); background-size: 140% 100%; animation: kairo-rainfall .55s linear infinite; }
+.kairo-rain-glass-l { left: 61.6%; width: 13.6%; }
+.kairo-rain-glass-r { left: 78.2%; width: 13.6%; }
+.kairo-rain-ripple { position: absolute; width: 22px; height: 8px; border: 1.5px solid rgba(206, 233, 247, .64); border-radius: 50%; animation: kairo-ripple 2.8s ease-out infinite; }
+.kairo-rain-ripple-0 { left: 40%; top: 66%; animation-delay: -0.3s; }
+.kairo-rain-ripple-1 { left: 63%; top: 76%; animation-delay: -1.7s; }
+.kairo-rain-ripple-2 { left: 84%; top: 58%; animation-delay: -0.9s; }
+.kairo-rain-ripple-3 { left: 28%; top: 82%; animation-delay: -2.2s; }
+
+.kairo-fx-sunset { background: linear-gradient(158deg, rgba(255, 143, 83, .22), rgba(255, 175, 103, .11) 46%, rgba(255, 191, 121, 0) 78%); }
+.kairo-dusk-sun { position: absolute; left: 67%; top: 6%; width: 31px; height: 31px; border-radius: 50%; background: radial-gradient(circle at 37% 34%, #fffbe0, #ffe08a 58%, #ffad5c); box-shadow: 0 0 22px 8px rgba(255, 167, 88, .52); animation: kairo-glow 4.2s ease-in-out infinite; }
+.kairo-dusk-haze { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: linear-gradient(0deg, rgba(172, 85, 67, .16), rgba(255, 167, 103, 0)); }
+.kairo-dusk-leaf { position: absolute; top: -8%; width: 10px; height: 7px; border-radius: 75% 0 75% 0; opacity: .88; animation: kairo-leaf-fall 10s linear infinite; }
+.kairo-dusk-leaf-a { left: 35%; background: #dc8846; animation-delay: -1.5s; animation-duration: 11s; }
+.kairo-dusk-leaf-b { left: 53%; background: #e9a854; animation-delay: -6.4s; animation-duration: 9s; }
+.kairo-dusk-leaf-c { left: 70%; background: #c96e49; animation-delay: -3.8s; animation-duration: 12s; }
+.kairo-dusk-leaf-d { left: 83%; background: #e19a52; animation-delay: -8.2s; animation-duration: 13s; }
+.kairo-dusk-leaf-e { left: 45%; background: #d47b50; animation-delay: -4.8s; animation-duration: 8s; }
+
+.kairo-fx-night { background: radial-gradient(ellipse at 60% 18%, rgba(103, 131, 183, .22), transparent 56%), linear-gradient(180deg, rgba(18, 29, 70, .66), rgba(27, 37, 82, .52) 48%, rgba(37, 30, 71, .48)); }
+.kairo-star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff8c7; box-shadow: 0 0 5px 1.5px rgba(255, 237, 154, .85); animation: kairo-twinkle 2.4s ease-in-out infinite alternate; }
+.kairo-moon { position: absolute; left: 84.2%; top: 5.7%; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fffde9, #ffe99c 62%, #f6c568); box-shadow: 0 0 18px 5px rgba(255, 224, 138, .72); animation: kairo-glow 4.4s ease-in-out infinite; }
+.kairo-lanterns { position: absolute; left: 5%; right: 3%; top: 3px; height: 20px; display: flex; align-items: flex-start; justify-content: space-between; padding: 0 3%; }
+.kairo-lanterns::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; border-top: 2px dotted rgba(255, 223, 147, .6); }
+.kairo-lanterns i { position: relative; display: block; width: 8px; height: 10px; margin-top: 5px; border-radius: 50% 50% 45% 45%; background: radial-gradient(circle at 40% 30%, #fff5b8, #ffc75d 60%, #e79045); box-shadow: 0 0 10px 3px rgba(255, 195, 96, .64); animation: kairo-glow 3s ease-in-out infinite; }
+.kairo-lanterns i:nth-child(odd) { margin-top: 10px; animation-delay: -1.4s; }
+.kairo-lanterns i:nth-child(3n) { margin-top: 7px; animation-delay: -0.6s; }
+.kairo-firefly { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff0a0; box-shadow: 0 0 8px 3px rgba(255, 221, 110, .82); animation: kairo-firefly 4.5s ease-in-out infinite alternate; }
+.kairo-firefly-0 { left: 27%; top: 70%; animation-delay: -1s; }
+.kairo-firefly-1 { left: 49%; top: 59%; animation-delay: -3.2s; }
+.kairo-firefly-2 { left: 72%; top: 82%; animation-delay: -2s; }
+.kairo-firefly-3 { left: 88%; top: 66%; animation-delay: -4s; }
+.kairo-panel[data-scene="night"] .kairo-titlebar { background: linear-gradient(180deg, #40507f, #2a3761); border-bottom-color: #1c2747; }
+.kairo-panel[data-scene="night"] .kairo-title-text b { color: #fff2d0; text-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
+.kairo-panel[data-scene="night"] .kairo-title-text small { color: #ead9b2; }
+.kairo-panel[data-scene="night"] .kairo-window-btn { background: #f3e3c2; border-color: #8f6f50; }
+.kairo-panel[data-scene="sunset"] .kairo-titlebar { background: linear-gradient(180deg, #f5bf83, #eaa36d); }
+
+.kairo-journal-layer { position: absolute; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(47, 33, 20, .48); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); border-radius: inherit; }
+.kairo-journal { width: min(690px, 100%); height: min(570px, 100%); max-height: 100%; display: flex; flex-direction: column; overflow: hidden; border: 3px solid #5a3e28; border-radius: 14px; background: #fff7e6; color: #3a2a1a; box-shadow: 0 5px 0 #2f2116, 0 18px 40px rgba(0, 0, 0, .35); font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif; line-height: 1.4; text-align: left; animation: kairo-pop .16s ease-out both; }
+.kairo-journal-head { display: flex; align-items: center; gap: 11px; flex: 0 0 auto; padding: 9px 12px; border-bottom: 2px solid #c69a5e; background: linear-gradient(180deg, #ffe2a4, #f9cb7f); }
+.kairo-journal-avatar { width: 42px; height: 52px; flex: 0 0 auto; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; border: 2px solid #b48655; border-radius: 9px; background: #fff2d3; box-shadow: 0 2px 0 rgba(80, 50, 20, .2); }
+.kairo-journal-avatar .kairo-person-wrap { width: 36px; height: 48px; flex: 0 0 auto; }
+.kairo-journal-avatar .kairo-person { width: 100%; height: 100%; }
+.kairo-journal-heading { min-width: 0; flex: 1 1 auto; }
+.kairo-journal-heading h2 { margin: 0; font-size: 15.5px; line-height: 1.3; font-weight: 800; color: #3d2a18; letter-spacing: .2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kairo-journal-role { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 2px 0 0; font-size: 10.5px; font-weight: 700; color: #705330; line-height: 1.4; }
+.kairo-journal-role span { font-weight: 500; color: #80633e; }
+.kairo-journal-head-actions { display: flex; gap: 5px; flex: 0 0 auto; }
+.kairo-journal-icon-btn { width: 29px; height: 29px; display: grid; place-items: center; padding: 0; border: 2px solid #8f633a; border-radius: 8px; background: #fff4d9; color: #56371f; font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; box-shadow: 0 2px 0 #996b3d; }
+.kairo-journal-icon-btn:hover:not(:disabled) { background: #fffaf0; }
+.kairo-journal-icon-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.kairo-journal-icon-btn:disabled { opacity: .5; cursor: default; }
+.kairo-journal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 13px 15px 18px; background-color: #fffaf0; background-image: linear-gradient(rgba(160, 130, 85, .075) 1px, transparent 1px); background-size: 100% 24px; }
+.kairo-journal-state { height: 100%; min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 24px; color: #6c5439; text-align: center; }
+.kairo-journal-state .kairo-journal-state-icon { font-size: 34px; line-height: 1.2; }
+.kairo-journal-state b { font-size: 13px; color: #4c3520; overflow-wrap: anywhere; }
+.kairo-journal-state p { margin: 0 0 4px; font-size: 11px; color: #7e6448; max-width: 420px; line-height: 1.5; }
+.kairo-journal-warn { margin: 0 0 8px; padding: 5px 8px; border: 1.5px solid #d99b7e; border-radius: 7px; background: #fff0e6; color: #844f35; font-size: 10.5px; overflow-wrap: anywhere; }
+.kairo-journal-brief { position: relative; margin: 0 0 9px; padding: 9px 12px 10px; border: 2px solid #d4b178; border-radius: 10px; background: linear-gradient(135deg, #fff3cf, #fff9e8); box-shadow: 0 2px 0 rgba(100, 70, 30, .1); }
+.kairo-journal-brief::before { content: ""; position: absolute; top: -6px; left: 17px; width: 36px; height: 10px; border-radius: 2px; background: rgba(242, 170, 90, .72); transform: rotate(-2deg); box-shadow: 0 1px 0 rgba(120, 74, 35, .15); }
+.kairo-journal-brief-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 2px; font-size: 10px; color: #7a5b36; }
+.kairo-journal-brief-top b { font-size: 10.5px; font-weight: 800; color: #664324; letter-spacing: .25px; }
+.kairo-journal-brief-top span { flex: 0 0 auto; }
+.kairo-journal-from { margin-bottom: 3px; font-size: 10px; color: #826440; }
+.kairo-journal-brief-title { margin: 0; font-size: 14.5px; line-height: 1.45; font-weight: 800; color: #3d2a17; overflow-wrap: anywhere; }
+.kairo-journal-brief-empty { margin: 0; font-size: 12px; font-weight: 600; color: #6e563c; line-height: 1.5; }
+.kairo-journal-brief-full { margin-top: 5px; font-size: 10.5px; line-height: 1.5; color: #6e563c; }
+.kairo-journal-brief-full summary { color: #805b2e; font-weight: 700; cursor: pointer; }
+.kairo-journal-brief-full p { margin: 4px 0 0; padding: 5px 7px; max-height: 95px; overflow-y: auto; border-left: 2px solid #d8b071; background: rgba(255, 253, 244, .6); white-space: pre-wrap; overflow-wrap: anywhere; }
+.kairo-journal-report { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 9px; padding: 6px 9px; border: 1.5px solid #8bb0a0; border-radius: 8px; background: #e9f5e4; color: #335a38; font-size: 11px; line-height: 1.45; }
+.kairo-journal-report > span { flex: 0 0 auto; }
+.kairo-journal-report b { flex: 0 0 auto; font-weight: 800; }
+.kairo-journal-report.is-outgoing { border-color: #c5b37e; background: #fbf5de; color: #69562b; }
+.kairo-journal-report.is-pending, .kairo-journal-report.is-unconfirmed { border-color: #c5b37e; background: #fbf5de; color: #69562b; }
+.kairo-journal-report.is-error { border-color: #d8a394; background: #fff0e7; color: #824a39; }
+.kairo-journal-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: 0 0 9px; }
+.kairo-journal-filter { height: 25px; padding: 0 9px; border: 1.5px solid #bfa47e; border-radius: 20px; background: #fff8e9; color: #6e5334; font-size: 11px; font-weight: 650; line-height: 1; cursor: pointer; white-space: nowrap; }
+.kairo-journal-filter:hover { background: #fffdf5; }
+.kairo-journal-filter.is-on { border-color: #9a6a30; background: #ffdc94; color: #4f3213; font-weight: 800; box-shadow: 0 1px 0 rgba(100, 65, 25, .18); }
+.kairo-journal-tally { margin-left: auto; font-size: 10px; color: #806342; white-space: nowrap; }
+.kairo-journal-omitted { margin: 0 0 8px; font-size: 10px; color: #8a6b47; }
+.kairo-journal-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 28px 16px; color: #876b4b; font-size: 11px; text-align: center; }
+.kairo-journal-empty .kairo-journal-empty-icon { font-size: 26px; }
+.kairo-journal-timeline { display: flex; flex-direction: column; gap: 8px; }
+.kairo-journal-event { padding: 8px 10px 9px; border: 1.5px solid #c8aa7e; border-left-width: 4px; border-radius: 9px; background: #fffdf7; box-shadow: 0 2px 0 rgba(85, 60, 30, .08); }
+.kairo-journal-event.is-pending { border-left-color: #dfae4e; }
+.kairo-journal-event.is-ok { border-left-color: #70a176; }
+.kairo-journal-event.is-error { border-left-color: #cf7865; }
+.kairo-journal-event.is-incomplete { border-left-color: #b99a72; }
+.kairo-journal-event-top { display: flex; align-items: flex-start; gap: 7px; }
+.kairo-journal-event-icon { width: 25px; height: 25px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid #d2b88f; border-radius: 6px; background: #f7e8cc; font-size: 13px; line-height: 1; }
+.kairo-journal-event-head { flex: 1 1 auto; min-width: 0; }
+.kairo-journal-event-head b { display: block; font-size: 12.5px; line-height: 1.4; font-weight: 800; color: #3f2c19; overflow-wrap: anywhere; }
+.kairo-journal-event-head small { display: block; margin-top: 1px; font-size: 10px; color: #856748; line-height: 1.4; }
+.kairo-journal-status { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; margin-top: 1px; padding: 2px 6px; border: 1px solid #c8aa7e; border-radius: 5px; font-size: 9.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; background: #faf0dd; color: #745534; }
+.kairo-journal-status.is-ok { border-color: #9cbf9b; background: #eaf5e4; color: #396340; }
+.kairo-journal-status.is-error { border-color: #dba493; background: #fff0e8; color: #894f3b; }
+.kairo-journal-status.is-pending { border-color: #ddbf7b; background: #fff5d8; color: #7d5b21; }
+.kairo-journal-command-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: 6px 0 0 32px; }
+.kairo-journal-command-tag { flex: 0 0 auto; padding: 2px 5px; border: 1px solid #d2bda0; border-radius: 4px; background: #f6ecda; color: #75583a; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+.kairo-journal-command-row code { min-width: 0; max-width: 100%; padding: 2px 5px; border: 1px solid #d2bca0; border-radius: 4px; background: #f8f0e1; color: #5e452c; font: 600 10px/1.45 ui-monospace, Consolas, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kairo-journal-event-detail { margin: 4px 0 0 32px; font-size: 11px; line-height: 1.55; color: #6c543b; overflow-wrap: anywhere; }
+.kairo-journal-receipt { margin: 6px 0 0 32px; font-size: 10.5px; color: #71593f; }
+.kairo-journal-receipt summary { cursor: pointer; font-weight: 700; color: #80613e; }
+.kairo-journal-receipt pre { margin: 4px 0 0; padding: 6px 7px; max-height: 125px; overflow: auto; border: 1px solid #d4bea1; border-radius: 5px; background: #fcf6eb; color: #513e2c; font: 10px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.kairo-journal-note { padding: 7px 10px 8px; border: 1.5px solid #d6bf9c; border-radius: 9px; background: #fff9ed; box-shadow: 0 2px 0 rgba(85, 60, 30, .06); }
+.kairo-journal-note.is-assistant { border-color: #9fc2c8; background: #f2fbf8; }
+.kairo-journal-note.is-user { border-color: #d9b888; background: #fff6e2; }
+.kairo-journal-note-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 10.5px; color: #73593d; }
+.kairo-journal-note-top b { font-size: 11px; font-weight: 800; color: #4c3824; }
+.kairo-journal-note-top span { flex: 0 0 auto; font-size: 9.5px; color: #8a6e50; }
+.kairo-journal-note p { margin: 4px 0 0; font-size: 11.5px; line-height: 1.6; color: #513d2a; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@keyframes kairo-beam { from { opacity: .5; } to { opacity: .9; } }
+@keyframes kairo-mote { from { transform: translate(0, 0); opacity: .35; } to { transform: translate(11px, -13px); opacity: .8; } }
+@keyframes kairo-rainfall { from { background-position: 0 0; } to { background-position: 18px 42px; } }
+@keyframes kairo-ripple { 0% { transform: scale(.55); opacity: .75; } 100% { transform: scale(1.65); opacity: 0; } }
+@keyframes kairo-glow { 0%, 100% { filter: brightness(1); opacity: .92; } 50% { filter: brightness(1.13); opacity: 1; } }
+@keyframes kairo-leaf-fall { 0% { transform: translate(0, 0) rotate(18deg); } 35% { transform: translate(16px, 36vh) rotate(160deg); } 70% { transform: translate(-10px, 72vh) rotate(310deg); } 100% { transform: translate(13px, 108vh) rotate(480deg); } }
+@keyframes kairo-twinkle { from { opacity: .35; transform: scale(.8); } to { opacity: 1; transform: scale(1.15); } }
+@keyframes kairo-firefly { 0% { transform: translate(0, 0); opacity: .35; } 50% { opacity: 1; } 100% { transform: translate(12px, -15px); opacity: .45; } }
+
 @keyframes kairo-blink { 0%, 65% { opacity: 1; } 66%, 100% { opacity: .3; } }
 @keyframes kairo-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes kairo-pop { 0% { transform: scale(.86) translateY(2px); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
@@ -1799,11 +2396,15 @@ window.__ModuleLoader__.load({
   .kairo-title-text b { font-size: 15px; letter-spacing: .4px; }
   .kairo-project-label { display: none; }
   .kairo-project-select { max-width: 220px; }
+  .kairo-follow-label { display: none; }
+  .kairo-follow-btn { padding: 0 5px; }
   .kairo-titlebar { gap: 7px; padding: 0 7px 0 9px; }
   .kairo-window-btn { width: 26px; height: 26px; }
   .kairo-toolbar { padding: 5px 7px; }
   .kairo-queue { display: none; }
   .kairo-root-worker .kairo-bubble { font-size: 11px; }
+  .kairo-journal-layer { padding: 8px; }
+  .kairo-journal { width: 100%; height: 100%; }
 }
 @media (max-width: 540px) {
   .kairo-panel { right: 6px; bottom: 6px; width: calc(100vw - 12px); height: min(680px, calc(100vh - 12px)); border-radius: 12px; }
@@ -1815,6 +2416,9 @@ window.__ModuleLoader__.load({
   .kairo-title-icon svg { width: 24px; height: 24px; }
   .kairo-title-text b { font-size: 14px; letter-spacing: 0; }
   .kairo-project-select { height: 27px; font-size: 11px; padding: 0 5px; }
+  .kairo-scene-picker { padding-left: 2px; }
+  .kairo-scene-glyph { display: none; }
+  .kairo-scene-select { max-width: 72px; font-size: 10px; }
   .kairo-btn { padding: 0 6px; font-size: 10.5px; }
   .kairo-seg-btn { padding: 0 5px; font-size: 10px; }
   .kairo-speed-label, .kairo-toolbar-sep { display: none; }
@@ -1826,6 +2430,13 @@ window.__ModuleLoader__.load({
   .kairo-root-worker .kairo-desk { max-width: 104px; }
   .kairo-ticker { padding: 0 7px; gap: 5px; }
   .kairo-ticker-text { font-size: 11px; }
+  .kairo-journal-layer { padding: 4px; }
+  .kairo-journal-head { padding: 7px 8px; gap: 7px; }
+  .kairo-journal-heading h2 { font-size: 13px; }
+  .kairo-journal-role { font-size: 10px; }
+  .kairo-journal-body { padding: 10px 9px 14px; }
+  .kairo-journal-tally { width: 100%; margin-left: 0; }
+  .kairo-journal-command-row, .kairo-journal-event-detail, .kairo-journal-receipt { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kairo-root *, .kairo-root *::before, .kairo-root *::after, .kairo-hovercard, .kairo-pill, .kairo-header-btn { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
@@ -1851,7 +2462,10 @@ window.__ModuleLoader__.load({
       const active = !!(snap && (snap.rootId === sessionId || (snap.agents || []).some((a) => a.id === sessionId)));
       return h('button', {
         type: 'button', className: 'kairo-header-btn' + (active ? ' is-active' : ''),
-        onClick: () => bus.openOffice(sessionId || null),
+        // In follow mode this button is just another way to open the current
+        // conversation's office; it must not silently turn following into a pin.
+        // In fixed mode an explicit click on another session's button does pin it.
+        onClick: () => bus.openOffice(s.mode === 'follow' ? null : (sessionId || null)),
         title: t('openOffice'), 'aria-label': t('openOffice'),
       }, h(KairoIcon, { size: 17 }), h('span', null, t('appTitle')));
     }
@@ -1862,6 +2476,196 @@ window.__ModuleLoader__.load({
       const name = clean(project.name || '', 28);
       const label = name && name !== title ? title + ' · ' + name : title;
       return project.activeCount ? label + ' (' + project.activeCount + ')' : label;
+    }
+
+    function clockLabel(at) {
+      if (!at) return '';
+      const d = new Date(Number(at));
+      if (isNaN(d.getTime())) return '';
+      const pad = (n) => String(n).padStart(2, '0');
+      return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+
+    function JournalModal({ history, agent, byId, t, onClose, onRetry, onRefresh }) {
+      const [filter, setFilter] = useState('all');
+      const agentId = (agent && agent.id) || history.agentId || '';
+      const closeRef = useRef(onClose);
+      closeRef.current = onClose;
+      useEffect(() => { setFilter('all'); }, [agentId]);
+      useEffect(() => {
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') return;
+          event.preventDefault();
+          event.stopPropagation();
+          closeRef.current();
+        };
+        document.addEventListener('keydown', onKeyDown, true);
+        return () => document.removeEventListener('keydown', onKeyDown, true);
+      }, []);
+      if (!agent) return null;
+      const data = history.data && history.data.agent && history.data.agent.id === agentId ? history.data : null;
+      const hist = data && data.history && typeof data.history === 'object' ? data.history : null;
+      const items = hist && Array.isArray(hist.items) ? hist.items : [];
+      const toolCount = items.reduce((n, item) => n + (item.kind === 'tool' ? 1 : 0), 0);
+      const noteCount = items.length - toolCount;
+      const shown = items.filter((item) => filter === 'all' || (filter === 'tools' && item.kind === 'tool') || (filter === 'notes' && item.kind !== 'tool'));
+      const delegation = (hist && hist.delegation) || {};
+      const report = hist && hist.report ? hist.report : null;
+      const parent = byId(delegation.parentId || agent.parentId);
+      const parentName = parent ? displayName(parent, t) : t('rootName');
+      const briefText = clean(delegation.description || delegation.prompt || (agent.isRoot ? agent.task : ''), 1200);
+      const hasDelegation = !!(briefText || (delegation && delegation.state && delegation.state !== 'none'));
+      const statusMap = {
+        pending: ['journalToolPending', 'is-pending'],
+        ok: ['journalToolOk', 'is-ok'],
+        error: ['journalToolError', 'is-error'],
+        incomplete: ['journalToolIncomplete', 'is-incomplete'],
+      };
+      const reportLine = report && report.state === 'delivered'
+        ? t('journalReportDelivered', { name: parentName })
+        : report && report.state === 'outgoing'
+          ? t('journalReportOutgoing')
+          : report && report.state === 'pending'
+            ? t('journalReportPending')
+            : report && report.state === 'unconfirmed' ? t('journalReportUnconfirmed') : '';
+      const summaryLine = hist && hist.summary
+        ? t('journalSummary', { tools: toolCount, ok: Number(hist.summary.succeeded) || 0, bad: Number(hist.summary.failed) || 0 })
+        : '';
+
+      let body = null;
+      if (!hist) {
+        body = h('div', { className: 'kairo-journal-state' },
+          h('span', { className: 'kairo-journal-state-icon', 'aria-hidden': 'true' }, history.error ? '📕' : '📖'),
+          h('b', null, history.error ? t('journalError') : t('journalLoading')),
+          h('p', null, history.error ? clean(history.error, 140) : t('journalLoadingHint')),
+          history.error ? h('button', { type: 'button', className: 'kairo-btn', onClick: onRetry }, '↻ ' + t('journalRetry')) : null
+        );
+      } else {
+        body = h(React.Fragment, null,
+          history.error ? h('div', { className: 'kairo-journal-warn' }, '⚠ ' + clean(history.error, 160)) : null,
+          h('section', { className: 'kairo-journal-brief' },
+            h('div', { className: 'kairo-journal-brief-top' },
+              h('b', null, '🧾 ' + t(agent.isRoot ? 'journalRootBrief' : 'journalDelegated')),
+              delegation.at ? h('span', null, clockLabel(delegation.at)) : null
+            ),
+            hasDelegation && !agent.isRoot
+              ? h('div', { className: 'kairo-journal-from' }, t('journalDelegatedBy', { name: parentName }))
+              : null,
+            hasDelegation
+              ? h('p', { className: 'kairo-journal-brief-title' }, agent.isRoot ? clean(agent.task || briefText, 220) : '“' + missionText(agent, t) + '”')
+              : h('p', { className: 'kairo-journal-brief-empty' }, t('journalNoBrief')),
+            briefText ? h('details', { className: 'kairo-journal-brief-full' },
+              h('summary', null, t('journalBriefFull')),
+              h('p', null, briefText)
+            ) : null
+          ),
+          reportLine ? h('div', { className: 'kairo-journal-report is-' + (report.state || 'none') },
+            h('span', { 'aria-hidden': 'true' }, report.state === 'delivered' ? '📮' : report.state === 'pending' ? '⏳' : '📨'),
+            h('div', null, h('b', null, t('journalReport') + ' · '), reportLine)
+          ) : null,
+          h('div', { className: 'kairo-journal-filters', role: 'group', 'aria-label': t('journalOpen') },
+            [['all', 'journalAll', items.length], ['tools', 'journalTools', toolCount], ['notes', 'journalNotes', noteCount]].map(([value, key, count]) =>
+              h('button', {
+                key: value, type: 'button', className: 'kairo-journal-filter' + (filter === value ? ' is-on' : ''),
+                'aria-pressed': filter === value, onClick: () => setFilter(value),
+              }, t(key) + ' · ' + count)
+            ),
+            summaryLine ? h('span', { className: 'kairo-journal-tally' }, summaryLine) : null
+          ),
+          Number(hist.omitted) > 0 ? h('div', { className: 'kairo-journal-omitted' }, '📦 ' + t('journalOmitted', { n: hist.omitted })) : null,
+          !shown.length
+            ? h('div', { className: 'kairo-journal-empty' }, h('span', { 'aria-hidden': 'true' }, '🍃'), h('p', null, t('journalEmpty')))
+            : h('div', { className: 'kairo-journal-timeline' },
+                shown.map((item) => {
+                  if (item.kind !== 'tool') {
+                    const who = item.role === 'assistant'
+                      ? displayName(agent, t)
+                      : item.origin === 'subagent-settled'
+                        ? t('journalSubagentSettled')
+                        : item.origin === 'agent-message'
+                          ? t('journalFromAgent')
+                          : t('journalYou');
+                    const label = item.origin === 'subagent-settled' ? '📬 '
+                      : item.origin === 'agent-message' ? '💬 '
+                        : item.role === 'assistant' ? '✎ ' : '👤 ';
+                    return h('article', {
+                      key: item.id || item.seq, className: 'kairo-journal-note is-' + (item.role === 'assistant' ? 'assistant' : 'user'),
+                      'data-kind': 'note',
+                    },
+                      h('div', { className: 'kairo-journal-note-top' },
+                        h('b', null, label + who),
+                        h('span', null, clockLabel(item.at))
+                      ),
+                      h('p', null, clean(item.text || t('journalMysteryMessage'), 1600))
+                    );
+                  }
+                  const stateInfo = statusMap[item.status] || ['journalToolIncomplete', 'is-incomplete'];
+                  const detail = clean(item.detail || '', 320);
+                  const reply = item.errorText || item.resultText || '';
+                  const when = clockLabel(item.at || item.startedAt || item.endedAt);
+                  const duration = item.durationMs != null ? t('journalDuration', { d: formatElapsed(item.durationMs, t) }) : '';
+                  return h('article', {
+                    key: item.id || item.seq, className: 'kairo-journal-event is-' + (item.status || 'incomplete'),
+                    'data-kind': 'tool', 'data-status': item.status || 'incomplete', 'data-tool': item.name || '',
+                  },
+                    h('div', { className: 'kairo-journal-event-top' },
+                      h('span', { className: 'kairo-journal-event-icon', 'aria-hidden': 'true' }, GROUP_ICON[item.group] || '🛠️'),
+                      h('div', { className: 'kairo-journal-event-head' },
+                        h('b', null, item.meaning || t('journalMysteryMessage')),
+                        h('small', null, when + (duration ? ' · ' + duration : ''))
+                      ),
+                      h('span', { className: 'kairo-journal-status ' + stateInfo[1] },
+                        item.orphan ? t('journalToolOrphan') : t(stateInfo[0])
+                      )
+                    ),
+                    h('div', { className: 'kairo-journal-command-row' },
+                      h('span', { className: 'kairo-journal-command-tag' }, GROUP_ICON[item.group] || '⌨ ' + t('commandLabel')),
+                      h('code', null, item.command || item.name || 'tool')
+                    ),
+                    detail ? h('p', { className: 'kairo-journal-event-detail' }, detail) : null,
+                    reply ? h('details', { className: 'kairo-journal-receipt' },
+                      h('summary', null, '📎 ' + t('journalResult')),
+                      h('pre', null, reply)
+                    ) : null
+                  );
+                })
+              )
+        );
+      }
+
+      return h('div', {
+        className: 'kairo-journal-layer', onMouseDown: (event) => { if (event.target === event.currentTarget) onClose(); },
+      },
+        h('section', {
+          className: 'kairo-journal', role: 'dialog', 'aria-modal': 'true',
+          'aria-label': t('journalFor', { name: displayName(agent, t) }),
+          'data-agent-id': agent.id, 'data-journal-filter': filter,
+        },
+          h('header', { className: 'kairo-journal-head' },
+            h('span', { className: 'kairo-journal-avatar', 'aria-hidden': 'true' },
+              h(PixelPerson, { variant: agent.colorIndex || 0, state: agent.status === 'running' ? 'working' : 'idle', isRoot: !!agent.isRoot })
+            ),
+            h('div', { className: 'kairo-journal-heading' },
+              h('h2', null, '📒 ' + t('journalFor', { name: displayName(agent, t) })),
+              h('p', { className: 'kairo-journal-role' },
+                personaTitle(agent, t),
+                h('span', null, t('journalSubtitle'))
+              )
+            ),
+            h('div', { className: 'kairo-journal-head-actions' },
+              h('button', {
+                type: 'button', className: 'kairo-journal-icon-btn', 'data-kairo-action': 'journal-refresh',
+                onClick: onRefresh, disabled: !!history.loading, title: t('journalRefresh'), 'aria-label': t('journalRefresh'),
+              }, '↻'),
+              h('button', {
+                type: 'button', className: 'kairo-journal-icon-btn is-close', 'data-kairo-action': 'journal-close',
+                onClick: onClose, title: t('journalClose'), 'aria-label': t('journalClose'),
+              }, '×')
+            )
+          ),
+          h('div', { className: 'kairo-journal-body', 'data-kairo-journal-body': 'scroll' }, body)
+        )
+      );
     }
 
     function KairoOverlay() {
@@ -1903,7 +2707,8 @@ window.__ModuleLoader__.load({
       if (snap && snap.rootId && !projectOptions.some((p) => p.id === snap.rootId)) {
         projectOptions.unshift({ id: snap.rootId, label: clean((snap.project && (snap.project.title || snap.project.name)) || t('project'), 40) });
       }
-      const selectValue = snap ? (snap.rootId || '') : (s.rootId || '');
+      const waitingFollow = s.mode === 'follow' && !s.rootId && !s.error;
+      const selectValue = snap ? (snap.rootId || '') : (s.mode === 'fixed' ? (s.rootId || '') : '');
 
       if (!s.open) {
         return h(React.Fragment, null, h(StyleTag), h(KairoPill, { s, t, onOpen: () => bus.openOffice(null) }));
@@ -1923,6 +2728,11 @@ window.__ModuleLoader__.load({
       const leaveAgent = (id) => {
         setHoveredId((cur) => (cur === id ? null : cur));
         setTip((cur) => (cur && cur.agentId === id ? null : cur));
+      };
+      const openJournal = (id) => {
+        if (!id) return;
+        setTip(null); setHoveredId(null);
+        bus.openHistory(id);
       };
 
       const startDrag = (event) => {
@@ -1972,9 +2782,9 @@ window.__ModuleLoader__.load({
       if (!snap) {
         sceneContent = h('div', { className: 'kairo-main' },
           h('div', { className: 'kairo-state' },
-            h('span', { className: 'kairo-state-icon', 'aria-hidden': 'true' }, s.error ? '📭' : '🏗️'),
-            h('div', { className: 'kairo-state-title' }, s.error ? t('errorPrefix') : t('loading')),
-            h('div', { className: 'kairo-state-hint' }, s.error ? clean(s.error, 140) : t('appSubtitle')),
+            h('span', { className: 'kairo-state-icon', 'aria-hidden': 'true' }, s.error ? '📭' : waitingFollow ? '🧭' : '🏗️'),
+            h('div', { className: 'kairo-state-title' }, s.error ? t('errorPrefix') : waitingFollow ? t('followWaitingTitle') : t('loading')),
+            h('div', { className: 'kairo-state-hint' }, s.error ? clean(s.error, 140) : waitingFollow ? t('followWaitingHint') : t('appSubtitle')),
             s.error ? h('button', { type: 'button', className: 'kairo-btn', onClick: () => bus.fetchNow() }, '↻ ' + t('retry')) : null
           )
         );
@@ -2011,13 +2821,14 @@ window.__ModuleLoader__.load({
           h('div', { className: 'kairo-main' },
             h('div', { className: 'kairo-scene', ref: sceneRef },
               h(Backdrop),
+              h(SceneFx, { scene: s.scene || 'morning' }),
               h('div', { className: 'kairo-root-zone' },
                 h(Worker, {
                   key: rootNode.id, node: rootNode, isRoot: true,
                   selected: s.selectedId === rootNode.id, hovered: hoveredId === rootNode.id,
                   transient: rootTransient, flash: rootFlash,
                   registerRef, onSelect: chooseAgent, onHoverAgent: setHoveredId,
-                  onLeaveAgent: leaveAgent, onShowTip: showTip, onHideTip: hideTip, t,
+                  onLeaveAgent: leaveAgent, onShowTip: showTip, onHideTip: hideTip, onOpenHistory: openJournal, t,
                 })
               ),
               h('div', { className: 'kairo-agents-zone' },
@@ -2031,7 +2842,7 @@ window.__ModuleLoader__.load({
                         key: entry.node.id, entry, byId, t,
                         selectedId: s.selectedId, hoveredId, transients: s.transients, flash: s.flash,
                         registerRef, onSelect: chooseAgent, onHoverAgent: setHoveredId,
-                        onLeaveAgent: leaveAgent, onShowTip: showTip, onHideTip: hideTip,
+                        onLeaveAgent: leaveAgent, onShowTip: showTip, onHideTip: hideTip, onOpenHistory: openJournal,
                       }))
                     )
                   : h('div', { className: 'kairo-recruit-empty' },
@@ -2047,13 +2858,18 @@ window.__ModuleLoader__.load({
             node: viewNode, snapshot: snap, agents, byId, nameOf, t, now,
             onBack: () => bus.selectAgent(null), pinned: !!(s.selectedId && s.selectedId === viewNode.id),
             onPin: (id) => bus.selectAgent(!id || id === rootNode.id ? null : id),
+            onOpenHistory: openJournal,
           })
         );
       }
 
       const latestFeed = snap && snap.feed && snap.feed.length ? snap.feed[snap.feed.length - 1] : null;
-      const statusText = s.error ? t('offline') : (s.loading && !snap) ? t('loading') : s.paused ? t('pausedShort') : t('live');
-      const dotClass = (s.error ? ' is-offline' : '') + ((s.loading && !snap) ? ' is-loading' : '');
+      const modeKey = s.mode === 'follow' ? 'followMode' : 'fixedMode';
+      const statusText = s.error ? t('offline')
+        : waitingFollow ? t('followWaitingTitle')
+          : (s.loading && !snap) ? t('loading')
+            : (s.paused ? t('pausedShort') : t('live')) + ' · ' + t(modeKey);
+      const dotClass = (s.error ? ' is-offline' : '') + ((s.loading && !snap) || waitingFollow ? ' is-loading' : '');
       const titlebar = h('div', {
         className: 'kairo-titlebar',
         onPointerDown: startDrag,
@@ -2071,12 +2887,24 @@ window.__ModuleLoader__.load({
           h('select', {
             className: 'kairo-project-select', 'aria-label': t('project'), title: t('project'),
             value: selectValue, disabled: !projectOptions.length,
-            onChange: (event) => bus.setRoot(event.target.value),
+            onChange: (event) => bus.setFixedProject(event.target.value),
           },
             projectOptions.length
               ? projectOptions.map((p) => h('option', { key: p.id, value: p.id }, p.label))
               : h('option', { value: '' }, t('loading'))
           )
+        ),
+        h('div', { className: 'kairo-follow-switch', role: 'group', 'aria-label': t('followMode') + ' / ' + t('fixedMode') },
+          h('button', {
+            type: 'button', className: 'kairo-follow-btn' + (s.mode === 'follow' ? ' is-on' : ''),
+            'aria-pressed': s.mode === 'follow', 'data-mode': 'follow',
+            onClick: () => bus.setFollowMode(true), title: t('followSwitchTitle'), 'aria-label': t('followMode'),
+          }, h('span', { 'aria-hidden': 'true' }, '🧭'), h('span', { className: 'kairo-follow-label' }, t('followMode'))),
+          h('button', {
+            type: 'button', className: 'kairo-follow-btn' + (s.mode === 'fixed' ? ' is-on' : ''),
+            'aria-pressed': s.mode === 'fixed', 'data-mode': 'fixed',
+            onClick: () => bus.setFollowMode(false), title: t('fixedSwitchTitle'), 'aria-label': t('fixedMode'),
+          }, h('span', { 'aria-hidden': 'true' }, '📌'), h('span', { className: 'kairo-follow-label' }, t('fixedMode')))
         ),
         h('div', { className: 'kairo-window-btns' },
           h('button', {
@@ -2119,6 +2947,14 @@ window.__ModuleLoader__.load({
           )
         ),
         h('div', { className: 'kairo-tool-group kairo-toolbar-right' },
+          h('label', { className: 'kairo-scene-picker' },
+            h('span', { className: 'kairo-scene-glyph', 'aria-hidden': 'true' }, '🎬'),
+            h('select', {
+              className: 'kairo-scene-select', 'aria-label': t('journalScene'), title: t('journalScene'),
+              value: s.scene || 'morning', 'data-kairo-scene': s.scene || 'morning',
+              onChange: (event) => bus.setScene(event.target.value),
+            }, SCENES.map((key) => h('option', { key, value: key }, t('scene' + key.charAt(0).toUpperCase() + key.slice(1)))))
+          ),
           h('button', {
             type: 'button', className: 'kairo-btn' + (!s.showIdle ? ' is-on' : ''),
             onClick: () => bus.toggleIdle(), 'aria-pressed': !s.showIdle, title: t(s.showIdle ? 'showOnlyWorking' : 'showEveryone'),
@@ -2138,11 +2974,13 @@ window.__ModuleLoader__.load({
         )
       );
 
+      const journalOpen = !!(s.history && s.history.open);
       return h(React.Fragment, null,
         h(StyleTag),
         h('div', {
           ref: panelRef, className: 'kairo-root kairo-panel' + (s.maximized ? ' is-maximized' : ''),
           style: panelStyle, role: 'dialog', 'aria-label': t('appTitle'),
+          'data-scene': s.scene || 'morning', 'data-mode': s.mode || 'follow',
         },
           titlebar,
           h('div', { className: 'kairo-body' },
@@ -2150,14 +2988,18 @@ window.__ModuleLoader__.load({
             sceneContent
           ),
           ticker,
-          toolbar
+          toolbar,
+          journalOpen ? h(JournalModal, {
+            history: s.history, agent: byId(s.history.agentId), byId, t,
+            onClose: () => bus.closeHistory(), onRetry: () => bus.refreshHistory(), onRefresh: () => bus.refreshHistory(),
+          }) : null
         ),
-        tipNode ? h(HoverCard, { tip, node: tipNode, snapshot: snap, byId, nameOf, t, vw, vh }) : null
+        tipNode && !journalOpen ? h(HoverCard, { tip, node: tipNode, snapshot: snap, byId, nameOf, t, vw, vh }) : null
       );
     }
 
     return {
-      inject: ['slots', 'locale'],
+      inject: ['slots', 'locale', 'sessions'],
       apply(ctx) {
         const locale = ctx.locale || (ctx.get ? ctx.get('locale') : null);
         bus.translate = (key, params) => {
