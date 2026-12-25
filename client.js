@@ -211,6 +211,18 @@ window.__ModuleLoader__.load({
         sceneCyber: '霓虹雨巷',
         sceneOcean: '珊瑚海底',
         sceneSpace: '星环轨道',
+        formCyberCourier: '霓虹信使',
+        formCyberScanner: '霓虹侦察员',
+        formCyberSpirit: '霓虹鹿灵',
+        formCyberMechanic: '霓虹机师',
+        formOceanKoi: '锦鲤人鱼',
+        formOceanGold: '流光金鱼',
+        formOceanDolphin: '潮汐海豚',
+        formOceanShark: '星鳍小鲨',
+        formSpacePilot: '星环领航员',
+        formSpaceComms: '星环通讯官',
+        formSpaceWeaver: '星环跃迁师',
+        formSpaceWatcher: '星环观测员',
         sceneMorning: '🌤 晨光',
         sceneRain: '🌧 雨日',
         sceneSunset: '🌇 落日',
@@ -418,6 +430,18 @@ window.__ModuleLoader__.load({
         sceneCyber: 'Neon Rain',
         sceneOcean: 'Coral Deep',
         sceneSpace: 'Orbital Deck',
+        formCyberCourier: 'Neon Courier',
+        formCyberScanner: 'Neon Scanner',
+        formCyberSpirit: 'Neon Stag',
+        formCyberMechanic: 'Neon Mechanic',
+        formOceanKoi: 'Koi Merfolk',
+        formOceanGold: 'Fantail Merfolk',
+        formOceanDolphin: 'Tide Merfolk',
+        formOceanShark: 'Starfin Merfolk',
+        formSpacePilot: 'Orbit Navigator',
+        formSpaceComms: 'Orbit Comms',
+        formSpaceWeaver: 'Orbit Warper',
+        formSpaceWatcher: 'Orbit Watcher',
         sceneMorning: '🌤 Morning',
         sceneRain: '🌧 Rainy day',
         sceneSunset: '🌇 Sunset',
@@ -715,6 +739,20 @@ window.__ModuleLoader__.load({
     function normalizeScene(scene) {
       if (LEGACY_SCENES[scene]) return LEGACY_SCENES[scene];
       return SCENES.includes(scene) ? scene : 'studio';
+    }
+    const CYBER_FORMS = ['formCyberCourier', 'formCyberScanner', 'formCyberSpirit', 'formCyberMechanic'];
+    const OCEAN_FORMS = ['formOceanKoi', 'formOceanGold', 'formOceanDolphin', 'formOceanShark'];
+    const SPACE_FORMS = ['formSpacePilot', 'formSpaceComms', 'formSpaceWeaver', 'formSpaceWatcher'];
+    // Every world redraws the same eight staff palettes. The palette index
+    // travels with the agent in `colorIndex`, so hair/skin/cloth colours stay
+    // recognisable while the silhouette changes with the world.
+    function oceanKind(variant) { return Math.abs(Math.trunc(Number(variant) || 0)) % 4; }
+    function worldForm(variant, scene, t) {
+      const world = normalizeScene(scene || 'studio');
+      if (world === 'ocean') return t(OCEAN_FORMS[oceanKind(variant)]);
+      if (world === 'cyber') return t(CYBER_FORMS[oceanKind(variant)]);
+      if (world === 'space') return t(SPACE_FORMS[oceanKind(variant)]);
+      return '';
     }
     const MISSION_FALLBACK = {
       zh: {
@@ -1410,19 +1448,242 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function PixelPerson({ variant = 0, state = 'idle', isRoot = false, walking = false }) {
-      const p = COLORS[Math.abs(variant || 0) % COLORS.length];
+    function PixelPerson({ variant = 0, state = 'idle', isRoot = false, walking = false, scene = 'studio' }) {
+      const world = normalizeScene(scene || 'studio');
+      const v = Math.abs(Math.trunc(Number(variant) || 0));
+      const p = COLORS[v % COLORS.length];
+      const style = v % 3;
+      const acc = v % 4;
+      const kind = v % 4;
       let seq = 0;
       const R = (x, y, w, hh, fill, cls, extra) => h('rect', Object.assign({
         key: 'p' + (seq++), x, y, width: w, height: hh, fill, className: cls || undefined,
       }, extra || {}));
-      const style = Math.abs(variant || 0) % 3;
-      const acc = Math.abs(variant || 0) % 4;
-      const cls = 'kairo-person is-' + state + (isRoot ? ' is-root' : '') + (walking ? ' is-walking' : '');
-      return h('svg', {
+      const P = (points, fill, cls, extra) => h('polygon', Object.assign({
+        key: 'p' + (seq++), points, fill, className: cls || undefined,
+      }, extra || {}));
+      const cls = 'kairo-person is-' + state + ' is-world-' + world + (isRoot ? ' is-root' : '') + (walking ? ' is-walking' : '');
+      const svgProps = {
         className: cls, viewBox: '0 0 16 24', width: '100%', height: '100%',
-        shapeRendering: 'crispEdges', 'aria-hidden': 'true', focusable: 'false',
-      },
+        shapeRendering: 'crispEdges', 'aria-hidden': 'true', focusable: 'false', 'data-world': world,
+      };
+      const arms = [
+        R(2, 12, 2, 5, p.shirt, 'kairo-arm kairo-arm-l'),
+        R(2, 16, 2, 2, p.skin, 'kairo-hand'),
+        R(12, 12, 2, 5, p.shirt, 'kairo-arm kairo-arm-r'),
+        R(12, 16, 2, 2, p.skin, 'kairo-hand'),
+        R(4, 12, 8, 7, p.shirt, 'kairo-torso'),
+        R(5, 12, 6, 1, '#ffffff', 'kairo-shirt-light', { fillOpacity: 0.22 }),
+        R(4, 18, 8, 1, '#403746', 'kairo-belt', { fillOpacity: 0.35 }),
+        R(4, 14, 2, 2, p.acc, 'kairo-badge'),
+      ];
+      const hair = style === 0
+        ? [R(4, 1, 2, 1, p.hair), R(9, 1, 3, 1, p.hair)]
+        : style === 1
+          ? [R(2, 1, 2, 2, p.hair), R(12, 1, 2, 2, p.hair), R(5, 4, 2, 1, p.hair), R(9, 4, 1, 1, p.hair)]
+          : [R(3, 4, 1, 3, p.hair), R(12, 4, 1, 3, p.hair), R(4, 4, 2, 1, p.hair), R(9, 4, 3, 1, p.hair)];
+      const cap = isRoot ? [
+        R(4, 1, 8, 2, p.acc, 'kairo-cap'),
+        R(5, 1, 3, 1, '#fff0bc'),
+        R(3, 3, 10, 1, '#b96d29', 'kairo-cap-brim'),
+        R(7, 2, 2, 1, '#fff0bc'),
+      ] : null;
+      const accessory = !isRoot && acc === 1
+        ? [R(3, 5, 1, 3, p.acc, 'kairo-headset'), R(12, 5, 1, 3, p.acc, 'kairo-headset'), R(9, 9, 3, 1, p.acc, 'kairo-headset')]
+        : !isRoot && acc === 2
+          ? [R(5, 6, 3, 3, 'none', 'kairo-glasses', { stroke: '#46382f', strokeWidth: 0.55 }), R(8, 6, 3, 3, 'none', 'kairo-glasses', { stroke: '#46382f', strokeWidth: 0.55 }), R(8, 7, 1, 1, '#46382f')]
+          : !isRoot && acc === 3
+            ? [R(4, 4, 8, 1, p.acc, 'kairo-headband')]
+            : null;
+      const faceBase = [
+        R(3, 6, 1, 2, p.skin), R(12, 6, 1, 2, p.skin),
+        R(4, 4, 8, 7, p.skin, 'kairo-face'),
+        R(3, 2, 10, 3, p.hair, 'kairo-hair'),
+        R(3, 4, 1, 2, p.hair), R(12, 4, 1, 2, p.hair),
+        ...hair, ...(cap || []), ...(accessory || []),
+      ];
+      const features = [
+        R(6, 7, 1, 2, '#2f2622', 'kairo-eye kairo-eye-l'),
+        R(9, 7, 1, 2, '#2f2622', 'kairo-eye kairo-eye-r'),
+        R(5, 9, 1, 1, '#f3a58e', 'kairo-cheek'),
+        R(10, 9, 1, 1, '#f3a58e', 'kairo-cheek'),
+        R(7, 10, 2, 1, '#ad5e4b', 'kairo-mouth'),
+      ];
+      const legs = [
+        R(4, 17, 3, 4, p.pants, 'kairo-leg kairo-leg-l'),
+        R(9, 17, 3, 4, p.pants, 'kairo-leg kairo-leg-r'),
+      ];
+
+      if (world === 'cyber') {
+        const neon = kind % 2 ? '#ff72db' : '#62f6ff';
+        const altNeon = kind % 2 ? '#62f6ff' : '#ff72db';
+        const antenna = isRoot
+          ? [R(1, 0, 14, 1, neon, 'kairo-cyber-halo', { fillOpacity: 0.84 }), R(4, 1, 8, 1, altNeon, 'kairo-cyber-halo', { fillOpacity: 0.46 })]
+          : kind === 0
+            ? [R(12, 0, 1, 4, neon, 'kairo-cyber-antenna'), R(11, 0, 3, 1, altNeon), R(2, 1, 1, 3, neon, 'kairo-cyber-antenna')]
+            : kind === 1
+              ? [R(11, 0, 3, 1, neon, 'kairo-cyber-antenna'), R(13, 1, 1, 3, altNeon, 'kairo-cyber-antenna'), R(1, 2, 1, 2, neon)]
+              : kind === 2
+                ? [P('2,3 2,0 5,3', altNeon, 'kairo-cyber-antler'), P('14,3 14,0 11,3', neon, 'kairo-cyber-antler')]
+                : [R(0, 1, 1, 4, neon, 'kairo-cyber-antenna'), R(15, 1, 1, 4, altNeon, 'kairo-cyber-antenna')];
+        return h('svg', Object.assign({}, svgProps, { 'data-kind': 'cyber-' + kind }),
+          R(4, 17, 3, 4, p.pants, 'kairo-leg kairo-leg-l'),
+          R(9, 17, 3, 4, p.pants, 'kairo-leg kairo-leg-r'),
+          R(3, 21, 4, 2, '#211735', 'kairo-cyber-boot kairo-cyber-boot-l'),
+          R(9, 21, 4, 2, '#211735', 'kairo-cyber-boot kairo-cyber-boot-r'),
+          R(3, 23, 4, 1, neon, 'kairo-cyber-sole'),
+          R(9, 23, 4, 1, neon, 'kairo-cyber-sole'),
+          h('g', { className: 'kairo-p-body' },
+            R(2, 12, 2, 5, p.shirt, 'kairo-arm kairo-arm-l'),
+            R(2, 15, 2, 1, neon, 'kairo-cyber-cuff'),
+            R(2, 16, 2, 2, p.skin, 'kairo-hand'),
+            R(12, 12, 2, 5, p.shirt, 'kairo-arm kairo-arm-r'),
+            R(12, 15, 2, 2, '#2b2149', 'kairo-cyber-bracer'),
+            R(12, 15, 2, 1, altNeon, 'kairo-cyber-cuff'),
+            R(12, 16, 2, 2, p.skin, 'kairo-hand'),
+            R(4, 12, 8, 7, p.shirt, 'kairo-torso'),
+            R(4, 12, 8, 1, '#1e1538', 'kairo-cyber-collar', { fillOpacity: 0.68 }),
+            R(5, 12, 6, 1, '#ffffff', 'kairo-shirt-light', { fillOpacity: 0.2 }),
+            R(4, 14, 1, 4, neon, 'kairo-cyber-trim'),
+            R(11, 14, 1, 4, altNeon, 'kairo-cyber-trim'),
+            R(7, 13, 2, 1, altNeon, 'kairo-cyber-pin'),
+            R(9, 14, 2, 1, neon, 'kairo-cyber-pin'),
+            R(4, 18, 8, 1, '#17112c', 'kairo-cyber-belt', { fillOpacity: 0.62 }),
+            R(4, 14, 2, 2, p.acc, 'kairo-badge'),
+            ...faceBase, ...features,
+            ...antenna,
+            R(5, 2, 2, 1, neon, 'kairo-cyber-streak', { fillOpacity: 0.88 }),
+            R(2, 7, 1, 1, neon, 'kairo-cyber-earpiece'),
+            R(12, 7, 1, 1, altNeon, 'kairo-cyber-earpiece'),
+            R(4, 6, 8, 2, neon, 'kairo-cyber-visor', { fillOpacity: 0.24 }),
+            R(4, 6, 8, 1, neon, 'kairo-cyber-visor-frame', { fillOpacity: 0.9 }),
+            R(4, 8, 8, 1, neon, 'kairo-cyber-visor-frame', { fillOpacity: 0.5 }),
+            kind === 1 ? R(9, 7, 2, 2, neon, 'kairo-cyber-scanner', { fillOpacity: 0.62 }) : null
+          )
+        );
+      }
+
+      if (world === 'space') {
+        const antenna = kind === 0
+          ? [R(14, 0, 1, 4, p.acc, 'kairo-space-antenna'), R(13, 0, 3, 1, p.acc, 'kairo-space-antenna')]
+          : kind === 1
+            ? [R(0.3, 3, 1.7, 5, p.acc, 'kairo-space-antenna'), R(14, 3, 1.7, 5, p.acc, 'kairo-space-antenna'), R(5, 0, 6, 1, p.acc, 'kairo-space-antenna')]
+            : kind === 2
+              ? [R(0, 1, 1, 3, p.acc, 'kairo-space-antenna'), R(15, 1, 1, 3, p.acc, 'kairo-space-antenna')]
+              : [P('1,4 3,1 4,4', p.acc, 'kairo-space-antenna'), P('15,4 13,1 12,4', p.acc, 'kairo-space-antenna')];
+        return h('svg', Object.assign({}, svgProps, { 'data-kind': 'space-' + kind }),
+          R(4, 17, 3, 4, p.pants, 'kairo-leg kairo-leg-l'),
+          R(9, 17, 3, 4, p.pants, 'kairo-leg kairo-leg-r'),
+          R(3, 21, 4, 2, '#cbd9f2', 'kairo-space-boot kairo-space-boot-l'),
+          R(9, 21, 4, 2, '#cbd9f2', 'kairo-space-boot kairo-space-boot-r'),
+          R(3, 23, 4, 1, p.acc, 'kairo-space-sole'),
+          R(9, 23, 4, 1, p.acc, 'kairo-space-sole'),
+          h('g', { className: 'kairo-p-body' },
+            P('13,18 11,20 15,20', '#ffd27b', 'kairo-space-thruster'),
+            R(13, 12, 2, 6, '#c7d4ec', 'kairo-space-pack'),
+            R(13, 13, 2, 1, p.acc, 'kairo-space-pack-light'),
+            R(14, 15, 1, 2, '#6d81ad', 'kairo-space-pack-vent'),
+            R(2, 12, 2, 5, p.shirt, 'kairo-arm kairo-arm-l'),
+            R(2, 15, 2, 1, p.acc, 'kairo-space-cuff'),
+            R(2, 16, 2, 2, p.skin, 'kairo-hand'),
+            R(12, 12, 2, 5, p.shirt, 'kairo-arm kairo-arm-r'),
+            R(12, 15, 2, 1, p.acc, 'kairo-space-cuff'),
+            R(12, 16, 2, 2, p.skin, 'kairo-hand'),
+            R(4, 12, 8, 7, p.shirt, 'kairo-torso'),
+            R(5, 12, 6, 1, '#ffffff', 'kairo-shirt-light', { fillOpacity: 0.22 }),
+            R(7, 13, 1, 5, '#dce9ff', 'kairo-space-zip', { fillOpacity: 0.7 }),
+            R(9, 14, 2, 2, '#c5e7ff', 'kairo-space-panel'),
+            R(10, 14, 1, 1, p.acc, 'kairo-space-button'),
+            R(4, 18, 8, 1, '#d5e4f8', 'kairo-space-belt', { fillOpacity: 0.82 }),
+            R(4, 14, 2, 2, p.acc, 'kairo-badge'),
+            ...faceBase, ...features,
+            h('rect', {
+              key: 'p' + (seq++), x: 0.25, y: 0.1, width: 15.5, height: 14, rx: 4.9,
+              fill: '#b5eaff', fillOpacity: 0.10, stroke: '#f1fdff', strokeOpacity: 1, strokeWidth: 0.9,
+              className: 'kairo-space-helmet',
+            }),
+            R(2, 2, 1.15, 4.2, '#ffffff', 'kairo-space-shine', { fillOpacity: 0.9 }),
+            R(3.2, 1.1, 4.2, 1.05, '#ffffff', 'kairo-space-shine', { fillOpacity: 0.78 }),
+            R(12.25, 2.2, 0.9, 2.7, '#ffffff', 'kairo-space-shine', { fillOpacity: 0.56 }),
+            R(2.6, 11.45, 10.8, 1.45, p.acc, 'kairo-space-collar'),
+            R(6.6, 12.0, 2.8, 0.55, '#ffffff', 'kairo-space-collar-glint', { fillOpacity: 0.55 }),
+            ...antenna
+          )
+        );
+      }
+
+      if (world === 'ocean') {
+        const tailMain = p.acc;
+        const tailFin = p.shirt;
+        const tailMark = p.pants;
+        let tail;
+        if (kind === 0) {
+          tail = [
+            R(4, 17, 8, 2, tailMain, 'kairo-tail-core'),
+            R(5, 19, 8, 2, tailMain, 'kairo-tail-core'),
+            R(7, 21, 6, 2, tailMain, 'kairo-tail-core'),
+            P('11,19 15.5,17 15.5,21 14,23 10,21', tailFin, 'kairo-tail-fin'),
+            R(6, 19, 2, 1, tailMark, 'kairo-tail-scale'),
+            R(9, 21, 2, 1, tailMark, 'kairo-tail-scale'),
+            R(7, 17, 2, 1, '#ffffff', 'kairo-tail-glint', { fillOpacity: 0.3 }),
+          ];
+        } else if (kind === 1) {
+          tail = [
+            P('1,19 5,19 5,23 3,23 0,22 0,21', tailFin, 'kairo-tail-fin'),
+            P('11,19 15,19 16,21 16,22 13,23 11,23 11,19', tailFin, 'kairo-tail-fin'),
+            R(4, 17, 8, 2, tailMain, 'kairo-tail-core'),
+            R(5, 19, 7, 2, tailMain, 'kairo-tail-core'),
+            P('6,21 11,21 9,23 7,23', tailMark, 'kairo-tail-scales', { fillOpacity: 0.55 }),
+            R(5, 19, 1, 1, '#ffffff', 'kairo-tail-glint', { fillOpacity: 0.32 }),
+            R(2, 21, 1, 1, tailMain, 'kairo-tail-scale'),
+            R(13, 21, 1, 1, tailMain, 'kairo-tail-scale'),
+          ];
+        } else if (kind === 2) {
+          tail = [
+            R(5, 17, 6, 2, tailMain, 'kairo-tail-core'),
+            R(4, 19, 7, 2, tailMain, 'kairo-tail-core'),
+            R(2, 21, 8, 2, tailMain, 'kairo-tail-core'),
+            P('0,22 4,21 9,21 12,23 8,23 5,22 3,23 0,23', tailFin, 'kairo-tail-fin'),
+            P('2,19 0,16 5,19', tailFin, 'kairo-tail-fin'),
+            R(6, 20, 2, 1, tailMark, 'kairo-tail-scale'),
+            R(4, 22, 2, 1, tailMark, 'kairo-tail-scale'),
+            R(6, 17, 2, 1, '#ffffff', 'kairo-tail-glint', { fillOpacity: 0.3 }),
+          ];
+        } else {
+          tail = [
+            P('7,19 0,14 9,18', tailFin, 'kairo-tail-fin'),
+            R(5, 17, 7, 2, tailMain, 'kairo-tail-core'),
+            R(6, 19, 6, 2, tailMain, 'kairo-tail-core'),
+            R(8, 21, 5, 2, tailMain, 'kairo-tail-core'),
+            P('11,20 15.5,18 15.2,20 14,21 15.5,23 11,23 10,22', tailFin, 'kairo-tail-fin'),
+            R(7, 19, 1, 2, tailMark, 'kairo-tail-scale'),
+            R(10, 21, 1, 1, tailMark, 'kairo-tail-scale'),
+            R(7, 17, 2, 1, '#ffffff', 'kairo-tail-glint', { fillOpacity: 0.3 }),
+          ];
+        }
+        return h('svg', Object.assign({}, svgProps, { 'data-kind': 'ocean-' + kind }),
+          h('g', { className: 'kairo-p-body' },
+            R(2, 12, 2, 5, p.shirt, 'kairo-arm kairo-arm-l'),
+            R(2, 16, 2, 2, p.skin, 'kairo-hand'),
+            R(12, 12, 2, 5, p.shirt, 'kairo-arm kairo-arm-r'),
+            R(12, 16, 2, 2, p.skin, 'kairo-hand'),
+            R(4, 12, 8, 7, p.shirt, 'kairo-torso'),
+            R(5, 12, 6, 1, '#ffffff', 'kairo-shirt-light', { fillOpacity: 0.22 }),
+            R(4, 18, 8, 1, '#403746', 'kairo-belt', { fillOpacity: 0.25 }),
+            R(4, 14, 2, 2, p.acc, 'kairo-badge'),
+            R(6, 12, 4, 1, p.acc, 'kairo-sea-shell'),
+            ...faceBase, ...features,
+            P('3,5 0,5 1,8 3,8', p.acc, 'kairo-sea-fin', { fillOpacity: 0.9 }),
+            P('13,5 16,5 15,8 13,8', p.acc, 'kairo-sea-fin', { fillOpacity: 0.9 }),
+            R(12, 1, 1, 1, '#ffffff', 'kairo-sea-bubble', { fillOpacity: 0.7 }),
+            R(14, 2, 1, 1, '#b5fbff', 'kairo-sea-bubble', { fillOpacity: 0.55 }),
+            R(12, 0, 1, 1, '#b5fbff', 'kairo-sea-bubble', { fillOpacity: 0.5 })
+          ),
+          h('g', { key: 'tail', className: 'kairo-tail' }, ...tail)
+        );
+      }
+
+      return h('svg', svgProps,
         R(4, 17, 3, 4, p.pants, 'kairo-leg kairo-leg-l'),
         R(9, 17, 3, 4, p.pants, 'kairo-leg kairo-leg-r'),
         R(3, 21, 4, 2, '#3b2c26', 'kairo-shoe kairo-shoe-l'),
@@ -1436,34 +1697,7 @@ window.__ModuleLoader__.load({
           R(5, 12, 6, 1, '#ffffff', 'kairo-shirt-light', { fillOpacity: 0.22 }),
           R(4, 18, 8, 1, '#403746', 'kairo-belt', { fillOpacity: 0.35 }),
           R(4, 14, 2, 2, p.acc, 'kairo-badge'),
-          R(3, 6, 1, 2, p.skin), R(12, 6, 1, 2, p.skin),
-          R(4, 4, 8, 7, p.skin, 'kairo-face'),
-          R(3, 2, 10, 3, p.hair, 'kairo-hair'),
-          R(3, 4, 1, 2, p.hair), R(12, 4, 1, 2, p.hair),
-          style === 0
-            ? [R(4, 1, 2, 1, p.hair), R(9, 1, 3, 1, p.hair)]
-            : style === 1
-              ? [R(2, 1, 2, 2, p.hair), R(12, 1, 2, 2, p.hair), R(5, 4, 2, 1, p.hair), R(9, 4, 1, 1, p.hair)]
-              : [R(3, 4, 1, 3, p.hair), R(12, 4, 1, 3, p.hair), R(4, 4, 2, 1, p.hair), R(9, 4, 3, 1, p.hair)],
-          isRoot
-            ? [
-                R(4, 1, 8, 2, p.acc, 'kairo-cap'),
-                R(5, 1, 3, 1, '#fff0bc'),
-                R(3, 3, 10, 1, '#b96d29', 'kairo-cap-brim'),
-                R(7, 2, 2, 1, '#fff0bc'),
-              ]
-            : acc === 1
-              ? [R(3, 5, 1, 3, p.acc, 'kairo-headset'), R(12, 5, 1, 3, p.acc, 'kairo-headset'), R(9, 9, 3, 1, p.acc, 'kairo-headset')]
-              : acc === 2
-                ? [R(5, 6, 3, 3, 'none', 'kairo-glasses', { stroke: '#46382f', strokeWidth: 0.55 }), R(8, 6, 3, 3, 'none', 'kairo-glasses', { stroke: '#46382f', strokeWidth: 0.55 }), R(8, 7, 1, 1, '#46382f')]
-                : acc === 3
-                  ? [R(4, 4, 8, 1, p.acc, 'kairo-headband')]
-                  : null,
-          R(6, 7, 1, 2, '#2f2622', 'kairo-eye kairo-eye-l'),
-          R(9, 7, 1, 2, '#2f2622', 'kairo-eye kairo-eye-r'),
-          R(5, 9, 1, 1, '#f3a58e', 'kairo-cheek'),
-          R(10, 9, 1, 1, '#f3a58e', 'kairo-cheek'),
-          R(7, 10, 2, 1, '#ad5e4b', 'kairo-mouth')
+          ...faceBase, ...features
         )
       );
     }
@@ -1481,8 +1715,9 @@ window.__ModuleLoader__.load({
 
     function Worker({
       node, isRoot = false, selected = false, hovered = false, transient = null, flash = null,
-      registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory, t,
+      registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory, t, scene = 'studio',
     }) {
+      const world = normalizeScene(scene || 'studio');
       const info = agentBubbleInfo(node, t);
       const active = transient && transient.text ? transient : null;
       const text = active ? active.text : info.text;
@@ -1499,6 +1734,7 @@ window.__ModuleLoader__.load({
         className, role: 'button', tabIndex: 0, 'aria-label': name + ' · ' + role + ' · ' + text,
         'aria-pressed': selected, 'aria-haspopup': onOpenHistory ? 'dialog' : undefined,
         'data-agent-id': node.id, 'data-depth': node.orgDepth || 0, 'data-role': node.personaRole || roleKey(node),
+        'data-world': world, 'data-form': worldForm(node.colorIndex || 0, world, t) || 'shopkeeper',
         ref: (el) => registerRef(node.id, el),
         onClick: (event) => { if (event && event.detail > 1) return; choose(); },
         onDoubleClick: (event) => {
@@ -1524,7 +1760,7 @@ window.__ModuleLoader__.load({
           h('span', { className: 'kairo-bubble-text' }, text)
         ),
         h('div', { className: 'kairo-person-wrap' },
-          h(PixelPerson, { variant: node.colorIndex || 0, state: info.working ? 'working' : personState, isRoot })
+          h(PixelPerson, { variant: node.colorIndex || 0, state: info.working ? 'working' : personState, isRoot, scene: world })
         ),
         h('div', { className: 'kairo-desk', 'aria-hidden': 'true' },
           h('span', { className: 'kairo-monitor' }, h('i'), h('b')),
@@ -1538,7 +1774,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function Courier({ move, t, paused }) {
+    function Courier({ move, t, paused, scene = 'studio' }) {
       if (!move || move.phase !== 'travel') return null;
       const icons = { assign: '✉️', report: '📄', chat: '💬' };
       const variant = String(move.eventId || 'k').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0) % COLORS.length;
@@ -1551,7 +1787,7 @@ window.__ModuleLoader__.load({
         },
       },
         h('span', { className: 'kairo-courier-tag' }, t('move.' + move.kind)),
-        h('span', { className: 'kairo-courier-buddy' }, h(PixelPerson, { variant, state: 'working', walking: true })),
+        h('span', { className: 'kairo-courier-buddy' }, h(PixelPerson, { variant, state: 'working', walking: true, scene })),
         h('span', { className: 'kairo-courier-item' }, icons[move.kind] || '📨')
       );
     }
@@ -2235,7 +2471,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function TeamBranch({ entry, byId, t, selectedId, hoveredId, transients, flash, registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory }) {
+    function TeamBranch({ entry, byId, t, selectedId, hoveredId, transients, flash, registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory, scene = 'studio' }) {
       const node = entry.node;
       const parent = node.orgParentId ? byId.get(node.orgParentId) : null;
       const direct = !parent || parent.isRoot;
@@ -2244,7 +2480,7 @@ window.__ModuleLoader__.load({
       const fullRoute = direct ? t('teamDirect') : t('teamReportsTo', { name: parentName });
       const depth = node.orgDepth || 1;
       const title = personaTitle(node, t);
-      const shared = { byId, t, selectedId, hoveredId, transients, flash, registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory };
+      const shared = { byId, t, selectedId, hoveredId, transients, flash, registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory, scene };
       return h('section', {
         className: 'kairo-team ' + (entry.children.length ? 'is-branch' : 'is-leaf') + (direct ? ' is-direct' : ' is-nested'),
         'data-agent-id': node.id, 'data-depth': depth, 'data-tone': node.roleTone || 'sage',
@@ -2259,7 +2495,7 @@ window.__ModuleLoader__.load({
         h(Worker, {
           node, isRoot: false, selected: selectedId === node.id, hovered: hoveredId === node.id,
           transient: transients[node.id] || null, flash: flash && flash.id === node.id ? flash : null,
-          registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory, t,
+          registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory, t, scene,
         }),
         entry.children.length
           ? h('div', { className: 'kairo-team-kids' },
@@ -2269,8 +2505,10 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function Dossier({ node, snapshot, agents, byId, nameOf, t, now, onBack, pinned = false, onPin, onOpenHistory }) {
+    function Dossier({ node, snapshot, agents, byId, nameOf, t, now, onBack, pinned = false, onPin, onOpenHistory, scene = 'studio' }) {
       if (!node) return null;
+      const world = normalizeScene(scene || 'studio');
+      const form = worldForm(node.colorIndex || 0, world, t);
       const cur = node.current || {};
       const info = agentBubbleInfo(node, t);
       const meaning = currentMeaning(node, t);
@@ -2310,11 +2548,14 @@ window.__ModuleLoader__.load({
           ),
           h('div', { className: 'kairo-dossier-person' },
             h('div', { className: 'kairo-dossier-avatar' },
-              h(PixelPerson, { variant: node.colorIndex || 0, state: info.working ? 'working' : 'idle', isRoot: node.isRoot })
+              h(PixelPerson, { variant: node.colorIndex || 0, state: info.working ? 'working' : 'idle', isRoot: node.isRoot, scene: world })
             ),
             h('div', { className: 'kairo-dossier-name' },
               h('strong', { title: personaTitle(node, t) + ' · DSH: ' + (node.name || nameOf(node.id)) }, displayName(node, t)),
-              h('small', { title: clean(node.path || node.name || '', 80) }, personaTitle(node, t))
+              h('small', { title: clean(node.path || node.name || '', 80) },
+                personaTitle(node, t),
+                form ? h('span', { className: 'kairo-world-form' }, ' · ' + form) : null
+              )
             ),
             h('span', { className: 'kairo-status ' + statusClass }, t(statusKey(node)))
           ),
@@ -2384,9 +2625,11 @@ window.__ModuleLoader__.load({
 
     function HoverCard({ tip, node, snapshot, byId, nameOf, t, vw, vh, scene }) {
       if (!tip || !node) return null;
+      const world = normalizeScene(scene || 'studio');
       const cur = node.current || {};
       const info = agentBubbleInfo(node, t);
       const meaning = currentMeaning(node, t);
+      const form = worldForm(node.colorIndex || 0, world, t);
       const parent = node.orgParentId ? byId.get(node.orgParentId) : null;
       const rank = node.isRoot
         ? t('hoverRootRank')
@@ -2399,14 +2642,14 @@ window.__ModuleLoader__.load({
       top = clamp(top, 8, Math.max(8, vh - Math.min(estimate, vh - 16) - 8));
       const task = clean(node.task, 320) || (node.isRoot ? t('rootTaskEmpty') : t('noTask'));
       const detail = currentDetail(node, 600) || t('hoverToPreview');
-      return h('div', { className: 'kairo-hovercard', role: 'tooltip', style: { left, top, width }, 'data-scene': normalizeScene(scene || 'studio') },
+      return h('div', { className: 'kairo-hovercard', role: 'tooltip', style: { left, top, width }, 'data-scene': world },
         h('div', { className: 'kairo-hovercard-top' },
           h('span', { className: 'kairo-hovercard-kicker' }, '🔎 ' + t('detailLabel')),
           h('span', { className: 'kairo-view-chip' }, t(statusKey(node)))
         ),
         h('div', { className: 'kairo-hovercard-name' },
           h('span', null, displayName(node, t)),
-          h('small', null, personaTitle(node, t))
+          h('small', null, personaTitle(node, t), form ? ' · ' + form : '')
         ),
         h('div', { className: 'kairo-hovercard-rank' }, '🌿 ' + rank),
         h('div', { className: 'kairo-hovercard-main' },
@@ -2564,6 +2807,20 @@ window.__ModuleLoader__.load({
 .kairo-person.is-walking .kairo-leg-r { animation: kairo-step .28s steps(2, end) infinite alternate-reverse; transform-box: fill-box; }
 .kairo-person.is-walking .kairo-p-body { animation: kairo-walkbob .56s steps(2, end) infinite alternate; transform-box: fill-box; transform-origin: center bottom; }
 .kairo-person.is-walking.is-working .kairo-arm-r, .kairo-person.is-walking.is-working .kairo-arm-l { animation: none; }
+.kairo-world-form { font-weight: 750; color: var(--k-accent); white-space: nowrap; }
+.kairo-journal-role .kairo-journal-form { display: inline-block; padding: 0 6px 1px; border: 1px solid #d6ac5a; border-radius: 999px; background: #fff2c4; color: #8c5218; font-size: 9.5px; font-weight: 800; line-height: 1.55; white-space: nowrap; }
+.kairo-person[data-world="cyber"] .kairo-cyber-visor { animation: kairo-cyber-scanline 2.6s steps(4, end) infinite alternate; }
+.kairo-person[data-world="cyber"] .kairo-cyber-antenna, .kairo-person[data-world="cyber"] .kairo-cyber-antler, .kairo-person[data-world="cyber"] .kairo-cyber-halo { animation: kairo-cyber-signal 2.1s steps(2, end) infinite; }
+.kairo-person[data-world="cyber"] .kairo-cyber-trim, .kairo-person[data-world="cyber"] .kairo-cyber-sole, .kairo-person[data-world="cyber"] .kairo-cyber-cuff, .kairo-person[data-world="cyber"] .kairo-cyber-pin { filter: drop-shadow(0 0 1.5px rgba(125, 241, 255, .85)); }
+.kairo-person[data-world="ocean"] .kairo-tail { transform-box: fill-box; transform-origin: 50% 8%; animation: kairo-ocean-tail 2.4s steps(4, end) infinite alternate; }
+.kairo-person[data-world="ocean"] .kairo-sea-fin, .kairo-person[data-world="ocean"] .kairo-tail-fin { transform-box: fill-box; transform-origin: 50% 50%; animation: kairo-ocean-fin 1.9s steps(2, end) infinite alternate; }
+.kairo-person[data-world="ocean"] .kairo-sea-bubble { animation: kairo-ocean-bubble 2.7s steps(2, end) infinite; }
+.kairo-person[data-world="space"] .kairo-space-thruster { transform-box: fill-box; transform-origin: 50% 0; animation: kairo-space-flame .42s steps(2, end) infinite alternate; }
+.kairo-person[data-world="space"] .kairo-space-helmet { filter: drop-shadow(0 0 1.6px rgba(174, 238, 255, .8)); animation: kairo-space-hum 2.8s ease-in-out infinite; }
+.kairo-person[data-world="space"] .kairo-space-pack-light, .kairo-person[data-world="space"] .kairo-space-button { animation: kairo-space-signal 1.8s steps(2, end) infinite; }
+.kairo-person[data-world="space"] .kairo-space-antenna { filter: drop-shadow(0 0 1.2px rgba(255, 220, 140, .85)); }
+.kairo-panel[data-scene="ocean"] .kairo-worker[data-world="ocean"] .kairo-person-wrap { z-index: 6; }
+.kairo-panel[data-scene="ocean"] .kairo-worker[data-world="ocean"] .kairo-tail { filter: drop-shadow(0 0 1.2px rgba(160, 255, 239, .55)); }
 
 .kairo-desk { position: relative; z-index: 4; width: 82%; max-width: 92px; min-width: 72px; height: 22px; border: 2px solid #5b3a22; border-radius: 4px 4px 3px 3px; background: linear-gradient(#e6ae6e 0, #e6ae6e 6px, #c98849 6px, #bf7d40 100%); box-shadow: inset 0 2px 0 rgba(255, 230, 185, .55), 0 3px 0 rgba(67, 42, 22, .26); margin-top: -10px; flex: 0 0 auto; }
 .kairo-root-worker .kairo-desk { width: 88%; max-width: 130px; height: 26px; margin-top: -12px; }
@@ -3108,6 +3365,14 @@ window.__ModuleLoader__.load({
 @keyframes kairo-spc-probe { from { transform: translate(0, 0) rotate(-2deg); } to { transform: translate(7px, -6px) rotate(3deg); } }
 @keyframes kairo-spc-shoot { 0%, 72% { opacity: 0; transform: translate(0, 0) rotate(-32deg) scaleX(.3); } 74% { opacity: .95; transform: translate(0, 0) rotate(-32deg) scaleX(1); } 82% { opacity: 0; transform: translate(-150px, 94px) rotate(-32deg) scaleX(.8); } 100% { opacity: 0; transform: translate(-150px, 94px) rotate(-32deg) scaleX(.8); } }
 @keyframes kairo-spc-mote { from { transform: translate(0, 0); opacity: .24; } to { transform: translate(7px, -10px); opacity: .62; } }
+@keyframes kairo-cyber-scanline { from { fill-opacity: .16; } to { fill-opacity: .36; } }
+@keyframes kairo-cyber-signal { 0%, 100% { opacity: 1; } 50% { opacity: .46; } }
+@keyframes kairo-ocean-tail { from { transform: rotate(-6deg) translateX(-.4px); } to { transform: rotate(6deg) translateX(.4px); } }
+@keyframes kairo-ocean-fin { from { transform: rotate(-5deg) translateY(.2px); } to { transform: rotate(5deg) translateY(-.6px); } }
+@keyframes kairo-ocean-bubble { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-1.3px); opacity: .95; } }
+@keyframes kairo-space-flame { from { opacity: .48; transform: scaleY(.7); } to { opacity: 1; transform: scaleY(1.18); } }
+@keyframes kairo-space-hum { 0%, 100% { stroke-opacity: .92; fill-opacity: .07; } 50% { stroke-opacity: 1; fill-opacity: .18; } }
+@keyframes kairo-space-signal { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 @keyframes kairo-beam { from { opacity: .5; } to { opacity: .9; } }
 @keyframes kairo-mote { from { transform: translate(0, 0); opacity: .35; } to { transform: translate(11px, -13px); opacity: .8; } }
@@ -3234,7 +3499,7 @@ window.__ModuleLoader__.load({
       return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
     }
 
-    function JournalModal({ history, agent, byId, t, onClose, onRetry, onRefresh }) {
+    function JournalModal({ history, agent, byId, t, onClose, onRetry, onRefresh, scene = 'studio' }) {
       const [filter, setFilter] = useState('all');
       const agentId = (agent && agent.id) || history.agentId || '';
       const closeRef = useRef(onClose);
@@ -3251,6 +3516,8 @@ window.__ModuleLoader__.load({
         return () => document.removeEventListener('keydown', onKeyDown, true);
       }, []);
       if (!agent) return null;
+      const world = normalizeScene(scene || 'studio');
+      const form = worldForm(agent.colorIndex || 0, world, t);
       const data = history.data && history.data.agent && history.data.agent.id === agentId ? history.data : null;
       const hist = data && data.history && typeof data.history === 'object' ? data.history : null;
       const items = hist && Array.isArray(hist.items) ? hist.items : [];
@@ -3391,12 +3658,13 @@ window.__ModuleLoader__.load({
         },
           h('header', { className: 'kairo-journal-head' },
             h('span', { className: 'kairo-journal-avatar', 'aria-hidden': 'true' },
-              h(PixelPerson, { variant: agent.colorIndex || 0, state: agent.status === 'running' ? 'working' : 'idle', isRoot: !!agent.isRoot })
+              h(PixelPerson, { variant: agent.colorIndex || 0, state: agent.status === 'running' ? 'working' : 'idle', isRoot: !!agent.isRoot, scene: world })
             ),
             h('div', { className: 'kairo-journal-heading' },
               h('h2', null, '📒 ' + t('journalFor', { name: displayName(agent, t) })),
               h('p', { className: 'kairo-journal-role' },
                 personaTitle(agent, t),
+                form ? h('span', { className: 'kairo-journal-form' }, form) : null,
                 h('span', null, t('journalSubtitle'))
               )
             ),
@@ -3577,7 +3845,7 @@ window.__ModuleLoader__.load({
                   selected: s.selectedId === rootNode.id, hovered: hoveredId === rootNode.id,
                   transient: rootTransient, flash: rootFlash,
                   registerRef, onSelect: chooseAgent, onHoverAgent: setHoveredId,
-                  onLeaveAgent: leaveAgent, onShowTip: showTip, onHideTip: hideTip, onOpenHistory: openJournal, t,
+                  onLeaveAgent: leaveAgent, onShowTip: showTip, onHideTip: hideTip, onOpenHistory: openJournal, t, scene: sceneKey,
                 })
               ),
               h('div', { className: 'kairo-agents-zone' },
@@ -3592,6 +3860,7 @@ window.__ModuleLoader__.load({
                         selectedId: s.selectedId, hoveredId, transients: s.transients, flash: s.flash,
                         registerRef, onSelect: chooseAgent, onHoverAgent: setHoveredId,
                         onLeaveAgent: leaveAgent, onShowTip: showTip, onHideTip: hideTip, onOpenHistory: openJournal,
+                        scene: sceneKey,
                       }))
                     )
                   : h('div', { className: 'kairo-recruit-empty' },
@@ -3600,14 +3869,14 @@ window.__ModuleLoader__.load({
                       h('small', null, emptyIsFiltered ? t('idleHiddenHint') : t('recruitHint'))
                     )
               ),
-              showCourier ? h(Courier, { key: move.token, move, t, paused: s.paused }) : null
+              showCourier ? h(Courier, { key: move.token, move, t, paused: s.paused, scene: sceneKey }) : null
             )
           ),
           h(Dossier, {
             node: viewNode, snapshot: snap, agents, byId, nameOf, t, now,
             onBack: () => bus.selectAgent(null), pinned: !!(s.selectedId && s.selectedId === viewNode.id),
             onPin: (id) => bus.selectAgent(!id || id === rootNode.id ? null : id),
-            onOpenHistory: openJournal,
+            onOpenHistory: openJournal, scene: sceneKey,
           })
         );
       }
@@ -3739,7 +4008,7 @@ window.__ModuleLoader__.load({
           ticker,
           toolbar,
           journalOpen ? h(JournalModal, {
-            history: s.history, agent: byId(s.history.agentId), byId, t,
+            history: s.history, agent: byId(s.history.agentId), byId, t, scene: sceneKey,
             onClose: () => bus.closeHistory(), onRetry: () => bus.refreshHistory(), onRefresh: () => bus.refreshHistory(),
           }) : null
         ),
