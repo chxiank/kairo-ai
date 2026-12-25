@@ -206,7 +206,11 @@ window.__ModuleLoader__.load({
         journalFromAgent: '同事捎来的话',
         journalAssistantNote: '工作随笔',
         journalYou: '你',
-        journalScene: '场景',
+        journalScene: '世界',
+        sceneStudio: '暖木画室',
+        sceneCyber: '霓虹雨巷',
+        sceneOcean: '珊瑚海底',
+        sceneSpace: '星环轨道',
         sceneMorning: '🌤 晨光',
         sceneRain: '🌧 雨日',
         sceneSunset: '🌇 落日',
@@ -409,7 +413,11 @@ window.__ModuleLoader__.load({
         journalFromAgent: 'A note from a teammate',
         journalAssistantNote: 'Work note',
         journalYou: 'You',
-        journalScene: 'Scene',
+        journalScene: 'World',
+        sceneStudio: 'Amber Studio',
+        sceneCyber: 'Neon Rain',
+        sceneOcean: 'Coral Deep',
+        sceneSpace: 'Orbital Deck',
         sceneMorning: '🌤 Morning',
         sceneRain: '🌧 Rainy day',
         sceneSunset: '🌇 Sunset',
@@ -700,7 +708,14 @@ window.__ModuleLoader__.load({
       if (node.status === 'running') return { text: t('bubble.unknown'), icon: ACTION_ICON.unknown, tone: 'work', working: true };
       return { text: t('bubble.waiting'), icon: ACTION_ICON.waiting, tone: 'idle', working: false };
     }
-    const SCENES = ['morning', 'rain', 'sunset', 'night'];
+    const SCENES = ['studio', 'cyber', 'ocean', 'space'];
+    const LEGACY_SCENES = { morning: 'studio', rain: 'cyber', sunset: 'ocean', night: 'space' };
+    const SCENE_GLYPH = { studio: '🏡', cyber: '🌃', ocean: '🪸', space: '🪐' };
+    const SCENE_ORG_ICON = { studio: '🌿', cyber: '🌃', ocean: '🫧', space: '🛰️' };
+    function normalizeScene(scene) {
+      if (LEGACY_SCENES[scene]) return LEGACY_SCENES[scene];
+      return SCENES.includes(scene) ? scene : 'studio';
+    }
     const MISSION_FALLBACK = {
       zh: {
         roleScout: '去给大家找新灵感', roleDesigner: '去画一张新图纸', roleWriter: '去把好故事写下来',
@@ -855,7 +870,7 @@ window.__ModuleLoader__.load({
     const bus = {
       state: {
         open: true, rootId: null, snapshot: null, loading: true, error: null,
-        mode: 'follow', fixedRootId: null, scene: 'morning',
+        mode: 'follow', fixedRootId: null, scene: 'studio',
         paused: false, speed: 'normal', sound: false, showIdle: true, maximized: false,
         pos: null, selectedId: null, activeMove: null, queueCount: 0,
         transients: {}, flash: null,
@@ -1041,7 +1056,7 @@ window.__ModuleLoader__.load({
           window.localStorage.setItem(SEEN_KEY, '1');
         } catch {}
         const speed = saved.speed === 'slow' || saved.speed === 'normal' || saved.speed === 'fast' ? saved.speed : 'normal';
-        const scene = SCENES.includes(saved.scene) ? saved.scene : 'morning';
+        const scene = normalizeScene(saved.scene);
         let mode = saved.mode === 'fixed' || saved.mode === 'follow' ? saved.mode : null;
         let fixedRootId = typeof saved.fixedRootId === 'string' && saved.fixedRootId ? saved.fixedRootId : null;
         if (!mode) {
@@ -1099,8 +1114,9 @@ window.__ModuleLoader__.load({
       },
       setPos(pos) { this.set({ pos }); },
       setScene(scene) {
-        if (!SCENES.includes(scene) || scene === this.state.scene) return;
-        this.set({ scene }); this.savePrefs();
+        const next = normalizeScene(scene);
+        if (next === this.state.scene) return;
+        this.set({ scene: next }); this.savePrefs();
       },
       _closedHistory() {
         this.historySeq++;
@@ -1540,7 +1556,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function Backdrop() {
+    function StudioBackdrop() {
       const R = (key, x, y, w, hh, fill, extra) => h('rect', Object.assign({ key, x, y, width: w, height: hh, fill }, extra || {}));
       const parts = [];
       parts.push(R('wall', 0, 0, 600, 176, 'url(#kairo-wall)'));
@@ -1686,37 +1702,527 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function CyberBackdrop() {
+      const R = (key, x, y, width, height, fill, extra) => h('rect', Object.assign({ key, x, y, width, height, fill }, extra || {}));
+      const C = (key, cx, cy, r, fill, extra) => h('circle', Object.assign({ key, cx, cy, r, fill }, extra || {}));
+      const P = (key, d, fill, extra) => h('path', Object.assign({ key, d, fill: fill || 'none' }, extra || {}));
+      const parts = [];
+      parts.push(R('sky', 0, 0, 600, 500, 'url(#kairo-cyb-sky)'));
+      [[16, 24, 1.5], [44, 43, 1.1], [79, 19, 1], [126, 38, 1.5], [161, 15, 1], [203, 24, 1.3], [266, 15, 1], [332, 27, 1.6], [378, 17, 1], [430, 35, 1.1], [552, 28, 1.3], [580, 14, 1]].forEach(([x, y, r], i) => parts.push(C('star' + i, x, y, r, i % 3 ? '#c4f4ff' : '#ffd1f3', { opacity: 0.7, className: 'kairo-cyb-star', style: { animationDelay: (-i * 0.62).toFixed(2) + 's' } })));
+
+      // A striped synthwave sun sinking behind the rooftops.
+      parts.push(C('sun', 474, 86, 43, 'url(#kairo-cyb-sun)', { className: 'kairo-cyb-sun' }));
+      [[60, 4], [68, 5], [77, 5], [87, 6], [98, 6], [111, 7], [124, 8]].forEach(([y, hh], i) => parts.push(R('sunCut' + i, 426, y, 96, hh, '#0d0a29', { opacity: 0.86 })));
+
+      // Far skyline: dark silhouettes dotted with lit windows.
+      const far = [[-10, 44, 76], [32, 38, 58], [68, 44, 93], [110, 34, 67], [142, 42, 88], [182, 36, 60], [216, 38, 86], [252, 46, 104], [296, 32, 70], [326, 40, 112], [364, 36, 78], [398, 44, 94], [440, 36, 68], [474, 42, 100], [514, 36, 74], [548, 44, 116], [590, 24, 66]];
+      far.forEach(([x, w, hh], i) => {
+        parts.push(R('far' + i, x, 214 - hh, w, hh, i % 2 ? '#151941' : '#1c2050', { stroke: '#282e64', strokeWidth: 0.8 }));
+        parts.push(R('farWin' + i, x + 2, 216 - hh, w - 4, hh - 4, 'url(#kairo-cyb-win-' + (i % 2 ? 'a' : 'b') + ')', { opacity: i % 3 === 0 ? 0.9 : 0.62 }));
+        if (i % 4 === 0) {
+          parts.push(R('farAnt' + i, x + w / 2 - 1, 204 - hh, 2, 10, '#46528c'));
+          parts.push(C('farLed' + i, x + w / 2, 202 - hh, 2, '#ff5edb'));
+        }
+        if (i % 5 === 2) parts.push(R('farStrip' + i, x + 4, 211 - hh, 2, hh - 7, i % 2 ? '#5df4ed' : '#ff62d5', { opacity: 0.62 }));
+      });
+      parts.push(R('skylineBack', 0, 208, 600, 12, '#080b22'));
+
+      // Near rooftops frame the lane.
+      [[-12, 62, 44, '#0a0f2c'], [30, 93, 43, '#121238'], [66, 47, 51, '#0a0d28'], [522, 48, 53, '#0b0e2b'], [570, 83, 44, '#111435']].forEach(([x, y, w, fill], i) => {
+        const hh = 214 - y;
+        parts.push(R('near' + i, x, y, w, hh, fill, { stroke: '#3a3570', strokeWidth: 1 }));
+        parts.push(R('nearSide' + i, x + w - 6, y + 3, 6, hh - 3, '#050819', { opacity: 0.5 }));
+        parts.push(R('nearWin' + i, x + 4, y + 7, w - 10, hh - 12, 'url(#kairo-cyb-win-' + (i % 2 ? 'a' : 'b') + ')', { opacity: 0.82 }));
+      });
+
+      // Neon pipes, signs and hanging lamps.
+      parts.push(P('neonL', 'M -2 69 L 78 54 L 120 82', 'none', { stroke: '#ff5dd4', strokeWidth: 2.4, opacity: 0.95, className: 'kairo-cyb-neon' }));
+      parts.push(P('neonR', 'M 602 88 L 540 58 L 520 76', 'none', { stroke: '#4df4ef', strokeWidth: 2.4, opacity: 0.95, className: 'kairo-cyb-neon kairo-cyb-neon-b' }));
+      parts.push(R('board', 200, 27, 140, 43, '#0b0825', { rx: 7, stroke: '#ff5dd4', strokeWidth: 2, className: 'kairo-cyb-board' }));
+      parts.push(h('text', { key: 'boardT1', x: 270, y: 47, textAnchor: 'middle', fontFamily: 'Consolas, monospace', fontSize: 16, fontWeight: 900, letterSpacing: 1.4, fill: '#69fff1', className: 'kairo-cyb-title' }, 'NEO · KAIRO'));
+      parts.push(h('text', { key: 'boardT2', x: 270, y: 61, textAnchor: 'middle', fontFamily: 'Consolas, monospace', fontSize: 7.5, letterSpacing: 1.7, fill: '#ff98e7' }, 'AI NIGHT MARKET'));
+      parts.push(R('boardLine', 218, 66, 104, 0.8, '#69fff1', { opacity: 0.55 }));
+      parts.push(R('postA', 20, 120, 3, 94, '#10152f'));
+      parts.push(C('lampA', 21.5, 116, 5, '#ff7ce2', { filter: 'url(#kairo-cyb-glow)' }));
+      parts.push(R('postB', 579, 111, 3, 103, '#10182e'));
+      parts.push(C('lampB', 580.5, 107, 5, '#65fff4', { filter: 'url(#kairo-cyb-glow)' }));
+      parts.push(R('vsign', 86, 103, 29, 67, '#210b37', { rx: 4, stroke: '#ff62d6', strokeWidth: 2 }));
+      ['夜', '营', '中'].forEach((ch, i) => parts.push(h('text', { key: 'vch' + i, x: 100.5, y: 123 + i * 18, textAnchor: 'middle', fontFamily: '"Microsoft YaHei UI", "PingFang SC", sans-serif', fontSize: 14, fontWeight: 900, fill: '#ffd3f5' }, ch)));
+      parts.push(R('rsign', 547, 123, 36, 18, '#06243a', { rx: 3, stroke: '#48f3eb', strokeWidth: 1.5 }));
+      parts.push(h('text', { key: 'rtext', x: 565, y: 136, textAnchor: 'middle', fontFamily: 'Consolas, monospace', fontSize: 10, fontWeight: 700, fill: '#8bfff4' }, '24H'));
+
+      // Server rack peeking out beside the command pad.
+      parts.push(R('rack', 15, 108, 42, 86, '#090e26', { rx: 4, stroke: '#34326e', strokeWidth: 2 }));
+      for (let i = 0; i < 4; i += 1) {
+        parts.push(R('rackRow' + i, 20, 114 + i * 19, 32, 13, '#111b3f', { rx: 2, stroke: '#384382', strokeWidth: 1 }));
+        parts.push(C('ledA' + i, 25, 120.5 + i * 19, 1.7, i % 2 ? '#ff60d8' : '#56f4e9'));
+        parts.push(C('ledB' + i, 30, 120.5 + i * 19, 1.7, i % 2 ? '#ffe275' : '#56f4e9', { opacity: 0.8 }));
+        parts.push(R('rackLine' + i, 36, 118.5 + i * 19, 12, 1, '#41558e', { opacity: 0.6 }));
+      }
+
+      // Flying cars cross the gap between rooftops.
+      const craft = (key, x, y) => h('g', { key, transform: 'translate(' + x + ' ' + y + ')' },
+        h('g', { className: 'kairo-cyb-craft' },
+          R(key + 'Trail', -15, 2, 15, 2, '#ff5ed3', { opacity: 0.55, rx: 1 }),
+          R(key + 'Body', 0, 0, 26, 6, '#88fbf0', { rx: 3 }),
+          R(key + 'Canopy', 4, -2, 11, 4, '#5bb9ff', { rx: 2 }),
+          C(key + 'Light', 24, 3, 1.5, '#fff6b8'),
+          C(key + 'Tail', -1, 3, 1.2, '#ff72dc')
+        )
+      );
+      parts.push(craft('craftA', 116, 50));
+      parts.push(craft('craftB', 363, 60));
+
+      // Perspective light grid and neon reflections on the wet lane.
+      parts.push(R('roadBack', 0, 208, 600, 5, '#080a1f'));
+      parts.push(R('rail', 0, 210, 600, 2.5, '#45e9ee', { opacity: 0.78, className: 'kairo-cyb-rail', strokeDasharray: '18 8' }));
+      parts.push(R('ground', 0, 214, 600, 286, 'url(#kairo-cyb-ground)'));
+      for (let i = -5; i <= 6; i += 1) {
+        parts.push(P('gPersp' + i, 'M300 212 L' + (300 + i * 67) + ' 500', 'none', { stroke: i % 3 === 0 ? '#ff6edf' : '#5debe7', strokeWidth: 1, opacity: 0.22 }));
+      }
+      [[228, 0.28], [242, 0.24], [259, 0.28], [280, 0.3], [305, 0.32], [335, 0.34], [371, 0.36], [413, 0.4], [461, 0.42], [492, 0.45]].forEach(([y, op], i) => parts.push(R('gH' + i, 0, y, 600, 1.2, i % 2 ? '#6bf1ef' : '#ff6edf', { opacity: op })));
+      parts.push(R('refA', 24, 228, 48, 222, 'url(#kairo-cyb-reflectA)', { opacity: 0.38 }));
+      parts.push(R('refB', 514, 226, 64, 235, 'url(#kairo-cyb-reflectB)', { opacity: 0.32 }));
+      parts.push(P('pad', 'M18 282 L204 282 L225 467 Q226 478 215 478 L23 478 Q12 477 14 466 Z', 'url(#kairo-cyb-pad)', { stroke: '#ff5ed6', strokeWidth: 2.5, className: 'kairo-cyb-pad' }));
+      parts.push(P('padIn', 'M29 292 L194 292 L212 456 L26 456 Z', 'none', { stroke: '#53f5eb', strokeWidth: 1.5, strokeDasharray: '7 6', opacity: 0.75 }));
+      parts.push(h('ellipse', { key: 'padOrbit', cx: 112, cy: 366, rx: 84, ry: 49, fill: 'none', stroke: '#59f6ec', strokeWidth: 1.2, strokeDasharray: '4 9', opacity: 0.42, className: 'kairo-cyb-ring' }));
+
+      return h('svg', { className: 'kairo-backdrop', viewBox: '0 0 600 500', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', focusable: 'false' },
+        h('defs', null,
+          h('linearGradient', { id: 'kairo-cyb-sky', x1: 0, y1: 0, x2: 0, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#05051a' }),
+            h('stop', { offset: '48%', stopColor: '#18113d' }),
+            h('stop', { offset: '100%', stopColor: '#4a1f5c' })
+          ),
+          h('radialGradient', { id: 'kairo-cyb-sun', cx: '42%', cy: '35%', r: '72%' },
+            h('stop', { offset: '0%', stopColor: '#fff2a1' }),
+            h('stop', { offset: '45%', stopColor: '#ffa66b' }),
+            h('stop', { offset: '100%', stopColor: '#ff4da0' })
+          ),
+          h('linearGradient', { id: 'kairo-cyb-ground', x1: 0, y1: 0, x2: 0, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#19193e' }),
+            h('stop', { offset: '45%', stopColor: '#0c1231' }),
+            h('stop', { offset: '100%', stopColor: '#040616' })
+          ),
+          h('linearGradient', { id: 'kairo-cyb-pad', x1: 0, y1: 0, x2: 1, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#251748' }),
+            h('stop', { offset: '100%', stopColor: '#090f2b' })
+          ),
+          h('linearGradient', { id: 'kairo-cyb-reflectA', x1: 0, y1: 0, x2: 0, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#ff5dda', stopOpacity: 0.65 }),
+            h('stop', { offset: '55%', stopColor: '#ff5dda', stopOpacity: 0.18 }),
+            h('stop', { offset: '100%', stopColor: '#ff5dda', stopOpacity: 0 })
+          ),
+          h('linearGradient', { id: 'kairo-cyb-reflectB', x1: 0, y1: 0, x2: 0, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#51f4ec', stopOpacity: 0.55 }),
+            h('stop', { offset: '60%', stopColor: '#51f4ec', stopOpacity: 0.13 }),
+            h('stop', { offset: '100%', stopColor: '#51f4ec', stopOpacity: 0 })
+          ),
+          h('pattern', { id: 'kairo-cyb-win-a', width: 16, height: 16, patternUnits: 'userSpaceOnUse' },
+            h('rect', { x: 3, y: 3, width: 5, height: 3.5, fill: '#4ef4f0', opacity: 0.88 }),
+            h('rect', { x: 11, y: 10, width: 3, height: 4, fill: '#ff6bdc', opacity: 0.7 })
+          ),
+          h('pattern', { id: 'kairo-cyb-win-b', width: 16, height: 16, patternUnits: 'userSpaceOnUse' },
+            h('rect', { x: 2, y: 4, width: 4, height: 4, fill: '#ffd56e', opacity: 0.8 }),
+            h('rect', { x: 10, y: 2, width: 2, height: 3, fill: '#5cf4ef', opacity: 0.7 }),
+            h('rect', { x: 11, y: 11, width: 3, height: 3, fill: '#5cf4ef', opacity: 0.8 })
+          ),
+          h('filter', { id: 'kairo-cyb-glow', x: '-80%', y: '-80%', width: '260%', height: '260%' },
+            h('feGaussianBlur', { stdDeviation: 3.2, result: 'blur' }),
+            h('feMerge', null, h('feMergeNode', { in: 'blur' }), h('feMergeNode', { in: 'SourceGraphic' }))
+          )
+        ),
+        parts
+      );
+    }
+
+    function OceanBackdrop() {
+      const R = (key, x, y, width, height, fill, extra) => h('rect', Object.assign({ key, x, y, width, height, fill }, extra || {}));
+      const C = (key, cx, cy, r, fill, extra) => h('circle', Object.assign({ key, cx, cy, r, fill }, extra || {}));
+      const P = (key, d, fill, extra) => h('path', Object.assign({ key, d, fill: fill || 'none' }, extra || {}));
+      const parts = [];
+      parts.push(R('sea', 0, 0, 600, 500, 'url(#kairo-sea-water)'));
+      parts.push(R('sunLight', 0, 0, 600, 250, 'url(#kairo-sea-light)'));
+      parts.push(P('rayA', 'M45 0 L132 0 L304 335 L170 335 Z', 'url(#kairo-sea-ray)', { opacity: 0.62 }));
+      parts.push(P('rayB', 'M222 0 L280 0 L534 322 L428 322 Z', 'url(#kairo-sea-ray)', { opacity: 0.5 }));
+      parts.push(P('rayC', 'M362 0 L421 0 L640 280 L568 280 Z', 'url(#kairo-sea-ray)', { opacity: 0.36 }));
+
+      // The curved glass dome that keeps the office dry and cozy.
+      parts.push(P('domeShadow', 'M -22 252 C 6 72 134 4 300 4 C 466 4 594 72 622 252', 'none', { stroke: '#073450', strokeWidth: 12, opacity: 0.5 }));
+      parts.push(P('domeGlow', 'M -22 252 C 6 72 134 4 300 4 C 466 4 594 72 622 252', 'none', { stroke: '#7ce6e3', strokeWidth: 2.5, opacity: 0.72 }));
+      parts.push(P('domeInner', 'M 0 252 C 26 100 142 28 300 28 C 458 28 574 100 600 252', 'none', { stroke: '#a8fff0', strokeWidth: 1, opacity: 0.32 }));
+      parts.push(P('domeRibA', 'M300 5 C 190 70 148 156 142 239', 'none', { stroke: '#7cdbe5', strokeWidth: 1.2, opacity: 0.2 }));
+      parts.push(P('domeRibB', 'M300 5 C 410 70 452 156 458 239', 'none', { stroke: '#7cdbe5', strokeWidth: 1.2, opacity: 0.2 }));
+      [[36, 16, 0.5], [13, 27, 0.36], [31, 39, 0.24]].forEach(([y, sw, op], k) => {
+        let d = 'M -20 ' + y;
+        for (let x = -20; x < 640; x += 40) d += ' q 10 -7 20 0 q 10 7 20 0';
+        parts.push(P('wave' + k, d, 'none', { stroke: '#dcfff7', strokeWidth: sw, opacity: op, className: k === 0 ? 'kairo-sea-wave' : undefined }));
+      });
+
+      // Sand bank with soft caustic light pooled on top.
+      parts.push(P('floor', 'M0 248 C 54 226 96 256 148 240 C 205 222 257 249 318 238 C 388 226 433 250 494 234 C 545 220 573 237 600 246 L600 500 L0 500 Z', 'url(#kairo-sea-floor)'));
+      parts.push(P('floorEdge', 'M0 248 C 54 226 96 256 148 240 C 205 222 257 249 318 238 C 388 226 433 250 494 234 C 545 220 573 237 600 246', 'none', { stroke: '#d7fff3', strokeWidth: 2.2, opacity: 0.42 }));
+      ['M16 278 Q 68 267 124 279 T 238 275 T 354 280 T 470 273 T 594 278', 'M26 305 Q 86 292 146 303 T 268 299 T 390 306 T 520 296 T 600 301', 'M2 336 Q 70 326 140 337 T 284 332 T 424 340 T 598 329', 'M44 371 Q 92 360 144 372 T 254 368 T 382 375 T 514 364 T 600 370'].forEach((d, i) => parts.push(P('caustic' + i, d, 'none', { stroke: '#effff8', strokeWidth: i % 2 ? 1.8 : 2.5, opacity: 0.22, className: 'kairo-sea-caustic', style: { animationDelay: (-i * 1.7).toFixed(1) + 's' } })));
+
+      // Little pebbles and starfish.
+      [[225, 452, 4, '#79b9af'], [246, 472, 3, '#f4d9a3'], [256, 453, 2.4, '#98d8c8'], [452, 479, 4, '#e8d6b2'], [469, 487, 2.5, '#75b8b0'], [365, 487, 3, '#efe0ae'], [308, 479, 2.2, '#8bd2bf']].forEach(([x, y, r, fill], i) => parts.push(C('pebble' + i, x, y, r, fill, { opacity: 0.7 })));
+      parts.push(P('starfish', 'M 204 466 L 207 473 L 215 473 L 209 478 L 211 486 L 204 481 L 197 486 L 199 478 L 193 473 L 201 473 Z', '#ffc58e', { opacity: 0.9 }));
+
+      // Mother-of-pearl command pad.
+      parts.push(R('pad', 16, 281, 196, 199, 'url(#kairo-sea-pad)', { rx: 30, stroke: '#9af2e8', strokeWidth: 2.5, className: 'kairo-sea-pad' }));
+      parts.push(R('padInner', 27, 292, 174, 176, 'none', { rx: 23, stroke: '#ffffff', strokeWidth: 1.3, opacity: 0.5, strokeDasharray: '3 8' }));
+      parts.push(h('ellipse', { key: 'padRipple', cx: 114, cy: 372, rx: 79, ry: 48, fill: 'none', stroke: '#e8fff5', strokeWidth: 1.2, opacity: 0.42, transform: 'rotate(-8 114 372)' }));
+      parts.push(h('ellipse', { key: 'padRipple2', cx: 114, cy: 372, rx: 68, ry: 39, fill: 'none', stroke: '#e8fff5', strokeWidth: 1.2, opacity: 0.27, transform: 'rotate(6 114 372)' }));
+
+      // Swaying kelp ribbons.
+      const kelp = (key, x, hh, tilt, delay, color) => h('g', { key, transform: 'translate(' + x + ' 492)' },
+        h('path', { d: 'M0 0 C ' + tilt + ' ' + (-hh * 0.33) + ' ' + (-tilt) + ' ' + (-hh * 0.66) + ' ' + tilt + ' ' + (-hh), fill: 'none', stroke: color, strokeWidth: 6, strokeLinecap: 'round', className: 'kairo-sea-kelp', style: { animationDelay: delay } })
+      );
+      parts.push(kelp('kelpA', 14, 164, 17, '-1.2s', '#198b83'));
+      parts.push(kelp('kelpB', 30, 118, 9, '-3.1s', '#29b49a'));
+      parts.push(kelp('kelpC', 568, 155, 17, '-2.3s', '#1c958d'));
+      parts.push(kelp('kelpD', 586, 112, 8, '-0.4s', '#31b8a0'));
+      parts.push(kelp('kelpE', 474, 95, -10, '-1.8s', '#249e8b'));
+
+      // A friendly coral garden gathers around the glass floor.
+      const coralA = ['M24 488 C28 452 23 429 28 397', 'M28 444 C18 431 15 412 18 395', 'M27 461 C42 448 53 428 55 402', 'M49 435 C58 426 67 422 75 411', 'M34 474 C14 469 6 452 4 438', 'M34 415 C41 406 43 397 43 386'];
+      coralA.forEach((d, i) => parts.push(P('coralA' + i, d, 'none', { stroke: '#ff8ca8', strokeWidth: i === 0 ? 10 : 7, strokeLinecap: 'round', className: 'kairo-sea-coral', style: { animationDelay: (-i * 0.45).toFixed(2) + 's' } })));
+      const coralB = ['M532 492 C534 475 529 465 532 451', 'M532 476 C522 467 519 457 522 446', 'M533 480 C545 471 551 460 552 449'];
+      coralB.forEach((d, i) => parts.push(P('coralB' + i, d, 'none', { stroke: '#ffb86f', strokeWidth: 5.5, strokeLinecap: 'round' })));
+      parts.push(P('coralC1', 'M578 492 C575 478 581 465 576 450 C567 452 562 445 559 439', 'none', { stroke: '#c89cff', strokeWidth: 3.5, strokeLinecap: 'round', className: 'kairo-sea-coral', style: { animationDelay: '-1.4s' } }));
+      parts.push(P('coralC2', 'M578 471 C588 459 595 451 596 438', 'none', { stroke: '#d9b6ff', strokeWidth: 3.5, strokeLinecap: 'round', className: 'kairo-sea-coral', style: { animationDelay: '-2.1s' } }));
+      parts.push(P('coralC3', 'M577 461 C581 449 577 438 580 430', 'none', { stroke: '#b68cf2', strokeWidth: 3.5, strokeLinecap: 'round' }));
+      parts.push(C('coralDotA', 553, 446, 3, '#ffe18f', { opacity: 0.85 }));
+      parts.push(C('coralDotB', 597, 436, 2.5, '#ffc7e3', { opacity: 0.8 }));
+
+      // Slow bubbling streams around the corals.
+      [[24, 388, 3], [34, 373, 1.8], [79, 406, 2.2], [546, 443, 2.6], [562, 420, 1.6], [588, 427, 2]].forEach(([x, y, r], i) => parts.push(C('bubble' + i, x, y, r, 'none', { stroke: '#d7fff9', strokeWidth: 1.1, opacity: 0.55, className: 'kairo-sea-fixed-bubble', style: { animationDelay: (-i * 1.2).toFixed(1) + 's' } })));
+
+      // The passing whale is just a calm silhouette outside the dome.
+      parts.push(h('g', { key: 'whale', transform: 'translate(0 50)' },
+        h('g', { className: 'kairo-sea-whale' },
+          P('whaleBody', 'M0 28 C24 4 75 5 108 23 C122 15 136 18 132 27 C146 29 156 35 146 41 C133 35 121 32 108 33 C75 55 24 54 0 28 Z', '#7fd5e8', { opacity: 0.34 }),
+          P('whaleBelly', 'M13 29 C38 36 74 37 101 29', 'none', { stroke: '#d6fbf6', strokeWidth: 2.2, opacity: 0.42 }),
+          C('whaleEye', 26, 25, 2.2, '#073f5b', { opacity: 0.65 }),
+          P('whaleSpout', 'M52 11 Q45 1 55 3 M56 12 Q65 3 68 11', 'none', { stroke: '#bafbf1', strokeWidth: 2, strokeLinecap: 'round', opacity: 0.5 }),
+          P('whaleSmile', 'M77 24 Q87 19 93 26', 'none', { stroke: '#d6fbf6', strokeWidth: 1.7, strokeLinecap: 'round', opacity: 0.42 })
+        )
+      ));
+
+      // Tiny tropical fish keep each other company.
+      const fish = (key, x, y, s, color, flip, delay) => h('g', { key, transform: 'translate(' + x + ' ' + y + ')' },
+        h('g', { className: 'kairo-sea-fish', style: { animationDelay: delay } },
+          h('g', { transform: 'scale(' + (flip ? -s : s) + ' ' + s + ')' },
+            P(key + 'Tail', 'M-11 0 L-20 -7 L-18 0 L-20 7 Z', color, { opacity: 0.85 }),
+            P(key + 'Body', 'M-14 0 C-6 -8 6 -8 13 -2 C8 0 8 0 13 2 C6 8 -6 8 -14 0 Z', color),
+            P(key + 'Fin', 'M-4 -6 Q0 -12 5 -6 Z', color, { opacity: 0.7 }),
+            C(key + 'Eye', 5, -2, 1.8, '#ffffff'),
+            C(key + 'Pupil', 5.5, -2, 0.85, '#153d4d'),
+            P(key + 'Smile', 'M2 2 Q5 4 8 2', 'none', { stroke: '#8a4d36', strokeWidth: 1, opacity: 0.6 })
+          )
+        )
+      );
+      parts.push(fish('fishA', 431, 74, 1.05, '#ffd27b', 1, '-0.4s'));
+      parts.push(fish('fishB', 458, 94, 0.82, '#ff9fb9', -1, '-2.2s'));
+      parts.push(fish('fishC', 480, 72, 0.92, '#b8f2ff', 1, '-3.6s'));
+      parts.push(fish('fishD', 448, 121, 0.74, '#ffcf70', -1, '-1.7s'));
+
+      // Jellyfish umbrellas drift and glow.
+      const jelly = (key, x, y, s, color, delay) => h('g', { key, transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')' },
+        h('g', { className: 'kairo-sea-jelly', style: { animationDelay: delay } },
+          P(key + 'Bell', 'M-17 0 Q-16 -20 0 -20 Q16 -20 17 0 Q9 4 0 2 Q-9 4 -17 0 Z', color, { opacity: 0.78 }),
+          P(key + 'Tentacles', 'M-10 1 C-15 14 -6 18 -11 29 M-3 3 C-8 16 1 20 -4 34 M4 3 C0 17 8 19 2 31 M10 1 C15 14 7 19 11 28', 'none', { stroke: color, strokeWidth: 1.6, strokeLinecap: 'round', opacity: 0.64 }),
+          C(key + 'EyeL', -5, -7, 1.4, '#1a4c63'),
+          C(key + 'EyeR', 5, -7, 1.4, '#1a4c63'),
+          P(key + 'Smile', 'M-3 -2 Q0 1 3 -2', 'none', { stroke: '#1a4c63', strokeWidth: 1.1, strokeLinecap: 'round' })
+        )
+      );
+      parts.push(jelly('jellyA', 545, 138, 0.9, '#d2c5ff', '-3.4s'));
+      parts.push(jelly('jellyB', 422, 43, 0.68, '#bcf7ff', '-6.1s'));
+      parts.push(jelly('jellyC', 112, 39, 0.6, '#ffc7de', '-1.7s'));
+
+      // A round, huggable pufferfish floats near the right-hand bay.
+      parts.push(h('g', { key: 'puffer', transform: 'translate(522 146)' },
+        h('g', { className: 'kairo-sea-puffer' },
+          h('g', { transform: 'scale(0.82)' },
+            P('pufferSpikes', 'M-20 0 L-26 -4 L-21 -7 L-25 -13 L-17 -11 L-17 -18 L-10 -13 L-7 -20 L-1 -14 L5 -19 L9 -12 L17 -15 L16 -8 L24 -7 L19 -2 L25 3 L18 6 L21 13 L13 11 L11 18 L5 14 L0 20 L-5 14 L-12 17 L-13 10 L-21 11 L-17 5 L-24 1 Z', '#ffd06d', { stroke: '#a5622e', strokeWidth: 1.4, strokeLinejoin: 'round' }),
+            h('ellipse', { key: 'pufferBody', cx: 0, cy: 0, rx: 17, ry: 15, fill: '#ffe896' }),
+            C('pufferCheekL', -10, 4, 2.4, '#ffa2a6', { opacity: 0.75 }),
+            C('pufferCheekR', 10, 4, 2.4, '#ffa2a6', { opacity: 0.75 }),
+            C('pufferEyeL', -6, -3, 2.3, '#4a2c25'),
+            C('pufferEyeR', 6, -3, 2.3, '#4a2c25'),
+            C('pufferGlintL', -6.8, -3.8, 0.8, '#ffffff'),
+            C('pufferGlintR', 5.2, -3.8, 0.8, '#ffffff'),
+            h('ellipse', { key: 'pufferMouth', cx: 0, cy: 4, rx: 2.4, ry: 1.7, fill: '#8a4b3c' })
+          )
+        )
+      ));
+
+      return h('svg', { className: 'kairo-backdrop', viewBox: '0 0 600 500', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', focusable: 'false' },
+        h('defs', null,
+          h('linearGradient', { id: 'kairo-sea-water', x1: 0, y1: 0, x2: 0, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#6ce5df' }),
+            h('stop', { offset: '30%', stopColor: '#1da0c4' }),
+            h('stop', { offset: '60%', stopColor: '#0a5d8d' }),
+            h('stop', { offset: '100%', stopColor: '#03274e' })
+          ),
+          h('radialGradient', { id: 'kairo-sea-light', cx: '38%', cy: '-4%', r: '92%' },
+            h('stop', { offset: '0%', stopColor: '#e1fff5', stopOpacity: 0.72 }),
+            h('stop', { offset: '55%', stopColor: '#9ff5ea', stopOpacity: 0.18 }),
+            h('stop', { offset: '100%', stopColor: '#9ff5ea', stopOpacity: 0 })
+          ),
+          h('linearGradient', { id: 'kairo-sea-ray', x1: 0, y1: 0, x2: 0, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#d7fff6', stopOpacity: 0.55 }),
+            h('stop', { offset: '55%', stopColor: '#a5f8ea', stopOpacity: 0.17 }),
+            h('stop', { offset: '100%', stopColor: '#a5f8ea', stopOpacity: 0 })
+          ),
+          h('linearGradient', { id: 'kairo-sea-floor', x1: 0, y1: 0, x2: 0, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#dfe4b8' }),
+            h('stop', { offset: '22%', stopColor: '#8fcab8' }),
+            h('stop', { offset: '55%', stopColor: '#2c8ca6' }),
+            h('stop', { offset: '100%', stopColor: '#073654' })
+          ),
+          h('linearGradient', { id: 'kairo-sea-pad', x1: 0, y1: 0, x2: 1, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#ffeadc' }),
+            h('stop', { offset: '34%', stopColor: '#d5f0e9' }),
+            h('stop', { offset: '68%', stopColor: '#b8dff2' }),
+            h('stop', { offset: '100%', stopColor: '#e5d3f4' })
+          ),
+          h('filter', { id: 'kairo-sea-glow', x: '-70%', y: '-70%', width: '240%', height: '240%' },
+            h('feGaussianBlur', { stdDeviation: 2.3, result: 'blur' }),
+            h('feMerge', null, h('feMergeNode', { in: 'blur' }), h('feMergeNode', { in: 'SourceGraphic' }))
+          )
+        ),
+        parts
+      );
+    }
+
+    function SpaceBackdrop() {
+      const R = (key, x, y, width, height, fill, extra) => h('rect', Object.assign({ key, x, y, width, height, fill }, extra || {}));
+      const C = (key, cx, cy, r, fill, extra) => h('circle', Object.assign({ key, cx, cy, r, fill }, extra || {}));
+      const P = (key, d, fill, extra) => h('path', Object.assign({ key, d, fill: fill || 'none' }, extra || {}));
+      const parts = [];
+      parts.push(R('space', 0, 0, 600, 500, 'url(#kairo-spc-sky)'));
+      parts.push(h('ellipse', { key: 'nebA', cx: 94, cy: 68, rx: 190, ry: 78, fill: 'url(#kairo-spc-nebA)', transform: 'rotate(-14 94 68)' }));
+      parts.push(h('ellipse', { key: 'nebB', cx: 472, cy: 135, rx: 185, ry: 98, fill: 'url(#kairo-spc-nebB)', transform: 'rotate(18 472 135)' }));
+      let seed = 27011;
+      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      for (let i = 0; i < 68; i += 1) {
+        parts.push(C('star' + i, +(rnd() * 600).toFixed(1), +(rnd() * 210).toFixed(1), i % 9 === 0 ? 1.8 : +(0.7 + rnd() * 0.8).toFixed(2), i % 5 === 0 ? '#ffe3a1' : '#d0e8ff', { opacity: +(0.38 + rnd() * 0.5).toFixed(2), className: 'kairo-spc-star', style: { animationDelay: (-i * 0.31).toFixed(2) + 's' } }));
+      }
+
+      // Ringed gas giant with a tiny slow moon.
+      parts.push(h('ellipse', { key: 'planetOrbit', cx: 477, cy: 77, rx: 97, ry: 24, fill: 'none', stroke: '#74cfff', strokeWidth: 0.9, strokeDasharray: '3 8', opacity: 0.5, transform: 'rotate(-18 477 77)', className: 'kairo-spc-orbit' }));
+      parts.push(C('planet', 477, 77, 45, 'url(#kairo-spc-planet)'));
+      parts.push(h('g', { key: 'planetBands', clipPath: 'url(#kairo-spc-planet-clip)' },
+        h('path', { d: 'M430 57 Q478 43 528 61 L528 68 Q480 51 430 66 Z', fill: '#a5f2ff', opacity: 0.3 }),
+        h('path', { d: 'M427 77 Q480 65 532 83 L532 92 Q480 76 427 90 Z', fill: '#6a6be0', opacity: 0.4 }),
+        h('path', { d: 'M430 100 Q480 88 528 104 L528 112 Q480 98 430 112 Z', fill: '#51d7ff', opacity: 0.25 }),
+        h('ellipse', { cx: 458, cy: 55, rx: 22, ry: 15, fill: '#ffffff', opacity: 0.14 }),
+        h('circle', { cx: 502, cy: 93, r: 5, fill: '#2d398c', opacity: 0.35 })
+      ));
+      parts.push(h('ellipse', { key: 'ring', cx: 477, cy: 77, rx: 89, ry: 18, fill: 'none', stroke: 'url(#kairo-spc-ring)', strokeWidth: 7, opacity: 0.86, transform: 'rotate(-18 477 77)' }));
+      parts.push(h('ellipse', { key: 'ringThin', cx: 477, cy: 77, rx: 99, ry: 22, fill: 'none', stroke: '#8bf4ff', strokeWidth: 1.4, opacity: 0.58, transform: 'rotate(-18 477 77)' }));
+      parts.push(C('littleMoon', 60, 57, 18, 'url(#kairo-spc-moon)'));
+      parts.push(C('moonCraterA', 54, 53, 3.5, '#ba8f73', { opacity: 0.45 }));
+      parts.push(C('moonCraterB', 66, 62, 2.3, '#ba8f73', { opacity: 0.4 }));
+      parts.push(C('moonGlow', 68, 49, 2.5, '#c7fff2', { filter: 'url(#kairo-spc-glow)' }));
+
+      // A tiny constellation shaped like a playful paper plane.
+      const stars = [[184, 48], [204, 42], [224, 57], [211, 76], [194, 86], [234, 91], [265, 70]];
+      const links = [[0, 1], [1, 2], [2, 4], [2, 3], [3, 0], [2, 6], [6, 5]];
+      links.forEach(([a, b], i) => parts.push(P('conLink' + i, 'M' + stars[a][0] + ' ' + stars[a][1] + ' L' + stars[b][0] + ' ' + stars[b][1], 'none', { stroke: '#8bd7ff', strokeWidth: 1, opacity: 0.38, strokeDasharray: '2 3' })));
+      stars.forEach(([x, y], i) => parts.push(C('conStar' + i, x, y, i === 2 || i === 3 ? 2.3 : 1.7, i % 2 ? '#ffe3a2' : '#b9f4ff', { filter: 'url(#kairo-spc-glow)' })));
+      parts.push(P('conDust', 'M240 82 L250 76 L258 79 L251 87 Z', '#ffe0a1', { opacity: 0.56 }));
+
+      // A small companion probe watches the station's lights.
+      parts.push(h('g', { key: 'probe', transform: 'translate(355 49)' },
+        h('g', { className: 'kairo-spc-probe' },
+          P('probeSpark', 'M-26 -2 L-11 -2 M-26 3 L-11 3', 'none', { stroke: '#ffe3a1', strokeWidth: 1.2, opacity: 0.6 }),
+          R('probeBody', -11, -14, 22, 22, '#e7f4ff', { rx: 5, stroke: '#6ca7db', strokeWidth: 1.3 }),
+          R('probePanel', -6, -10, 12, 8, '#72d6ff', { rx: 2 }),
+          C('probeLens', 0, 2, 3.3, '#ffd277'),
+          C('probeGlint', -1, 1, 1, '#fffdf1'),
+          P('probeWingL', 'M-11 -8 L-27 -15 L-27 -8 L-11 0 Z', '#7a9bd7'),
+          P('probeWingR', 'M11 -8 L27 -15 L27 -8 L11 0 Z', '#7a9bd7'),
+          P('probeDish', 'M-3 -19 Q2 -24 7 -19', 'none', { stroke: '#b7eaff', strokeWidth: 2, strokeLinecap: 'round' }),
+          C('probeLight', -7, -5, 1.4, '#ffab7d')
+        )
+      ));
+
+      // Observation-deck frame & rivets along the top edge.
+      parts.push(P('beamFrameL', 'M0 9 L48 9 L19 202 L0 202 Z', '#18264b', { stroke: '#3e5f95', strokeWidth: 1.4 }));
+      parts.push(P('beamFrameR', 'M600 9 L552 9 L581 202 L600 202 Z', '#18264b', { stroke: '#3e5f95', strokeWidth: 1.4 }));
+      parts.push(R('beamTop', 0, 8, 600, 12, '#121c3b', { stroke: '#3b5a8e', strokeWidth: 1 }));
+      parts.push(R('beamLine', 0, 20, 600, 1.5, '#68b9ed', { opacity: 0.76 }));
+      for (let x = 26; x < 600; x += 44) parts.push(C('rivet' + x, x, 14, 1.6, '#648bc2', { opacity: 0.8 }));
+      for (let i = 0; i < 5; i += 1) parts.push(C('sideRivetL' + i, 24 - i * 4, 38 + i * 34, 1.6, '#648bc2', { opacity: 0.65 }));
+      for (let i = 0; i < 5; i += 1) parts.push(C('sideRivetR' + i, 576 + i * 4, 38 + i * 34, 1.6, '#648bc2', { opacity: 0.65 }));
+      parts.push(R('horizon', 0, 202, 600, 8, '#0a1229'));
+      parts.push(R('horizonGlow', 0, 204, 600, 2, '#6bcfff', { opacity: 0.7 }));
+
+      // Metallic deck with glowing guide tracks.
+      parts.push(R('deck', 0, 210, 600, 290, 'url(#kairo-spc-deck)'));
+      parts.push(P('walkway', 'M286 210 L314 210 L370 500 L230 500 Z', 'url(#kairo-spc-walkway)', { opacity: 0.6 }));
+      for (let i = -5; i <= 6; i += 1) parts.push(P('deckPersp' + i, 'M300 210 L' + (300 + i * 68) + ' 500', 'none', { stroke: '#8eb7ee', strokeWidth: 1, opacity: 0.19 }));
+      [[226, 0.28], [240, 0.22], [258, 0.24], [281, 0.25], [308, 0.26], [342, 0.27], [385, 0.28], [438, 0.3], [491, 0.3]].forEach(([y, op], i) => parts.push(R('deckLine' + i, 0, y, 600, 1.2, '#7ea9e4', { opacity: op })));
+      parts.push(R('amberRail', 0, 239, 600, 1.4, '#ffd279', { opacity: 0.46 }));
+      parts.push(R('amberGlow', 24, 250, 176, 210, 'url(#kairo-spc-amberFade)', { opacity: 0.25 }));
+      parts.push(R('blueGlow', 412, 240, 120, 215, 'url(#kairo-spc-blueFade)', { opacity: 0.3 }));
+
+      // Brass-and-glass command pad in the left bay.
+      parts.push(P('pad', 'M 17 286 L 204 286 L 228 462 Q 230 477 215 478 L 23 478 Q 8 476 12 461 Z', 'url(#kairo-spc-pad)', { stroke: '#ffd98a', strokeWidth: 2.5, className: 'kairo-spc-pad' }));
+      parts.push(P('padIn', 'M 29 297 L 192 297 L 213 456 L 27 456 Z', 'none', { stroke: '#7fd9ff', strokeWidth: 1.4, strokeDasharray: '8 5', opacity: 0.78 }));
+      parts.push(h('ellipse', { key: 'padRing', cx: 114, cy: 370, rx: 82, ry: 47, fill: 'none', stroke: '#ffd583', strokeWidth: 1.3, opacity: 0.5, transform: 'rotate(-7 114 370)' }));
+      parts.push(h('ellipse', { key: 'padRing2', cx: 114, cy: 370, rx: 68, ry: 37, fill: 'none', stroke: '#85e5ff', strokeWidth: 1.2, opacity: 0.35, transform: 'rotate(8 114 370)' }));
+      // Compass star inlaid in the deck.
+      parts.push(P('compass', 'M112 345 L117 363 L137 370 L117 375 L112 395 L107 375 L87 370 L107 363 Z', '#ffd995', { opacity: 0.2 }));
+
+      // Reserve fuel cells, neatly clipped to the right rail.
+      [[553, 297, 0], [573, 319, 1], [532, 334, 2]].forEach(([x, y, i]) => {
+        parts.push(R('cell' + i, x, y, 21, 44, '#16264a', { rx: 6, stroke: '#5a80b8', strokeWidth: 1.3 }));
+        parts.push(R('cellGlass' + i, x + 4, y + 6, 13, 25, '#2a4f82', { rx: 4 }));
+        parts.push(R('cellFill' + i, x + 6, y + 18 + i * 2, 9, 11 - i * 2, i === 3 ? '#ffc779' : '#77edff', { rx: 2, opacity: 0.8 }));
+        parts.push(R('cellCap' + i, x + 6, y - 4, 9, 5, '#7fa7d6', { rx: 2 }));
+      });
+
+      // Cute plant in an astronaut helmet — a little piece of home.
+      parts.push(h('g', { key: 'helmetPlant', transform: 'translate(500 436)' },
+        h('ellipse', { cx: 0, cy: 42, rx: 27, ry: 6, fill: '#030714', opacity: 0.45 }),
+        C('helmetGlass', 0, 3, 25, '#c7efff', { opacity: 0.2 }),
+        P('helmetShine', 'M-16 -7 Q-11 -18 0 -22', 'none', { stroke: '#d2f4ff', strokeWidth: 2, strokeLinecap: 'round', opacity: 0.7 }),
+        P('plantStem', 'M0 24 Q-2 5 3 -9', 'none', { stroke: '#73c08c', strokeWidth: 2.5, strokeLinecap: 'round' }),
+        P('plantLeafA', 'M1 15 Q-18 10 -14 -2 Q1 2 1 15 Z', '#75cd98'),
+        P('plantLeafB', 'M2 9 Q16 0 12 -13 Q-1 -7 2 9 Z', '#90e0a7'),
+        P('plantLeafC', 'M2 -1 Q12 -11 3 -21 Q-7 -12 2 -1 Z', '#6cc891'),
+        R('helmetBase', -27, 24, 54, 15, '#1c3159', { rx: 6, stroke: '#6b98cf', strokeWidth: 2 }),
+        C('helmetBolt', -17, 31, 1.8, '#ffd481'),
+        C('helmetBolt2', 17, 31, 1.8, '#ffd481')
+      ));
+      // White-orange stripe decal and a tiny comet tail.
+      parts.push(P('deckChevron', 'M 440 478 L 465 457 L 490 478 L 490 492 L 465 471 L 440 492 Z', '#ffd383', { opacity: 0.23 }));
+      parts.push(P('comet', 'M448 34 L494 19 L465 40 Z', '#a5e9ff', { opacity: 0.4 }));
+      parts.push(C('cometHead', 496, 18, 2.2, '#e8fcff', { opacity: 0.95 }));
+
+      return h('svg', { className: 'kairo-backdrop', viewBox: '0 0 600 500', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', focusable: 'false' },
+        h('defs', null,
+          h('linearGradient', { id: 'kairo-spc-sky', x1: 0, y1: 0, x2: 0, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#030619' }),
+            h('stop', { offset: '52%', stopColor: '#0b1335' }),
+            h('stop', { offset: '100%', stopColor: '#17214e' })
+          ),
+          h('radialGradient', { id: 'kairo-spc-nebA', cx: '50%', cy: '50%', r: '50%' },
+            h('stop', { offset: '0%', stopColor: '#9d4ed0', stopOpacity: 0.45 }),
+            h('stop', { offset: '60%', stopColor: '#514b9d', stopOpacity: 0.18 }),
+            h('stop', { offset: '100%', stopColor: '#514b9d', stopOpacity: 0 })
+          ),
+          h('radialGradient', { id: 'kairo-spc-nebB', cx: '50%', cy: '50%', r: '50%' },
+            h('stop', { offset: '0%', stopColor: '#2786cc', stopOpacity: 0.4 }),
+            h('stop', { offset: '60%', stopColor: '#1d5a94', stopOpacity: 0.16 }),
+            h('stop', { offset: '100%', stopColor: '#1d5a94', stopOpacity: 0 })
+          ),
+          h('radialGradient', { id: 'kairo-spc-planet', cx: '36%', cy: '30%', r: '75%' },
+            h('stop', { offset: '0%', stopColor: '#9eeeff' }),
+            h('stop', { offset: '42%', stopColor: '#4e8ee5' }),
+            h('stop', { offset: '100%', stopColor: '#28266f' })
+          ),
+          h('linearGradient', { id: 'kairo-spc-ring', x1: 0, y1: 0, x2: 1, y2: 0 },
+            h('stop', { offset: '0%', stopColor: '#ffd88e' }),
+            h('stop', { offset: '40%', stopColor: '#a8f3ff' }),
+            h('stop', { offset: '100%', stopColor: '#8787ef' })
+          ),
+          h('radialGradient', { id: 'kairo-spc-moon', cx: '35%', cy: '30%', r: '80%' },
+            h('stop', { offset: '0%', stopColor: '#fff2c9' }),
+            h('stop', { offset: '70%', stopColor: '#dcb38c' }),
+            h('stop', { offset: '100%', stopColor: '#a88074' })
+          ),
+          h('linearGradient', { id: 'kairo-spc-deck', x1: 0, y1: 0, x2: 0, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#172442' }),
+            h('stop', { offset: '50%', stopColor: '#0b1229' }),
+            h('stop', { offset: '100%', stopColor: '#050812' })
+          ),
+          h('linearGradient', { id: 'kairo-spc-walkway', x1: 0, y1: 0, x2: 0, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#72cfff', stopOpacity: 0.36 }),
+            h('stop', { offset: '100%', stopColor: '#72cfff', stopOpacity: 0.02 })
+          ),
+          h('linearGradient', { id: 'kairo-spc-pad', x1: 0, y1: 0, x2: 1, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#28375e' }),
+            h('stop', { offset: '100%', stopColor: '#111a33' })
+          ),
+          h('linearGradient', { id: 'kairo-spc-amberFade', x1: 0, y1: 0, x2: 0, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#ffc66d', stopOpacity: 0.8 }),
+            h('stop', { offset: '100%', stopColor: '#ffc66d', stopOpacity: 0 })
+          ),
+          h('linearGradient', { id: 'kairo-spc-blueFade', x1: 0, y1: 0, x2: 0, y2: 1 },
+            h('stop', { offset: '0%', stopColor: '#65cfff', stopOpacity: 0.8 }),
+            h('stop', { offset: '100%', stopColor: '#65cfff', stopOpacity: 0 })
+          ),
+          h('clipPath', { id: 'kairo-spc-planet-clip' }, h('circle', { cx: 477, cy: 77, r: 45 })),
+          h('filter', { id: 'kairo-spc-glow', x: '-90%', y: '-90%', width: '280%', height: '280%' },
+            h('feGaussianBlur', { stdDeviation: 2.4, result: 'blur' }),
+            h('feMerge', null, h('feMergeNode', { in: 'blur' }), h('feMergeNode', { in: 'SourceGraphic' }))
+          )
+        ),
+        parts
+      );
+    }
+
+    function Backdrop({ scene }) {
+      if (scene === 'cyber') return h(CyberBackdrop);
+      if (scene === 'ocean') return h(OceanBackdrop);
+      if (scene === 'space') return h(SpaceBackdrop);
+      return h(StudioBackdrop);
+    }
+
     function SceneFx({ scene }) {
-      if (scene === 'rain') {
-        return h('div', { className: 'kairo-scene-fx kairo-fx-rain', 'aria-hidden': 'true' },
-          h('span', { className: 'kairo-rain-glass kairo-rain-glass-l' }),
-          h('span', { className: 'kairo-rain-glass kairo-rain-glass-r' }),
-          h('span', { className: 'kairo-rain-ripple kairo-rain-ripple-0' }),
-          h('span', { className: 'kairo-rain-ripple kairo-rain-ripple-1' }),
-          h('span', { className: 'kairo-rain-ripple kairo-rain-ripple-2' }),
-          h('span', { className: 'kairo-rain-ripple kairo-rain-ripple-3' })
-        );
-      }
-      if (scene === 'sunset') {
-        return h('div', { className: 'kairo-scene-fx kairo-fx-sunset', 'aria-hidden': 'true' },
-          h('span', { className: 'kairo-dusk-sun' }),
-          h('span', { className: 'kairo-dusk-haze' }),
-          ['a', 'b', 'c', 'd', 'e'].map((key) => h('span', { key, className: 'kairo-dusk-leaf kairo-dusk-leaf-' + key }))
-        );
-      }
-      if (scene === 'night') {
-        return h('div', { className: 'kairo-scene-fx kairo-fx-night', 'aria-hidden': 'true' },
-          Array.from({ length: 18 }, (_, i) => h('i', {
-            key: 'star' + i, className: 'kairo-star',
+      if (scene === 'cyber') {
+        return h('div', { className: 'kairo-scene-fx kairo-fx-cyber', 'aria-hidden': 'true' },
+          Array.from({ length: 34 }, (_, i) => h('i', {
+            key: 'drop' + i, className: 'kairo-cyb-drop',
             style: {
-              left: ((i % 2 ? 78.7 : 62) + ((i * 7 + 3) % 12)) + '%',
-              top: (5.5 + ((i * 5 + 1) % 12)) + '%',
-              animationDelay: ((-i * 0.37) % 3).toFixed(2) + 's',
+              left: ((i * 37 + 7) % 99) + '%',
+              height: (13 + (i % 5) * 3) + '%',
+              opacity: (0.17 + (i % 4) * 0.08).toFixed(2),
+              animationDelay: (-i * 0.19).toFixed(2) + 's',
+              animationDuration: (0.9 + (i % 5) * 0.17).toFixed(2) + 's',
             },
           })),
-          h('span', { className: 'kairo-moon' }),
-          h('div', { className: 'kairo-lanterns' }, Array.from({ length: 9 }, (_, i) => h('i', { key: i }))),
-          [0, 1, 2, 3].map((i) => h('span', { key: 'fly' + i, className: 'kairo-firefly kairo-firefly-' + i }))
+          h('span', { key: 'scan', className: 'kairo-cyb-scan' }),
+          [0, 1, 2, 3].map((i) => h('span', { key: 'glow' + i, className: 'kairo-cyb-orb kairo-cyb-orb-' + i }))
+        );
+      }
+      if (scene === 'ocean') {
+        return h('div', { className: 'kairo-scene-fx kairo-fx-ocean', 'aria-hidden': 'true' },
+          h('span', { key: 'bandA', className: 'kairo-sea-band kairo-sea-band-a' }),
+          h('span', { key: 'bandB', className: 'kairo-sea-band kairo-sea-band-b' }),
+          Array.from({ length: 18 }, (_, i) => h('i', {
+            key: 'bubble' + i, className: 'kairo-sea-bubble',
+            style: {
+              left: ((i * 43 + 9) % 97) + '%',
+              bottom: (-8 + (i * 11) % 44) + '%',
+              width: (3.5 + (i % 4) * 2.1) + 'px',
+              height: (3.5 + (i % 4) * 2.1) + 'px',
+              animationDelay: (-i * 1.17).toFixed(2) + 's',
+              animationDuration: (9 + (i % 5) * 2.1).toFixed(1) + 's',
+              '--kairo-drift': (i % 2 ? 18 : -14) + 'px',
+            },
+          })),
+          Array.from({ length: 8 }, (_, i) => h('i', {
+            key: 'plankton' + i, className: 'kairo-sea-plankton',
+            style: { left: ((i * 53 + 21) % 91) + '%', top: (24 + (i * 29) % 58) + '%', animationDelay: (-i * 0.9).toFixed(1) + 's' },
+          }))
+        );
+      }
+      if (scene === 'space') {
+        return h('div', { className: 'kairo-scene-fx kairo-fx-space', 'aria-hidden': 'true' },
+          [[12, 11, 0, 8.5], [42, 7, -3.1, 11], [71, 15, -6.4, 9.3]].map(([x, y, delay, dur], i) => h('i', {
+            key: 'shoot' + i, className: 'kairo-spc-shoot',
+            style: { left: x + '%', top: y + '%', animationDelay: delay + 's', animationDuration: dur + 's' },
+          })),
+          Array.from({ length: 12 }, (_, i) => h('i', {
+            key: 'mote' + i, className: 'kairo-spc-mote',
+            style: { left: ((i * 41 + 11) % 96) + '%', top: ((i * 23 + 12) % 85) + '%', animationDelay: (-i * 0.8).toFixed(1) + 's' },
+          }))
         );
       }
       return h('div', { className: 'kairo-scene-fx kairo-fx-morning', 'aria-hidden': 'true' },
@@ -1876,7 +2382,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function HoverCard({ tip, node, snapshot, byId, nameOf, t, vw, vh }) {
+    function HoverCard({ tip, node, snapshot, byId, nameOf, t, vw, vh, scene }) {
       if (!tip || !node) return null;
       const cur = node.current || {};
       const info = agentBubbleInfo(node, t);
@@ -1893,7 +2399,7 @@ window.__ModuleLoader__.load({
       top = clamp(top, 8, Math.max(8, vh - Math.min(estimate, vh - 16) - 8));
       const task = clean(node.task, 320) || (node.isRoot ? t('rootTaskEmpty') : t('noTask'));
       const detail = currentDetail(node, 600) || t('hoverToPreview');
-      return h('div', { className: 'kairo-hovercard', role: 'tooltip', style: { left, top, width } },
+      return h('div', { className: 'kairo-hovercard', role: 'tooltip', style: { left, top, width }, 'data-scene': normalizeScene(scene || 'studio') },
         h('div', { className: 'kairo-hovercard-top' },
           h('span', { className: 'kairo-hovercard-kicker' }, '🔎 ' + t('detailLabel')),
           h('span', { className: 'kairo-view-chip' }, t(statusKey(node)))
@@ -2361,6 +2867,248 @@ window.__ModuleLoader__.load({
 .kairo-journal-note-top span { flex: 0 0 auto; font-size: 9.5px; color: #8a6e50; }
 .kairo-journal-note p { margin: 4px 0 0; font-size: 11.5px; line-height: 1.6; color: #513d2a; white-space: pre-wrap; overflow-wrap: anywhere; }
 
+/* ---- Three full worlds: Neon Rain, Coral Deep and Orbital Deck ---- */
+.kairo-panel[data-scene="cyber"], .kairo-hovercard[data-scene="cyber"], .kairo-pill[data-scene="cyber"] { --k-bg: #09061b; --k-bg2: #1a0d35; --k-panel-border: #38215e; --k-title-a: #391862; --k-title-b: #1c0e3c; --k-title-border: #7839c3; --k-title-text: #fff1ff; --k-title-sub: #cbb8ff; --k-text: #f3edff; --k-muted: #b8a8d8; --k-accent: #59f4ee; --k-accent-ink: #06272d; --k-accent2: #ff64d7; --k-card: rgba(21, 14, 48, .88); --k-card-edge: #54448a; --k-field: #0f0a27; --k-field-text: #f0fbff; --k-border-soft: #3b2d60; --k-glow: rgba(176, 73, 255, .28); --k-root-name: #ffd36d; --k-root-name-border: #ffb84d; --k-root-name-text: #2b1a24; --k-dossier-bg: #100b25; --k-dossier-border: #713fc0; --k-toolbar-bg: #110c27; --k-toolbar-border: #5d3a97; --k-ticker-bg: #0c0820; --k-avatar-bg: #261b4d; --k-name-bg: #171034; --k-name-border: #8768c7; --k-name-text: #f6f0ff; --k-name-muted: #c1b2e6; --k-worker-glow: rgba(86, 235, 255, .18); --k-foot-line: rgba(131, 101, 193, .33); --k-org-edge: #5c4b90; --k-state-a: #2b1647; --k-state-b: #0f0a24; }
+.kairo-panel[data-scene="ocean"], .kairo-hovercard[data-scene="ocean"], .kairo-pill[data-scene="ocean"] { --k-bg: #052239; --k-bg2: #0a3a55; --k-panel-border: #0e455f; --k-title-a: #1689a3; --k-title-b: #0a4564; --k-title-border: #44bed1; --k-title-text: #ffffff; --k-title-sub: #c8f7fb; --k-text: #efffff; --k-muted: #a8d7df; --k-accent: #8bf2e2; --k-accent-ink: #063643; --k-accent2: #ffd59a; --k-card: rgba(8, 45, 68, .88); --k-card-edge: #2f7f99; --k-field: #062c43; --k-field-text: #f2ffff; --k-border-soft: #23647c; --k-glow: rgba(63, 201, 214, .26); --k-root-name: #fff3db; --k-root-name-border: #8de6df; --k-root-name-text: #0b5060; --k-dossier-bg: #082b43; --k-dossier-border: #31859e; --k-toolbar-bg: #072a41; --k-toolbar-border: #2e748c; --k-ticker-bg: #07263c; --k-avatar-bg: #c9edf0; --k-name-bg: #f1fff9; --k-name-border: #60bdbf; --k-name-text: #104b5e; --k-name-muted: #3c7e88; --k-worker-glow: rgba(163, 255, 242, .22); --k-foot-line: rgba(80, 165, 183, .3); --k-org-edge: #347e94; --k-state-a: #0f5271; --k-state-b: #042136; }
+.kairo-panel[data-scene="space"], .kairo-hovercard[data-scene="space"], .kairo-pill[data-scene="space"] { --k-bg: #070d1e; --k-bg2: #111c3c; --k-panel-border: #26365c; --k-title-a: #2a3d72; --k-title-b: #101830; --k-title-border: #3d5a94; --k-title-text: #fff2cc; --k-title-sub: #c8d7ff; --k-text: #eef3ff; --k-muted: #a7b8da; --k-accent: #ffd27b; --k-accent-ink: #3a260c; --k-accent2: #82dcff; --k-card: rgba(16, 28, 55, .88); --k-card-edge: #3e5a8f; --k-field: #0a142e; --k-field-text: #eef8ff; --k-border-soft: #2b3f6b; --k-glow: rgba(86, 124, 222, .3); --k-root-name: #ffe2a0; --k-root-name-border: #e5b66d; --k-root-name-text: #3a2713; --k-dossier-bg: #0b1330; --k-dossier-border: #3d5a92; --k-toolbar-bg: #0c162d; --k-toolbar-border: #344d81; --k-ticker-bg: #091126; --k-avatar-bg: #cdd8f4; --k-name-bg: #172340; --k-name-border: #8ba6d6; --k-name-text: #fff2d2; --k-name-muted: #cbd8ef; --k-worker-glow: rgba(255, 211, 126, .17); --k-foot-line: rgba(83, 111, 166, .34); --k-org-edge: #3c578e; --k-state-a: #213563; --k-state-b: #070d1e; }
+.kairo-panel:not([data-scene="studio"]) { --k-control: rgba(255, 255, 255, .075); --k-control-border: rgba(255, 255, 255, .23); --k-hover: rgba(255, 255, 255, .14); --k-chip-bg: rgba(255, 255, 255, .09); --k-chip-border: color-mix(in srgb, var(--k-accent2) 58%, transparent); --k-chip-text: var(--k-text); --k-org-bg: rgba(7, 11, 26, .78); --k-status-bg: rgba(255, 255, 255, .08); --k-status-text: var(--k-muted); --k-run-bg: rgba(91, 229, 192, .16); --k-run-text: #bdf8ea; --k-run-edge: #63d8c9; --k-done-bg: rgba(104, 170, 255, .17); --k-done-text: #cbe6ff; --k-done-edge: #80b6ed; --k-err-bg: rgba(255, 105, 158, .18); --k-err-text: #ffd5e2; --k-err-edge: #ef87ab; --k-team-border: var(--k-border-soft); }
+
+.kairo-root.kairo-panel:not([data-scene="studio"]) { border-color: var(--k-panel-border); background: linear-gradient(180deg, var(--k-bg2), var(--k-bg)); color: var(--k-text); box-shadow: 0 5px 0 var(--k-panel-border), 0 0 34px var(--k-glow), 0 24px 56px rgba(0, 0, 0, .5); }
+.kairo-panel:not([data-scene="studio"]) .kairo-titlebar, .kairo-hovercard:not([data-scene="studio"]) .kairo-hovercard-top { border-color: var(--k-title-border); }
+.kairo-panel:not([data-scene="studio"]) .kairo-titlebar { background: linear-gradient(180deg, var(--k-title-a), var(--k-title-b)); color: var(--k-title-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-title-text b { color: var(--k-title-text); text-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
+.kairo-panel:not([data-scene="studio"]) .kairo-title-text small { color: var(--k-title-sub); }
+.kairo-panel:not([data-scene="studio"]) .kairo-title-icon { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .38)); }
+.kairo-panel:not([data-scene="studio"]) .kairo-project-label { color: var(--k-title-sub); background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .18); }
+.kairo-panel:not([data-scene="studio"]) .kairo-project-select { background: var(--k-field); color: var(--k-field-text); border-color: var(--k-accent2); box-shadow: 0 2px 0 rgba(0, 0, 0, .35); color-scheme: dark; }
+.kairo-panel:not([data-scene="studio"]) .kairo-follow-switch { background: rgba(0, 0, 0, .22); border-color: var(--k-title-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+.kairo-panel:not([data-scene="studio"]) .kairo-follow-btn { color: var(--k-title-sub); }
+.kairo-panel:not([data-scene="studio"]) .kairo-follow-btn:hover { background: rgba(255, 255, 255, .1); }
+.kairo-panel:not([data-scene="studio"]) .kairo-follow-btn.is-on { background: var(--k-accent); color: var(--k-accent-ink); box-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
+.kairo-panel:not([data-scene="studio"]) .kairo-window-btn { background: var(--k-control); border-color: var(--k-control-border); color: var(--k-text); box-shadow: 0 2px 0 rgba(0, 0, 0, .32); }
+.kairo-panel:not([data-scene="studio"]) .kairo-window-btn:hover { background: var(--k-hover); }
+.kairo-panel:not([data-scene="studio"]) .kairo-window-btn.is-close:hover { background: #9f335f; }
+.kairo-panel:not([data-scene="studio"]) .kairo-live-dot { box-shadow: 0 0 7px currentColor; }
+.kairo-panel:not([data-scene="studio"]) .kairo-body { background: var(--k-bg); }
+.kairo-panel:not([data-scene="studio"]) .kairo-state { background: radial-gradient(circle at 50% 30%, var(--k-state-a) 0%, var(--k-bg) 68%, var(--k-state-b) 100%); color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-state-title { color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-paused-banner { background: var(--k-field); color: var(--k-text); border-color: var(--k-accent); box-shadow: 0 3px 0 rgba(0, 0, 0, .32); }
+
+.kairo-panel:not([data-scene="studio"]) .kairo-org-head { background: var(--k-org-bg); border-color: var(--k-org-edge); box-shadow: 0 2px 0 rgba(0, 0, 0, .26); color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-org-head b { color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-org-legend { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-agents-zone { scrollbar-color: var(--k-accent2) transparent; }
+.kairo-panel:not([data-scene="studio"]) .kairo-team { border-color: var(--k-team-border); border-top-color: var(--team-edge); background: linear-gradient(180deg, color-mix(in srgb, var(--team-edge) 23%, var(--k-bg)) 0%, var(--k-card) 88%); box-shadow: 0 2px 0 rgba(0, 0, 0, .25), inset 0 0 14px rgba(255, 255, 255, .025); }
+.kairo-panel:not([data-scene="studio"]) .kairo-team-kids { border-left-color: color-mix(in srgb, var(--team-edge) 70%, transparent); }
+.kairo-panel:not([data-scene="studio"]) .kairo-team-kids > .kairo-team { background: var(--k-org-bg); }
+.kairo-panel:not([data-scene="studio"]) .kairo-team-kids > .kairo-team::before { border-top-color: color-mix(in srgb, var(--team-edge) 70%, transparent); }
+.kairo-panel:not([data-scene="studio"]) .kairo-team-head { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-team-name { color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-team-route { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-team-level { background: var(--k-chip-bg); border-color: var(--k-chip-border); color: var(--k-chip-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-worker:hover, .kairo-panel:not([data-scene="studio"]) .kairo-worker.is-hovered { background: radial-gradient(ellipse at 50% 74%, var(--k-worker-glow), transparent 70%); }
+.kairo-panel:not([data-scene="studio"]) .kairo-worker:focus-visible { outline-color: var(--k-accent); background: var(--k-worker-glow); }
+.kairo-panel:not([data-scene="studio"]) .kairo-nameplate { background: var(--k-name-bg); border-color: var(--k-name-border); color: var(--k-name-text); box-shadow: 0 1px 0 rgba(0, 0, 0, .35), 0 2px 5px rgba(0, 0, 0, .22); }
+.kairo-panel:not([data-scene="studio"]) .kairo-nameplate-name { color: var(--k-name-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-nameplate-title { color: var(--k-name-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-root-worker .kairo-nameplate { background: var(--k-root-name); border-color: var(--k-root-name-border); box-shadow: 0 1px 0 rgba(0, 0, 0, .32); }
+.kairo-panel:not([data-scene="studio"]) .kairo-root-worker .kairo-nameplate-name { color: var(--k-root-name-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-root-worker .kairo-nameplate-title { color: color-mix(in srgb, var(--k-root-name-text) 76%, transparent); }
+.kairo-panel:not([data-scene="studio"]) .kairo-worker.is-selected .kairo-nameplate { background: var(--k-accent); border-color: var(--k-accent); box-shadow: 0 0 0 2px var(--k-accent2), 0 2px 0 rgba(0, 0, 0, .35); }
+.kairo-panel:not([data-scene="studio"]) .kairo-worker.is-selected .kairo-nameplate-name { color: var(--k-accent-ink); }
+.kairo-panel:not([data-scene="studio"]) .kairo-worker.is-selected .kairo-nameplate-title { color: color-mix(in srgb, var(--k-accent-ink) 78%, transparent); }
+.kairo-panel:not([data-scene="studio"]) .kairo-recruit-empty { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-recruit-empty b { color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-recruit-empty small { color: var(--k-muted); }
+
+.kairo-panel:not([data-scene="studio"]) .kairo-dossier { background: var(--k-dossier-bg); border-left-color: var(--k-dossier-border); color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-eyebrow { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-view-chip, .kairo-hovercard:not([data-scene="studio"]) .kairo-view-chip { background: var(--k-chip-bg); color: var(--k-chip-text); border-color: var(--k-chip-border); }
+.kairo-panel:not([data-scene="studio"]) .kairo-dossier-person { background: var(--k-card); border-color: var(--k-card-edge); box-shadow: 0 2px 0 rgba(0, 0, 0, .22); }
+.kairo-panel:not([data-scene="studio"]) .kairo-dossier-avatar { background: var(--k-avatar-bg); border-color: var(--k-card-edge); }
+.kairo-panel:not([data-scene="studio"]) .kairo-dossier-name small { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-status { background: var(--k-status-bg); color: var(--k-status-text); border-color: var(--k-chip-border); }
+.kairo-panel:not([data-scene="studio"]) .kairo-status.is-running { background: var(--k-run-bg); color: var(--k-run-text); border-color: var(--k-run-edge); }
+.kairo-panel:not([data-scene="studio"]) .kairo-status.is-done { background: var(--k-done-bg); color: var(--k-done-text); border-color: var(--k-done-edge); }
+.kairo-panel:not([data-scene="studio"]) .kairo-status.is-error { background: var(--k-err-bg); color: var(--k-err-text); border-color: var(--k-err-edge); }
+.kairo-panel:not([data-scene="studio"]) .kairo-dossier-card { background: var(--k-card); border-color: var(--k-card-edge); box-shadow: 0 2px 0 rgba(0, 0, 0, .22); }
+.kairo-panel:not([data-scene="studio"]) .kairo-chain-level { background: var(--k-chip-bg); border-color: var(--k-chip-border); color: var(--k-chip-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-chain-chip { background: var(--k-field); border-color: var(--k-card-edge); color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-chain-chip:hover { background: var(--k-hover); }
+.kairo-panel:not([data-scene="studio"]) .kairo-chain-chip.is-current { background: var(--k-accent); border-color: var(--k-accent2); color: var(--k-accent-ink); box-shadow: 0 1px 0 rgba(0, 0, 0, .28); }
+.kairo-panel:not([data-scene="studio"]) .kairo-chain-arrow, .kairo-panel:not([data-scene="studio"]) .kairo-chain-meta { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-card-label { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-now-line { color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-detail-code { background: var(--k-field); border-color: var(--k-card-edge); color: var(--k-field-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-detail { border-top-color: var(--k-card-edge); color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-task-text { color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-elapsed { color: var(--k-chip-text); background: var(--k-chip-bg); border-color: var(--k-chip-border); }
+.kairo-panel:not([data-scene="studio"]) .kairo-metric { background: var(--k-card); border-color: var(--k-card-edge); }
+.kairo-panel:not([data-scene="studio"]) .kairo-metric b { color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-metric span, .kairo-panel:not([data-scene="studio"]) .kairo-dossier-recent li, .kairo-panel:not([data-scene="studio"]) .kairo-empty-small { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-dossier-foot { border-top-color: var(--k-foot-line); }
+.kairo-panel:not([data-scene="studio"]) .kairo-dossier-btn { background: var(--k-control); border-color: var(--k-control-border); color: var(--k-control-text); box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
+.kairo-panel:not([data-scene="studio"]) .kairo-dossier-btn:hover { background: var(--k-hover); }
+.kairo-panel:not([data-scene="studio"]) .kairo-dossier-btn.kairo-journal-btn { background: var(--k-journal-bg, var(--k-field)); border-color: var(--k-accent); color: var(--k-accent); }
+.kairo-panel:not([data-scene="studio"]) .kairo-dossier-btn.kairo-journal-btn:hover { background: var(--k-hover); color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-meaning { background: var(--k-field); border-color: var(--k-chip-border); box-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+.kairo-panel:not([data-scene="studio"]) .kairo-meaning-kicker { color: var(--k-accent); }
+.kairo-panel:not([data-scene="studio"]) .kairo-meaning-text { color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-command-label { color: var(--k-muted); }
+
+.kairo-panel:not([data-scene="studio"]) .kairo-ticker { background: var(--k-ticker-bg); border-top-color: var(--k-toolbar-border); color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-ticker-label { background: var(--k-accent2); color: var(--k-accent-ink); }
+.kairo-panel:not([data-scene="studio"]) .kairo-ticker-text { color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-toolbar { background: var(--k-toolbar-bg); border-top-color: var(--k-toolbar-border); color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-btn { background: var(--k-control); border-color: var(--k-control-border); color: var(--k-control-text, var(--k-text)); }
+.kairo-panel:not([data-scene="studio"]) .kairo-btn:hover:not(:disabled) { background: var(--k-hover); }
+.kairo-panel:not([data-scene="studio"]) .kairo-btn.is-on { background: var(--k-accent); border-color: var(--k-accent2); color: var(--k-accent-ink); }
+.kairo-panel:not([data-scene="studio"]) .kairo-btn.is-pause { background: var(--k-field); color: var(--k-text); border-color: var(--k-accent); box-shadow: 0 2px 0 rgba(0, 0, 0, .4); }
+.kairo-panel:not([data-scene="studio"]) .kairo-btn.is-pause:hover:not(:disabled) { background: var(--k-hover); }
+.kairo-panel:not([data-scene="studio"]) .kairo-btn.is-pause.is-paused { background: var(--k-pause-on, #2f8b66); border-color: var(--k-chip-border); color: #f2fff8; }
+.kairo-panel:not([data-scene="studio"]) .kairo-toolbar-sep { background: var(--k-toolbar-border); }
+.kairo-panel:not([data-scene="studio"]) .kairo-speed-label { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-seg { background: var(--k-field); border-color: var(--k-control-border); }
+.kairo-panel:not([data-scene="studio"]) .kairo-seg-btn { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-seg-btn + .kairo-seg-btn { border-left-color: var(--k-control-border); }
+.kairo-panel:not([data-scene="studio"]) .kairo-seg-btn:hover { background: var(--k-hover); }
+.kairo-panel:not([data-scene="studio"]) .kairo-seg-btn.is-on { background: var(--k-accent); color: var(--k-accent-ink); }
+.kairo-panel:not([data-scene="studio"]) .kairo-queue { background: var(--k-field); color: var(--k-muted); border-color: var(--k-control-border); }
+.kairo-panel:not([data-scene="studio"]) .kairo-queue.is-waiting { color: var(--k-accent-ink); background: var(--k-accent); border-style: solid; border-color: var(--k-accent2); }
+.kairo-panel:not([data-scene="studio"]) .kairo-scene-picker { background: var(--k-field); border-color: var(--k-control-border); }
+.kairo-panel:not([data-scene="studio"]) .kairo-scene-select { color: var(--k-field-text); color-scheme: dark; }
+.kairo-panel:not([data-scene="studio"]) select option { background: var(--k-field); color: var(--k-field-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-journal-layer { background: rgba(3, 6, 18, .62); }
+
+.kairo-panel[data-scene="cyber"] .kairo-bubble { background: #171034; border-color: #5decf2; color: #edfaff; box-shadow: 0 2px 0 rgba(0, 0, 0, .34), 0 0 12px rgba(83, 240, 246, .13); }
+.kairo-panel[data-scene="cyber"] .kairo-bubble::after { background: #171034; border-color: #5decf2; }
+.kairo-panel[data-scene="cyber"] .kairo-bubble.tone-idle { background: #10142a; border-color: #6277a1; color: #bdc9e4; }
+.kairo-panel[data-scene="cyber"] .kairo-bubble.tone-idle::after { background: #10142a; border-color: #6277a1; }
+.kairo-panel[data-scene="cyber"] .kairo-bubble.tone-done { background: #0d303c; border-color: #53ebd3; color: #b8fff2; }
+.kairo-panel[data-scene="cyber"] .kairo-bubble.tone-done::after { background: #0d303c; border-color: #53ebd3; }
+.kairo-panel[data-scene="cyber"] .kairo-bubble.tone-error { background: #36132e; border-color: #ff70bb; color: #ffd3e8; }
+.kairo-panel[data-scene="cyber"] .kairo-bubble.tone-error::after { background: #36132e; border-color: #ff70bb; }
+.kairo-panel[data-scene="cyber"] .kairo-bubble.tone-assign { background: #3b270b; border-color: #ffc24f; color: #ffeabb; }
+.kairo-panel[data-scene="cyber"] .kairo-bubble.tone-assign::after { background: #3b270b; border-color: #ffc24f; }
+.kairo-panel[data-scene="cyber"] .kairo-bubble.tone-report { background: #082f3d; border-color: #55eceb; color: #c8fffa; }
+.kairo-panel[data-scene="cyber"] .kairo-bubble.tone-report::after { background: #082f3d; border-color: #55eceb; }
+.kairo-panel[data-scene="cyber"] .kairo-bubble.tone-chat { background: #291345; border-color: #c08cff; color: #f1e3ff; }
+.kairo-panel[data-scene="cyber"] .kairo-bubble.tone-chat::after { background: #291345; border-color: #c08cff; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble { background: rgba(244, 255, 249, .94); border-color: #1e7185; color: #124a5b; box-shadow: 0 2px 0 rgba(0, 36, 51, .25), 0 0 13px rgba(148, 248, 235, .18); }
+.kairo-panel[data-scene="ocean"] .kairo-bubble::after { background: #f1fff8; border-color: #1e7185; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble.tone-idle { background: #d9ede8; border-color: #62929d; color: #376570; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble.tone-idle::after { background: #d9ede8; border-color: #62929d; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble.tone-done { background: #d9f8e7; border-color: #3b9585; color: #115d52; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble.tone-done::after { background: #d9f8e7; border-color: #3b9585; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble.tone-error { background: #ffe5da; border-color: #c47868; color: #843d31; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble.tone-error::after { background: #ffe5da; border-color: #c47868; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble.tone-assign { background: #fff2c8; border-color: #b38a45; color: #684917; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble.tone-assign::after { background: #fff2c8; border-color: #b38a45; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble.tone-report { background: #d7f8fb; border-color: #2a8da1; color: #115469; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble.tone-report::after { background: #d7f8fb; border-color: #2a8da1; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble.tone-chat { background: #f3e1fb; border-color: #a379b6; color: #613c77; }
+.kairo-panel[data-scene="ocean"] .kairo-bubble.tone-chat::after { background: #f3e1fb; border-color: #a379b6; }
+.kairo-panel[data-scene="space"] .kairo-bubble { background: #162344; border-color: #f3c170; color: #fff3d7; box-shadow: 0 2px 0 rgba(0, 0, 0, .37), 0 0 14px rgba(255, 211, 126, .12); }
+.kairo-panel[data-scene="space"] .kairo-bubble::after { background: #162344; border-color: #f3c170; }
+.kairo-panel[data-scene="space"] .kairo-bubble.tone-idle { background: #111a31; border-color: #667ba5; color: #c1d0eb; }
+.kairo-panel[data-scene="space"] .kairo-bubble.tone-idle::after { background: #111a31; border-color: #667ba5; }
+.kairo-panel[data-scene="space"] .kairo-bubble.tone-done { background: #153854; border-color: #78c6ed; color: #c9f0ff; }
+.kairo-panel[data-scene="space"] .kairo-bubble.tone-done::after { background: #153854; border-color: #78c6ed; }
+.kairo-panel[data-scene="space"] .kairo-bubble.tone-error { background: #3a1b31; border-color: #f293b4; color: #ffd5e3; }
+.kairo-panel[data-scene="space"] .kairo-bubble.tone-error::after { background: #3a1b31; border-color: #f293b4; }
+.kairo-panel[data-scene="space"] .kairo-bubble.tone-assign { background: #3c2d15; border-color: #ffd176; color: #ffebc1; }
+.kairo-panel[data-scene="space"] .kairo-bubble.tone-assign::after { background: #3c2d15; border-color: #ffd176; }
+.kairo-panel[data-scene="space"] .kairo-bubble.tone-report { background: #103649; border-color: #7bd7ef; color: #d1f8ff; }
+.kairo-panel[data-scene="space"] .kairo-bubble.tone-report::after { background: #103649; border-color: #7bd7ef; }
+.kairo-panel[data-scene="space"] .kairo-bubble.tone-chat { background: #252549; border-color: #afa6ff; color: #ece9ff; }
+.kairo-panel[data-scene="space"] .kairo-bubble.tone-chat::after { background: #252549; border-color: #afa6ff; }
+
+.kairo-hovercard:not([data-scene="studio"]) { background: var(--k-bg); color: var(--k-text); border-color: var(--k-panel-border); box-shadow: 0 4px 0 rgba(0, 0, 0, .42), 0 14px 28px rgba(0, 0, 0, .35), 0 0 22px var(--k-glow); }
+.kairo-hovercard:not([data-scene="studio"]) .kairo-hovercard-kicker { color: var(--k-accent); }
+.kairo-hovercard:not([data-scene="studio"]) .kairo-hovercard-name { color: var(--k-title-text); }
+.kairo-hovercard:not([data-scene="studio"]) .kairo-hovercard-name small { color: var(--k-muted); }
+.kairo-hovercard:not([data-scene="studio"]) .kairo-hovercard-rank { background: var(--k-field); color: var(--k-text); border-color: var(--k-card-edge); }
+.kairo-hovercard:not([data-scene="studio"]) .kairo-hovercard-main { color: var(--k-text); }
+.kairo-hovercard:not([data-scene="studio"]) .kairo-hovercard-code { background: var(--k-field); border-color: var(--k-card-edge); color: var(--k-field-text); }
+.kairo-hovercard:not([data-scene="studio"]) .kairo-hovercard-detail { color: var(--k-muted); }
+.kairo-hovercard:not([data-scene="studio"]) .kairo-hover-meaning { background: var(--k-field); border-color: var(--k-chip-border); }
+.kairo-hovercard:not([data-scene="studio"]) .kairo-hover-meaning .kairo-meaning-kicker { color: var(--k-accent); }
+.kairo-hovercard:not([data-scene="studio"]) .kairo-hover-meaning .kairo-meaning-text { color: var(--k-text); }
+.kairo-hovercard:not([data-scene="studio"]) .kairo-hovercard-rule { border-top-color: var(--k-card-edge); }
+.kairo-hovercard:not([data-scene="studio"]) .kairo-hovercard-task, .kairo-hovercard:not([data-scene="studio"]) .kairo-hovercard-hint { color: var(--k-muted); }
+
+.kairo-pill:not([data-scene="studio"]) { background: linear-gradient(135deg, var(--k-bg2), var(--k-bg)); border-color: var(--k-panel-border); color: var(--k-text); box-shadow: 0 3px 0 rgba(0, 0, 0, .45), 0 0 22px var(--k-glow), 0 10px 24px rgba(0, 0, 0, .28); }
+.kairo-pill:not([data-scene="studio"]) .kairo-pill-text b { color: var(--k-title-text); }
+.kairo-pill:not([data-scene="studio"]) .kairo-pill-text small { color: var(--k-title-sub); }
+.kairo-pill:not([data-scene="studio"]):hover { border-color: var(--k-accent2); box-shadow: 0 5px 0 rgba(0, 0, 0, .45), 0 0 28px var(--k-glow), 0 14px 28px rgba(0, 0, 0, .32); }
+
+/* Flying particles and far-off lights belong to the three new worlds. */
+.kairo-cyb-star { animation: kairo-twinkle 2.8s ease-in-out infinite alternate; }
+.kairo-cyb-sun { animation: kairo-glow 6s ease-in-out infinite; }
+.kairo-cyb-neon { filter: drop-shadow(0 0 3px rgba(255, 93, 212, .9)); animation: kairo-cyb-breathe 4.6s ease-in-out infinite alternate; }
+.kairo-cyb-neon-b { filter: drop-shadow(0 0 3px rgba(77, 244, 239, .9)); animation-delay: -2.1s; }
+.kairo-cyb-board { filter: drop-shadow(0 0 5px rgba(255, 93, 212, .5)); }
+.kairo-cyb-title { animation: kairo-cyb-title 5.2s steps(1, end) infinite; }
+.kairo-cyb-craft { animation: kairo-cyb-fly 8s ease-in-out infinite alternate; }
+.kairo-cyb-rail { stroke-dashoffset: 0; animation: kairo-cyb-dash 2.2s linear infinite; }
+.kairo-cyb-ring { transform-box: fill-box; transform-origin: center; animation: kairo-clock 28s linear infinite reverse; }
+.kairo-cyb-pad { filter: drop-shadow(0 0 8px rgba(255, 92, 212, .4)); }
+.kairo-cyb-drop { position: absolute; top: -22%; width: 1.5px; background: linear-gradient(180deg, transparent, #9bfaff 38%, #d5fdff 88%, transparent); border-radius: 2px; animation-name: kairo-cyb-rain; animation-timing-function: linear; animation-iteration-count: infinite; transform: rotate(5deg); will-change: transform; }
+.kairo-cyb-scan { position: absolute; left: 0; right: 0; top: -26%; height: 24%; background: linear-gradient(180deg, transparent, rgba(84, 242, 238, .075) 48%, rgba(255, 110, 218, .08) 55%, transparent); mix-blend-mode: screen; animation: kairo-cyb-scan 10s linear infinite; }
+.kairo-cyb-orb { position: absolute; width: 180px; height: 180px; border-radius: 50%; filter: blur(26px); pointer-events: none; opacity: .2; mix-blend-mode: screen; animation: kairo-cyb-orb 8s ease-in-out infinite alternate; }
+.kairo-cyb-orb-0 { left: -40px; top: 12%; background: #ff4dce; }
+.kairo-cyb-orb-1 { right: -30px; top: 44%; background: #4bf4ef; animation-delay: -3s; }
+.kairo-cyb-orb-2 { left: 32%; bottom: -6%; background: #9d48ff; animation-delay: -5.5s; width: 220px; height: 130px; }
+.kairo-cyb-orb-3 { right: 22%; top: -6%; background: #ff8f4f; opacity: .12; animation-delay: -1.8s; }
+
+.kairo-sea-wave { animation: kairo-sea-wave 5.5s ease-in-out infinite alternate; }
+.kairo-sea-coral { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-sea-coral 5.2s ease-in-out infinite alternate; }
+.kairo-sea-kelp { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-sea-kelp 5.8s ease-in-out infinite alternate; }
+.kairo-sea-caustic { animation: kairo-sea-caustic 5.8s ease-in-out infinite alternate; }
+.kairo-sea-fixed-bubble { animation: kairo-sea-fixed-bubble 4.4s ease-in-out infinite alternate; }
+.kairo-sea-whale { animation: kairo-sea-whale 52s linear infinite; will-change: transform; }
+.kairo-sea-fish { animation: kairo-sea-fish 3.7s ease-in-out infinite alternate; }
+.kairo-sea-jelly { animation: kairo-sea-jelly 5.4s ease-in-out infinite alternate; }
+.kairo-sea-puffer { animation: kairo-sea-puffer 3.6s ease-in-out infinite alternate; }
+.kairo-sea-band { position: absolute; top: -12%; width: 46%; height: 94%; pointer-events: none; filter: blur(11px); opacity: .44; mix-blend-mode: screen; background: linear-gradient(169deg, transparent 10%, rgba(195, 255, 244, .44) 43%, rgba(175, 252, 241, .12) 73%, transparent); clip-path: polygon(34% 0, 72% 0, 100% 100%, 0 100%); transform-origin: 50% 0; animation: kairo-sea-band 8s ease-in-out infinite alternate; }
+.kairo-sea-band-a { left: 4%; }
+.kairo-sea-band-b { left: 43%; opacity: .27; animation-delay: -3.8s; animation-duration: 10s; transform: rotate(5deg); }
+.kairo-sea-bubble { position: absolute; border: 1.5px solid rgba(223, 255, 251, .7); border-radius: 50%; background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, .75) 0 14%, rgba(190, 252, 246, .15) 28%, transparent 62%); box-shadow: inset 0 0 5px rgba(215, 255, 249, .24); animation: kairo-sea-rise linear infinite; will-change: transform; }
+.kairo-sea-plankton { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #dcfff8; box-shadow: 0 0 8px 2px rgba(173, 255, 240, .52); opacity: .5; animation: kairo-sea-plankton 7s ease-in-out infinite alternate; }
+.kairo-fx-ocean { background: linear-gradient(180deg, rgba(157, 250, 239, .06), transparent 24%, rgba(2, 31, 61, .14) 100%); }
+
+.kairo-spc-star { animation: kairo-twinkle 3.2s ease-in-out infinite alternate; }
+.kairo-spc-orbit { transform-box: fill-box; transform-origin: center; animation: kairo-spc-orbit 44s linear infinite; }
+.kairo-spc-probe { animation: kairo-spc-probe 6.8s ease-in-out infinite alternate; }
+.kairo-spc-pad { filter: drop-shadow(0 0 7px rgba(255, 207, 124, .27)); }
+.kairo-spc-shoot { position: absolute; width: 74px; height: 1.5px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(194, 239, 255, .9) 70%, #ffffff); opacity: 0; filter: drop-shadow(0 0 3px rgba(162, 231, 255, .9)); transform: rotate(-32deg); transform-origin: right center; animation-name: kairo-spc-shoot; animation-timing-function: ease-in; animation-iteration-count: infinite; }
+.kairo-spc-mote { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffe4aa; box-shadow: 0 0 7px 2px rgba(255, 212, 131, .5); opacity: .5; animation: kairo-spc-mote 7s ease-in-out infinite alternate; }
+.kairo-fx-space { background: radial-gradient(ellipse at 47% 30%, rgba(82, 135, 228, .08), transparent 50%, rgba(3, 5, 18, .24) 100%); }
+
+@keyframes kairo-cyb-breathe { from { opacity: .68; } to { opacity: 1; } }
+@keyframes kairo-cyb-title { 0%, 91%, 100% { opacity: 1; } 92% { opacity: .45; } 94% { opacity: .9; } 96% { opacity: .52; } 98% { opacity: 1; } }
+@keyframes kairo-cyb-fly { from { transform: translate(-17px, 0); } to { transform: translate(24px, -6px); } }
+@keyframes kairo-cyb-dash { to { stroke-dashoffset: -52; } }
+@keyframes kairo-cyb-rain { from { transform: translate3d(0, 18vh, 0) rotate(5deg); } to { transform: translate3d(-38px, 121vh, 0) rotate(5deg); } }
+@keyframes kairo-cyb-scan { from { transform: translateY(0); } to { transform: translateY(540%); } }
+@keyframes kairo-cyb-orb { from { transform: scale(.93) translateY(0); opacity: .14; } to { transform: scale(1.06) translateY(-9px); opacity: .27; } }
+@keyframes kairo-sea-wave { from { transform: translateX(-7px); opacity: .42; } to { transform: translateX(8px); opacity: .72; } }
+@keyframes kairo-sea-coral { from { transform: rotate(-1.2deg); } to { transform: rotate(1.6deg); } }
+@keyframes kairo-sea-kelp { from { transform: skewX(-3deg) rotate(-1.4deg); } to { transform: skewX(4deg) rotate(2.2deg); } }
+@keyframes kairo-sea-caustic { from { opacity: .14; transform: translateX(-3px); } to { opacity: .35; transform: translateX(4px); } }
+@keyframes kairo-sea-fixed-bubble { from { transform: translateY(0); opacity: .3; } to { transform: translateY(-7px); opacity: .8; } }
+@keyframes kairo-sea-whale { from { transform: translateX(-180px); } to { transform: translateX(780px); } }
+@keyframes kairo-sea-fish { from { transform: translate(0, 0) rotate(-2deg); } to { transform: translate(8px, -6px) rotate(2deg); } }
+@keyframes kairo-sea-jelly { from { transform: translateY(-5px) rotate(-2deg); } to { transform: translateY(7px) rotate(2deg); } }
+@keyframes kairo-sea-puffer { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
+@keyframes kairo-sea-band { from { transform: rotate(-3deg) translateX(-10px); opacity: .28; } to { transform: rotate(4deg) translateX(13px); opacity: .56; } }
+@keyframes kairo-sea-rise { 0% { transform: translate3d(0, 0, 0) scale(.8); opacity: 0; } 15% { opacity: .7; } 80% { opacity: .55; } 100% { transform: translate3d(var(--kairo-drift, 12px), -560px, 0) scale(1.1); opacity: 0; } }
+@keyframes kairo-sea-plankton { from { transform: translate(0, 0); opacity: .22; } to { transform: translate(5px, -8px); opacity: .7; } }
+@keyframes kairo-spc-orbit { to { transform: rotate(360deg); } }
+@keyframes kairo-spc-probe { from { transform: translate(0, 0) rotate(-2deg); } to { transform: translate(7px, -6px) rotate(3deg); } }
+@keyframes kairo-spc-shoot { 0%, 72% { opacity: 0; transform: translate(0, 0) rotate(-32deg) scaleX(.3); } 74% { opacity: .95; transform: translate(0, 0) rotate(-32deg) scaleX(1); } 82% { opacity: 0; transform: translate(-150px, 94px) rotate(-32deg) scaleX(.8); } 100% { opacity: 0; transform: translate(-150px, 94px) rotate(-32deg) scaleX(.8); } }
+@keyframes kairo-spc-mote { from { transform: translate(0, 0); opacity: .24; } to { transform: translate(7px, -10px); opacity: .62; } }
+
 @keyframes kairo-beam { from { opacity: .5; } to { opacity: .9; } }
 @keyframes kairo-mote { from { transform: translate(0, 0); opacity: .35; } to { transform: translate(11px, -13px); opacity: .8; } }
 @keyframes kairo-rainfall { from { background-position: 0 0; } to { background-position: 18px 42px; } }
@@ -2448,7 +3196,7 @@ window.__ModuleLoader__.load({
       const agents = (s.snapshot && s.snapshot.agents) || [];
       const working = agents.filter((a) => a.status === 'running').length;
       const text = s.error && !s.snapshot ? t('offline') : (s.loading && !s.snapshot) ? t('loading') : agents.length ? t('workingSummary', { active: working, total: agents.length }) : t('live');
-      return h('button', { type: 'button', className: 'kairo-pill', onClick: onOpen, title: t('openOffice'), 'aria-label': t('openOffice') },
+      return h('button', { type: 'button', className: 'kairo-pill', onClick: onOpen, title: t('openOffice'), 'aria-label': t('openOffice'), 'data-scene': normalizeScene(s.scene || 'studio') },
         h('span', { className: 'kairo-pill-icon' }, h(KairoIcon, { size: 29 })),
         h('span', { className: 'kairo-pill-text' }, h('b', null, t('appTitle')), h('small', null, text)),
         h('span', { className: 'kairo-pill-dot' + (s.error && !s.snapshot ? ' is-offline' : (s.loading && !s.snapshot) ? ' is-loading' : '') })
@@ -2778,6 +3526,7 @@ window.__ModuleLoader__.load({
       let visibleChildrenCount = 0;
       let dense = false;
       let viewNode = rootNode;
+      const sceneKey = normalizeScene(s.scene || 'studio');
 
       if (!snap) {
         sceneContent = h('div', { className: 'kairo-main' },
@@ -2820,8 +3569,8 @@ window.__ModuleLoader__.load({
         sceneContent = h(React.Fragment, null,
           h('div', { className: 'kairo-main' },
             h('div', { className: 'kairo-scene', ref: sceneRef },
-              h(Backdrop),
-              h(SceneFx, { scene: s.scene || 'morning' }),
+              h(Backdrop, { scene: sceneKey }),
+              h(SceneFx, { scene: sceneKey }),
               h('div', { className: 'kairo-root-zone' },
                 h(Worker, {
                   key: rootNode.id, node: rootNode, isRoot: true,
@@ -2835,7 +3584,7 @@ window.__ModuleLoader__.load({
                 forest.length
                   ? h('div', { className: orgClass },
                       h('div', { className: 'kairo-org-head' },
-                        h('b', null, '🌿 ' + t('orgTitle')),
+                        h('b', null, SCENE_ORG_ICON[sceneKey] + ' ' + t('orgTitle')),
                         h('span', { className: 'kairo-org-legend' }, orgLegend)
                       ),
                       forest.map((entry) => h(TeamBranch, {
@@ -2948,10 +3697,10 @@ window.__ModuleLoader__.load({
         ),
         h('div', { className: 'kairo-tool-group kairo-toolbar-right' },
           h('label', { className: 'kairo-scene-picker' },
-            h('span', { className: 'kairo-scene-glyph', 'aria-hidden': 'true' }, '🎬'),
+            h('span', { className: 'kairo-scene-glyph', 'aria-hidden': 'true' }, SCENE_GLYPH[sceneKey]),
             h('select', {
               className: 'kairo-scene-select', 'aria-label': t('journalScene'), title: t('journalScene'),
-              value: s.scene || 'morning', 'data-kairo-scene': s.scene || 'morning',
+              value: sceneKey, 'data-kairo-scene': sceneKey,
               onChange: (event) => bus.setScene(event.target.value),
             }, SCENES.map((key) => h('option', { key, value: key }, t('scene' + key.charAt(0).toUpperCase() + key.slice(1)))))
           ),
@@ -2980,7 +3729,7 @@ window.__ModuleLoader__.load({
         h('div', {
           ref: panelRef, className: 'kairo-root kairo-panel' + (s.maximized ? ' is-maximized' : ''),
           style: panelStyle, role: 'dialog', 'aria-label': t('appTitle'),
-          'data-scene': s.scene || 'morning', 'data-mode': s.mode || 'follow',
+          'data-scene': sceneKey, 'data-mode': s.mode || 'follow',
         },
           titlebar,
           h('div', { className: 'kairo-body' },
@@ -2994,7 +3743,7 @@ window.__ModuleLoader__.load({
             onClose: () => bus.closeHistory(), onRetry: () => bus.refreshHistory(), onRefresh: () => bus.refreshHistory(),
           }) : null
         ),
-        tipNode && !journalOpen ? h(HoverCard, { tip, node: tipNode, snapshot: snap, byId, nameOf, t, vw, vh }) : null
+        tipNode && !journalOpen ? h(HoverCard, { tip, node: tipNode, snapshot: snap, byId, nameOf, t, vw, vh, scene: sceneKey }) : null
       );
     }
 
