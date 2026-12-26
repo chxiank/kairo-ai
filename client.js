@@ -211,6 +211,9 @@ window.__ModuleLoader__.load({
         sceneCyber: '霓虹雨巷',
         sceneOcean: '珊瑚海底',
         sceneSpace: '星环轨道',
+        sceneCourt: '金銮朝堂',
+        sceneVilla: '古罗马庄园',
+        sceneCastle: '暗夜魔堡',
         formCyberCourier: '霓虹信使',
         formCyberScanner: '霓虹侦察员',
         formCyberSpirit: '霓虹鹿灵',
@@ -223,6 +226,39 @@ window.__ModuleLoader__.load({
         formSpaceComms: '星环通讯官',
         formSpaceWeaver: '星环跃迁师',
         formSpaceWatcher: '星环观测员',
+        roleCourtEmperor: '皇帝',
+        roleCourtChancellor: '宰相',
+        roleCourtMinister: '大臣',
+        roleCourtGrand: '尚书',
+        roleCourtScholar: '翰林',
+        roleVillaMaster: '奴隶主',
+        roleVillaSteward: '大管家',
+        roleVillaForeman: '监工',
+        roleVillaWorker: '奴隶',
+        roleCastleButler: '死神管家',
+        roleCastleOverseer: '恶魔管事',
+        roleCastleImp: '小怪',
+        formCourtEmperor: '鎏金龙袍天子',
+        formCourtChancellor: '紫袍宰相',
+        formCourtMinister: '绯袍大臣',
+        formCourtCensor: '青袍御史',
+        formCourtGeneral: '玄甲将军',
+        formCourtEnvoy: '白袍使臣',
+        formCourtGrand: '青袍尚书',
+        formCourtScholar: '玉笏翰林',
+        formVillaMaster: '月桂冠庄园主',
+        formVillaSteward: '账房管事',
+        formVillaForeman: '葡萄园监工',
+        formVillaGrape: '葡萄园奴工',
+        formVillaOlive: '橄榄园奴工',
+        formVillaForge: '陶坊奴工',
+        formVillaKitchen: '灶房奴工',
+        formCastleButler: '提灯死神管家',
+        formCastleOverseer: '夜翼恶魔管事',
+        formCastleGhost: '飘忽小幽灵',
+        formCastleSkeleton: '嘎吱小骷髅',
+        formCastleBat: '扑棱小蝙蝠',
+        formCastleImp: '捣蛋小恶魔',
         sceneMorning: '🌤 晨光',
         sceneRain: '🌧 雨日',
         sceneSunset: '🌇 落日',
@@ -430,6 +466,9 @@ window.__ModuleLoader__.load({
         sceneCyber: 'Neon Rain',
         sceneOcean: 'Coral Deep',
         sceneSpace: 'Orbital Deck',
+        sceneCourt: 'Jade Court',
+        sceneVilla: 'Laurel Villa',
+        sceneCastle: 'Duskfall Keep',
         formCyberCourier: 'Neon Courier',
         formCyberScanner: 'Neon Scanner',
         formCyberSpirit: 'Neon Stag',
@@ -442,6 +481,39 @@ window.__ModuleLoader__.load({
         formSpaceComms: 'Orbit Comms',
         formSpaceWeaver: 'Orbit Warper',
         formSpaceWatcher: 'Orbit Watcher',
+        roleCourtEmperor: 'Emperor',
+        roleCourtChancellor: 'Chancellor',
+        roleCourtMinister: 'Minister',
+        roleCourtGrand: 'Grand Secretary',
+        roleCourtScholar: 'Hanlin Scholar',
+        roleVillaMaster: 'Slaveholder',
+        roleVillaSteward: 'Head Steward',
+        roleVillaForeman: 'Overseer',
+        roleVillaWorker: 'Enslaved Worker',
+        roleCastleButler: 'Reaper Butler',
+        roleCastleOverseer: 'Demon Steward',
+        roleCastleImp: 'Little Monster',
+        formCourtEmperor: 'Gilded Dragon Sovereign',
+        formCourtChancellor: 'Purple-Robed Chancellor',
+        formCourtMinister: 'Crimson-Robed Minister',
+        formCourtCensor: 'Azure-Robed Censor',
+        formCourtGeneral: 'Ironclad General',
+        formCourtEnvoy: 'Ivory-Cloaked Envoy',
+        formCourtGrand: 'Azure-Robed Grand Secretary',
+        formCourtScholar: 'Jade-Tablet Scholar',
+        formVillaMaster: 'Laurel-Crowned Patrician',
+        formVillaSteward: 'Tally Steward',
+        formVillaForeman: 'Vineyard Overseer',
+        formVillaGrape: 'Vineyard Laborer',
+        formVillaOlive: 'Olive-Grove Laborer',
+        formVillaForge: 'Pottery-Workshop Laborer',
+        formVillaKitchen: 'Kitchen Laborer',
+        formCastleButler: 'Lantern Reaper Butler',
+        formCastleOverseer: 'Nightwing Demon Steward',
+        formCastleGhost: 'Wispy Ghost',
+        formCastleSkeleton: 'Rattling Skeleton',
+        formCastleBat: 'Flutterbat',
+        formCastleImp: 'Mischief Imp',
         sceneMorning: '🌤 Morning',
         sceneRain: '🌧 Rainy day',
         sceneSunset: '🌇 Sunset',
@@ -732,10 +804,10 @@ window.__ModuleLoader__.load({
       if (node.status === 'running') return { text: t('bubble.unknown'), icon: ACTION_ICON.unknown, tone: 'work', working: true };
       return { text: t('bubble.waiting'), icon: ACTION_ICON.waiting, tone: 'idle', working: false };
     }
-    const SCENES = ['studio', 'cyber', 'ocean', 'space'];
+    const SCENES = ['studio', 'cyber', 'ocean', 'space', 'court', 'villa', 'castle'];
     const LEGACY_SCENES = { morning: 'studio', rain: 'cyber', sunset: 'ocean', night: 'space' };
-    const SCENE_GLYPH = { studio: '🏡', cyber: '🌃', ocean: '🪸', space: '🪐' };
-    const SCENE_ORG_ICON = { studio: '🌿', cyber: '🌃', ocean: '🫧', space: '🛰️' };
+    const SCENE_GLYPH = { studio: '🏡', cyber: '🌃', ocean: '🪸', space: '🪐', court: '🏯', villa: '🏛️', castle: '🏰' };
+    const SCENE_ORG_ICON = { studio: '🌿', cyber: '🌃', ocean: '🫧', space: '🛰️', court: '📜', villa: '🍇', castle: '🦇' };
     function normalizeScene(scene) {
       if (LEGACY_SCENES[scene]) return LEGACY_SCENES[scene];
       return SCENES.includes(scene) ? scene : 'studio';
@@ -743,16 +815,62 @@ window.__ModuleLoader__.load({
     const CYBER_FORMS = ['formCyberCourier', 'formCyberScanner', 'formCyberSpirit', 'formCyberMechanic'];
     const OCEAN_FORMS = ['formOceanKoi', 'formOceanGold', 'formOceanDolphin', 'formOceanShark'];
     const SPACE_FORMS = ['formSpacePilot', 'formSpaceComms', 'formSpaceWeaver', 'formSpaceWatcher'];
+    const COURT_MINISTER_FORMS = ['formCourtMinister', 'formCourtCensor', 'formCourtGeneral', 'formCourtEnvoy'];
+    const VILLA_WORK_FORMS = ['formVillaGrape', 'formVillaOlive', 'formVillaForge', 'formVillaKitchen'];
+    const CASTLE_IMP_FORMS = ['formCastleGhost', 'formCastleSkeleton', 'formCastleBat', 'formCastleImp'];
     // Every world redraws the same eight staff palettes. The palette index
     // travels with the agent in `colorIndex`, so hair/skin/cloth colours stay
     // recognisable while the silhouette changes with the world.
     function oceanKind(variant) { return Math.abs(Math.trunc(Number(variant) || 0)) % 4; }
-    function worldForm(variant, scene, t) {
+    // The three storybook worlds put the reporting tree on stage: who someone
+    // reports to changes their rank and responsibilities, not just their hat.
+    function worldRole(node, scene, t) {
       const world = normalizeScene(scene || 'studio');
-      if (world === 'ocean') return t(OCEAN_FORMS[oceanKind(variant)]);
-      if (world === 'cyber') return t(CYBER_FORMS[oceanKind(variant)]);
-      if (world === 'space') return t(SPACE_FORMS[oceanKind(variant)]);
+      if (!node) return '';
+      const depth = Math.max(1, Number(node.orgDepth) || 1);
+      const leads = Number(node.childCount || 0) > 0;
+      if (world === 'court') {
+        if (node.isRoot) return t('roleCourtEmperor');
+        if (depth === 1) return t(leads ? 'roleCourtChancellor' : 'roleCourtMinister');
+        return t(leads ? 'roleCourtGrand' : 'roleCourtScholar');
+      }
+      if (world === 'villa') {
+        if (node.isRoot) return t('roleVillaMaster');
+        if (!leads) return t('roleVillaWorker');
+        return t(depth === 1 ? 'roleVillaSteward' : 'roleVillaForeman');
+      }
+      if (world === 'castle') {
+        if (node.isRoot) return t('roleCastleButler');
+        return t(leads ? 'roleCastleOverseer' : 'roleCastleImp');
+      }
       return '';
+    }
+    function worldForm(variant, scene, t, node) {
+      const world = normalizeScene(scene || 'studio');
+      const kind = oceanKind(variant);
+      if (world === 'ocean') return t(OCEAN_FORMS[kind]);
+      if (world === 'cyber') return t(CYBER_FORMS[kind]);
+      if (world === 'space') return t(SPACE_FORMS[kind]);
+      const depth = Math.max(1, Number(node && node.orgDepth) || 1);
+      const leads = !!(node && Number(node.childCount || 0) > 0);
+      if (world === 'court') {
+        if (!node || node.isRoot) return t('formCourtEmperor');
+        if (depth === 1) return t(leads ? 'formCourtChancellor' : COURT_MINISTER_FORMS[kind]);
+        return t(leads ? 'formCourtGrand' : 'formCourtScholar');
+      }
+      if (world === 'villa') {
+        if (!node || node.isRoot) return t('formVillaMaster');
+        if (leads) return t(depth === 1 ? 'formVillaSteward' : 'formVillaForeman');
+        return t(VILLA_WORK_FORMS[kind]);
+      }
+      if (world === 'castle') {
+        if (!node || node.isRoot) return t('formCastleButler');
+        return t(leads ? 'formCastleOverseer' : CASTLE_IMP_FORMS[kind]);
+      }
+      return '';
+    }
+    function displayRole(node, scene, t) {
+      return worldRole(node, scene, t) || personaTitle(node, t);
     }
     const MISSION_FALLBACK = {
       zh: {
@@ -1448,7 +1566,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function PixelPerson({ variant = 0, state = 'idle', isRoot = false, walking = false, scene = 'studio' }) {
+    function PixelPerson({ variant = 0, state = 'idle', isRoot = false, walking = false, scene = 'studio', depth = 1, reports = 0 }) {
       const world = normalizeScene(scene || 'studio');
       const v = Math.abs(Math.trunc(Number(variant) || 0));
       const p = COLORS[v % COLORS.length];
@@ -1495,13 +1613,14 @@ window.__ModuleLoader__.load({
           : !isRoot && acc === 3
             ? [R(4, 4, 8, 1, p.acc, 'kairo-headband')]
             : null;
-      const faceBase = [
+      const bareFace = [
         R(3, 6, 1, 2, p.skin), R(12, 6, 1, 2, p.skin),
         R(4, 4, 8, 7, p.skin, 'kairo-face'),
         R(3, 2, 10, 3, p.hair, 'kairo-hair'),
         R(3, 4, 1, 2, p.hair), R(12, 4, 1, 2, p.hair),
-        ...hair, ...(cap || []), ...(accessory || []),
+        ...hair,
       ];
+      const faceBase = [...bareFace, ...(cap || []), ...(accessory || [])];
       const features = [
         R(6, 7, 1, 2, '#2f2622', 'kairo-eye kairo-eye-l'),
         R(9, 7, 1, 2, '#2f2622', 'kairo-eye kairo-eye-r'),
@@ -1683,6 +1802,399 @@ window.__ModuleLoader__.load({
         );
       }
 
+      if (world === 'court') {
+        const d = Math.max(1, Number(depth) || 1);
+        const leads = !isRoot && Number(reports) > 0;
+        const tier = isRoot ? 'emperor' : d === 1 ? (leads ? 'chancellor' : 'minister') : (leads ? 'grand' : 'scholar');
+        const robe = tier === 'emperor' ? '#e3b447'
+          : tier === 'chancellor' ? '#7046a5'
+            : tier === 'grand' ? '#2d6886'
+              : tier === 'scholar' ? '#eee2c5'
+                : ['#b4484a', '#2b8a80', '#485572', '#e3d1ad'][kind];
+        const robeEdge = tier === 'emperor' ? '#a35f29'
+          : tier === 'chancellor' ? '#c69cf0'
+            : tier === 'grand' ? '#79c6df'
+              : tier === 'scholar' ? '#b6aa8c'
+                : ['#f0977e', '#8ae1c5', '#a5b8de', '#bd9a70'][kind];
+        const hat = tier === 'emperor' ? [
+          R(4.3, 1.15, 7.4, 1.9, '#24191d', 'kairo-court-hat'),
+          R(3.8, 2.85, 8.4, 0.9, p.acc, 'kairo-court-hat-band'),
+          R(1.8, 0.35, 12.4, 1.1, '#2c1d20', 'kairo-court-crown'),
+          R(2, 0.35, 12, 0.4, '#ffe09a', 'kairo-court-crown-edge'),
+          ...[2.35, 4.65, 7.7, 10.85, 13.15].map((x, i) => R(x, 1.25 + (i % 2) * 0.2, 0.55, 2.45, i % 2 ? '#fff3cf' : p.acc, 'kairo-court-beads')),
+          R(7.1, 0.9, 1.8, 1.3, '#8bd9c1', 'kairo-court-jade'),
+        ] : tier === 'chancellor' ? [
+          R(5.2, 0.8, 5.6, 2.05, '#241d2f', 'kairo-court-hat'),
+          R(4.5, 2.6, 7, 0.95, '#3a2c48', 'kairo-court-hat-band'),
+          R(0.4, 2.05, 4.3, 0.85, '#241d2f', 'kairo-court-hat-wing'),
+          R(11.3, 2.05, 4.3, 0.85, '#241d2f', 'kairo-court-hat-wing'),
+          R(7.15, 2.62, 1.7, 0.8, p.acc, 'kairo-court-hat-jewel'),
+          R(6.9, 0.8, 2.2, 0.6, p.acc, 'kairo-court-hat-band'),
+        ] : tier === 'grand' ? [
+          R(5.15, 0.2, 5.7, 2.55, '#1d293d', 'kairo-court-hat'),
+          R(4.3, 2.5, 7.4, 0.9, p.acc, 'kairo-court-hat-band'),
+          R(6.85, 0.25, 2.3, 1.1, '#8bd9c1', 'kairo-court-jade'),
+          R(7.5, 0.1, 1, 0.8, p.acc, 'kairo-court-hat-jewel'),
+        ] : tier === 'scholar' ? [
+          R(5, 0.85, 6, 2, '#2b3853', 'kairo-court-hat'),
+          R(3.1, 2.3, 3.4, 0.8, '#2b3853', 'kairo-court-hat-wing'),
+          R(9.5, 2.3, 3.4, 0.8, '#2b3853', 'kairo-court-hat-wing'),
+          R(7.35, 1.1, 1.3, 0.9, p.acc, 'kairo-court-hat-jewel'),
+        ] : [
+          R(5.2, 0.8, 5.6, 2.05, '#25283b', 'kairo-court-hat'),
+          R(4.3, 2.6, 7.4, 0.9, p.acc, 'kairo-court-hat-band'),
+          R(7.2, 0.85, 1.6, 2, p.acc, 'kairo-court-hat-ridge'),
+          R(5.85, 1.25, 0.65, 1.15, '#dbe3f3', 'kairo-court-hat-gem'),
+          R(9.5, 1.25, 0.65, 1.15, '#dbe3f3', 'kairo-court-hat-gem'),
+        ];
+        const courtProps = tier === 'emperor' ? [
+          R(11.9, 16.3, 2.6, 2.1, '#f7d77b', 'kairo-court-seal'),
+          R(12.15, 16.65, 2.1, 0.5, '#fff4c2', 'kairo-court-seal'),
+          R(12.85, 17.15, 1, 0.75, '#ad4b45', 'kairo-court-seal-face'),
+        ] : [
+          R(12.45, 13.7, 1.35, 6.5, '#f3e6c5', 'kairo-court-tablet'),
+          R(12.88, 13.7, 0.52, 6.5, tier === 'scholar' ? '#67c9b0' : p.acc, 'kairo-court-tablet-trim'),
+          R(12.7, 14.35, 0.86, 0.4, '#b19268', 'kairo-court-tablet-glyph'),
+          R(12.7, 15.2, 0.86, 0.4, '#b19268', 'kairo-court-tablet-glyph'),
+        ];
+        return h('svg', Object.assign({}, svgProps, { 'data-kind': 'court-' + tier }),
+          h('g', { className: 'kairo-p-body' },
+            R(4, 22.35, 3, 1.55, '#2c2228', 'kairo-court-shoe'),
+            R(9, 22.35, 3, 1.55, '#2c2228', 'kairo-court-shoe'),
+            P('4.2,12.2 0.55,16.2 0.8,20.1 4.4,21.2 6,17 5.9,13.6', robe, 'kairo-court-sleeve kairo-court-sleeve-l'),
+            P('11.8,12.2 15.45,16.2 15.2,20.1 11.6,21.2 10,17 10.1,13.6', robe, 'kairo-court-sleeve kairo-court-sleeve-r'),
+            R(0.85, 17.65, 2.5, 0.8, robeEdge, 'kairo-court-cuff'),
+            R(12.65, 17.65, 2.5, 0.8, robeEdge, 'kairo-court-cuff'),
+            P('4,12 12,12 13.35,16.5 14.8,22.65 1.2,22.65 2.65,16.5', robe, 'kairo-court-robe'),
+            R(1.45, 21.95, 13.1, 0.7, '#000000', 'kairo-court-hem', { fillOpacity: 0.22 }),
+            P('4.3,12.15 8,15.5 6.65,16.5 3.1,13.55', '#faf0dd', 'kairo-court-collar'),
+            P('11.7,12.15 8,15.5 9.35,16.5 12.9,13.55', robeEdge, 'kairo-court-collar-trim', { fillOpacity: 0.84 }),
+            R(7.55, 13.15, 0.9, 7.2, robeEdge, 'kairo-court-placket', { fillOpacity: 0.85 }),
+            R(4, 17.65, 8, 1.45, '#33232a', 'kairo-court-belt', { fillOpacity: 0.55 }),
+            R(6.75, 17.58, 2.5, 1.55, p.acc, 'kairo-court-buckle'),
+            R(7.55, 17.85, 0.9, 1, '#fff4c2', 'kairo-court-buckle-light'),
+            R(4.6, 14.05, 1.6, 1.6, p.acc, 'kairo-court-rank-badge'),
+            R(4.92, 14.37, 0.95, 0.95, '#fff5d6', 'kairo-court-rank-badge-core', { fillOpacity: 0.85 }),
+            R(1.75, 19.4, 2.05, 1.8, p.skin, 'kairo-court-hand'),
+            R(12.2, 19.25, 2.05, 1.8, p.skin, 'kairo-court-hand'),
+            ...courtProps,
+            ...bareFace, ...features,
+            R(5.05, 9.45, 1, 1, p.hair, 'kairo-court-moustache'),
+            R(9.95, 9.45, 1, 1, p.hair, 'kairo-court-moustache'),
+            ...(tier === 'emperor' || tier === 'chancellor' || tier === 'grand' ? [
+              R(6.9, 11, 2.2, 1.5, p.hair, 'kairo-court-beard'),
+              R(7.45, 12, 1.1, 0.8, p.hair, 'kairo-court-beard'),
+            ] : []),
+            ...hat
+          )
+        );
+      }
+
+      if (world === 'villa') {
+        const d = Math.max(1, Number(depth) || 1);
+        const leads = !isRoot && Number(reports) > 0;
+        const tier = isRoot ? 'master' : leads ? (d === 1 ? 'steward' : 'foreman') : 'worker';
+        const robe = tier === 'master' ? '#f2e4c4' : p.shirt;
+        const belt = tier === 'master' || tier === 'steward' ? p.acc : tier === 'foreman' ? '#7c542f' : '#c39a60';
+        const headgear = tier === 'master' ? [
+          R(4.2, 3.05, 2, 1.05, p.acc, 'kairo-villa-laurel'),
+          R(3.25, 4.05, 1.8, 0.9, '#88a94f', 'kairo-villa-laurel'),
+          R(5, 2.25, 1.6, 0.9, '#88a94f', 'kairo-villa-laurel'),
+          R(9.8, 3.05, 2, 1.05, p.acc, 'kairo-villa-laurel'),
+          R(10.95, 4.05, 1.8, 0.9, '#88a94f', 'kairo-villa-laurel'),
+          R(9.4, 2.25, 1.6, 0.9, '#88a94f', 'kairo-villa-laurel'),
+          R(7.1, 2.6, 1.8, 0.9, p.acc, 'kairo-villa-laurel'),
+        ] : tier === 'steward' ? [
+          R(4, 3.05, 8, 1, p.acc, 'kairo-villa-wreath'),
+          R(3.1, 3.4, 1.4, 0.8, '#88a94f', 'kairo-villa-wreath'),
+          R(11.5, 3.4, 1.4, 0.8, '#88a94f', 'kairo-villa-wreath'),
+        ] : tier === 'foreman' ? [
+          R(4, 3.05, 8, 1, '#7b512f', 'kairo-villa-headband'),
+          R(7, 2.85, 2, 1.3, p.acc, 'kairo-villa-headband-jewel'),
+        ] : [
+          P('4,2.95 12,2.95 12.45,4.6 9.7,4.15 4.1,4.5', p.acc, 'kairo-villa-headwrap'),
+          R(12.15, 3.35, 1.55, 1.25, p.acc, 'kairo-villa-headwrap-knot'),
+        ];
+        const headBand = tier === 'master' ? [
+          P('4.25,11.9 9.1,11.9 12.6,16.05 12.6,18.1 6.7,15.4 4.25,14.3', '#fff6dd', 'kairo-villa-toga', { fillOpacity: 0.94 }),
+          P('4.25,11.9 9.1,11.9 9.6,13.25 4.25,13.55', p.shirt, 'kairo-villa-toga-band', { fillOpacity: 0.92 }),
+          P('5.3,13.7 9.8,16.3 11.65,17.7', 'none', 'kairo-villa-toga-trim', { stroke: p.acc, strokeWidth: 0.7 }),
+        ] : tier === 'steward' ? [
+          P('4.05,12.15 8.4,12.15 12,15.8 11,17.45 4.05,13.6', p.acc, 'kairo-villa-stola', { fillOpacity: 0.68 }),
+          R(4.15, 13.8, 1.5, 1.5, '#fff0c0', 'kairo-villa-fibula'),
+        ] : tier === 'foreman' ? [
+          R(5, 12.45, 6, 5.7, '#765337', 'kairo-villa-apron', { fillOpacity: 0.88 }),
+          R(5.2, 15.8, 5.6, 0.7, '#ad865d', 'kairo-villa-apron-stitch'),
+          R(4.1, 14.1, 1.5, 1.5, p.acc, 'kairo-villa-brooch'),
+        ] : [
+          R(5.2, 14.2, 1.7, 1.7, p.acc, 'kairo-villa-rope-patch'),
+          R(5.5, 14.5, 1.1, 1.1, p.shirt, 'kairo-villa-rope-patch-core'),
+          R(7.6, 12.2, 0.7, 4.5, '#000000', 'kairo-villa-fold', { fillOpacity: 0.16 }),
+        ];
+        const prop = tier === 'master' ? [
+          R(12.55, 14.6, 2.15, 2.1, p.acc, 'kairo-villa-tool kairo-villa-goblet'),
+          R(13.35, 16.45, 0.65, 1.7, p.acc, 'kairo-villa-tool kairo-villa-goblet'),
+          R(12.85, 18.05, 1.65, 0.55, p.acc, 'kairo-villa-tool kairo-villa-goblet'),
+          R(12.75, 14.85, 1.75, 0.55, '#fff4c2', 'kairo-villa-goblet-shine'),
+        ] : tier === 'worker' && kind === 0 ? [
+          R(12.35, 15.8, 2.8, 2.75, '#b48c55', 'kairo-villa-tool kairo-villa-basket'),
+          R(12.6, 15.2, 0.8, 0.8, '#8f4b86', 'kairo-villa-grape'),
+          R(13.5, 15.35, 0.8, 0.8, '#7b428b', 'kairo-villa-grape'),
+          R(14.25, 15.85, 0.75, 0.75, '#a55b8e', 'kairo-villa-grape'),
+          R(13.1, 14.95, 0.75, 0.7, '#8f4b86', 'kairo-villa-grape'),
+        ] : tier === 'worker' && kind === 1 ? [
+          R(13.2, 13.35, 0.7, 5.5, '#6c8d4b', 'kairo-villa-tool kairo-villa-branch'),
+          P('12.1,14.1 12.8,13.4 13.3,14.2', '#8eb058', 'kairo-villa-olive'),
+          P('13.6,15.4 14.25,14.7 14.7,15.6', '#8eb058', 'kairo-villa-olive'),
+          P('12.0,16.7 12.65,16.1 13.1,16.9', '#7aa04d', 'kairo-villa-olive'),
+          R(14.0, 13.9, 0.9, 0.9, '#3e412e', 'kairo-villa-olive-fruit'),
+          R(12.65, 15.2, 0.85, 0.85, '#4d5138', 'kairo-villa-olive-fruit'),
+        ] : tier === 'worker' && kind === 2 ? [
+          R(12.75, 14.4, 2.1, 3.1, '#bd6c4b', 'kairo-villa-tool kairo-villa-pot'),
+          R(13.05, 14.0, 1.5, 0.6, '#e09b6e', 'kairo-villa-pot-rim'),
+          R(14.75, 15.2, 0.95, 1.2, '#bd6c4b', 'kairo-villa-pot-handle'),
+          R(13.15, 16.0, 1.35, 0.45, '#f3bf8d', 'kairo-villa-pot-paint'),
+        ] : tier === 'worker' ? [
+          R(12.45, 16.45, 2.9, 1.4, '#d8a85c', 'kairo-villa-tool kairo-villa-bowl'),
+          R(12.9, 17.55, 2.05, 1.2, '#a56c3f', 'kairo-villa-tool kairo-villa-bowl'),
+          R(13.1, 15.7, 0.55, 2, '#9c7547', 'kairo-villa-tool kairo-villa-ladle'),
+          R(12.9, 15.25, 1.0, 0.8, '#b98a50', 'kairo-villa-tool kairo-villa-ladle'),
+        ] : [
+          R(12.45, 14.1, 1.55, 4.4, '#ead7a8', 'kairo-villa-tool kairo-villa-tablet'),
+          R(12.7, 15.25, 1.05, 0.42, '#9d835c', 'kairo-villa-tablet-line'),
+          R(12.7, 16.2, 1.05, 0.42, '#9d835c', 'kairo-villa-tablet-line'),
+        ];
+        return h('svg', Object.assign({}, svgProps, { 'data-kind': 'villa-' + tier + '-' + kind }),
+          R(4.45, 19.7, 3, 3.2, p.skin, 'kairo-villa-leg kairo-leg kairo-leg-l'),
+          R(8.55, 19.7, 3, 3.2, p.skin, 'kairo-villa-leg kairo-leg kairo-leg-r'),
+          R(3.9, 22.35, 3.8, 1.25, '#70472a', 'kairo-villa-sandal kairo-shoe-l'),
+          R(8.5, 22.35, 3.8, 1.25, '#70472a', 'kairo-villa-sandal kairo-shoe-r'),
+          R(4.6, 21.35, 2.8, 0.55, '#b37b48', 'kairo-villa-sandal-strap'),
+          R(9, 21.35, 2.8, 0.55, '#b37b48', 'kairo-villa-sandal-strap'),
+          h('g', { className: 'kairo-p-body' },
+            R(1.55, 12.25, 2.4, 2.2, robe, 'kairo-villa-arm kairo-villa-arm-l'),
+            R(1.55, 14.25, 2.15, 2.7, p.skin, 'kairo-villa-forearm kairo-villa-arm-l'),
+            R(12.05, 12.25, 2.4, 2.2, robe, 'kairo-villa-arm kairo-villa-arm-r'),
+            R(12.3, 14.25, 2.15, 2.7, p.skin, 'kairo-villa-forearm kairo-villa-arm-r'),
+            R(4, 12, 8, 5.3, robe, 'kairo-torso kairo-villa-tunic'),
+            P('3.65,17.1 12.35,17.1 12.65,20.75 10,20.75 8,18.8 6,20.75 3.35,20.75', robe, 'kairo-villa-hem'),
+            R(4, 16.75, 8, 1.35, belt, 'kairo-villa-sash'),
+            tier === 'master' || tier === 'steward'
+              ? R(6.7, 16.55, 2.6, 1.6, p.acc, 'kairo-villa-buckle')
+              : R(6.85, 16.7, 2.2, 1.2, '#d7b77a', 'kairo-villa-rope-knot'),
+            R(5.3, 13.9, 1.2, 1.2, p.acc, 'kairo-villa-badge'),
+            ...headBand,
+            ...prop,
+            ...bareFace, ...features,
+            ...headgear
+          )
+        );
+      }
+
+      if (world === 'castle') {
+        const leads = !isRoot && Number(reports) > 0;
+        if (isRoot) {
+          return h('svg', Object.assign({}, svgProps, { 'data-kind': 'castle-butler' }),
+            R(4.2, 17.2, 3, 4.1, p.pants, 'kairo-leg kairo-leg-l'),
+            R(8.8, 17.2, 3, 4.1, p.pants, 'kairo-leg kairo-leg-r'),
+            R(3, 21.5, 4.4, 1.9, '#171322', 'kairo-castle-boot kairo-castle-boot-l'),
+            R(8.6, 21.5, 4.4, 1.9, '#171322', 'kairo-castle-boot kairo-castle-boot-r'),
+            h('g', { className: 'kairo-p-body' },
+              P('2.8,12 5,11.8 11,11.8 13.2,12 15.3,19 15.7,23 10.5,23 8,20.8 5.5,23 0.3,23 0.7,19', '#241c38', 'kairo-castle-cape'),
+              P('0.65,21.3 4.9,21.3 4.35,22.1 0.4,22.1', p.acc, 'kairo-castle-cape-trim'),
+              P('15.35,21.3 11.1,21.3 11.65,22.1 15.6,22.1', p.acc, 'kairo-castle-cape-trim'),
+              R(1.7, 12.25, 2.1, 4.8, '#2f264a', 'kairo-castle-arm kairo-castle-arm-l'),
+              R(2, 16.8, 1.65, 1.7, '#d5e9dd', 'kairo-castle-hand'),
+              R(12.2, 12.25, 2.1, 3.9, '#2f264a', 'kairo-castle-arm kairo-castle-arm-r'),
+              R(4, 12, 8, 6.4, p.shirt, 'kairo-torso kairo-castle-vest'),
+              R(5, 12, 6, 0.8, '#ffffff', 'kairo-shirt-light', { fillOpacity: 0.19 }),
+              P('4,12.05 7.55,15.2 6.05,16.25 3.65,13.55', '#f8eedc', 'kairo-castle-collar'),
+              P('12,12.05 8.45,15.2 9.95,16.25 12.35,13.55', p.acc, 'kairo-castle-collar-trim', { fillOpacity: 0.9 }),
+              R(7.45, 13.3, 1.1, 5.75, p.acc, 'kairo-castle-braids'),
+              R(6.55, 14.45, 2.9, 1.25, '#211a34', 'kairo-castle-brooch'),
+              R(7.3, 14.7, 1.4, 0.75, p.acc, 'kairo-castle-brooch-jewel'),
+              R(4, 17.35, 8, 1.2, '#161322', 'kairo-castle-belt'),
+              R(7.2, 17.15, 1.6, 1.6, p.acc, 'kairo-castle-buckle'),
+              h('g', { className: 'kairo-castle-lantern' },
+                R(13.3, 17.2, 0.8, 1.55, p.acc, 'kairo-castle-lantern-chain'),
+                R(12.35, 18.65, 2.8, 0.62, '#d59a47', 'kairo-castle-lantern-cap'),
+                R(12.6, 19.27, 2.3, 2.95, '#ffe486', 'kairo-castle-lantern-body'),
+                R(13.3, 19.65, 0.9, 2.2, '#fff8c3', 'kairo-castle-lantern-core'),
+                R(12.1, 22.22, 3.3, 0.7, '#b67a43', 'kairo-castle-lantern-foot'),
+                R(12.2, 18.65, 0.6, 2.3, '#c4944e', 'kairo-castle-lantern-bar'),
+                R(14.1, 18.65, 0.6, 2.3, '#c4944e', 'kairo-castle-lantern-bar')
+              ),
+              P('1.55,12.6 1.8,6.1 4.25,2.35 8,0.9 11.75,2.35 14.2,6.1 14.45,12.6 11.4,13.25 4.6,13.25', '#2a2241', 'kairo-castle-hood'),
+              ...bareFace, ...features,
+              R(5.1, 9.55, 1.05, 1.05, p.hair, 'kairo-castle-moustache'),
+              R(9.85, 9.55, 1.05, 1.05, p.hair, 'kairo-castle-moustache'),
+              R(6.8, 11, 2.4, 1.55, p.hair, 'kairo-castle-beard'),
+              R(7.45, 12.05, 1.1, 0.9, p.hair, 'kairo-castle-beard'),
+              R(4.7, 0.25, 6.6, 1.55, '#181424', 'kairo-castle-hat'),
+              R(3.55, 1.7, 8.9, 0.8, '#181424', 'kairo-castle-hat-brim'),
+              R(4.7, 1.08, 6.6, 0.65, p.acc, 'kairo-castle-hat-band'),
+              R(9.25, 6.35, 2.45, 2.75, 'none', 'kairo-castle-monocle', { rx: 0.55, stroke: p.acc, strokeWidth: 0.48 }),
+              R(11.55, 8.6, 0.55, 0.55, p.acc, 'kairo-castle-monocle-chain'),
+              R(12.05, 9.15, 0.55, 0.55, p.acc, 'kairo-castle-monocle-chain'),
+              R(12.55, 9.7, 0.55, 0.55, p.acc, 'kairo-castle-monocle-chain')
+            )
+          );
+        }
+        if (leads) {
+          return h('svg', Object.assign({}, svgProps, { 'data-kind': 'castle-overseer' }),
+            R(4.2, 17.2, 3, 4.3, p.pants, 'kairo-leg kairo-leg-l'),
+            R(8.8, 17.2, 3, 4.3, p.pants, 'kairo-leg kairo-leg-r'),
+            R(3, 21.4, 4.4, 1.95, '#181524', 'kairo-castle-boot kairo-castle-boot-l'),
+            R(8.6, 21.4, 4.4, 1.95, '#181524', 'kairo-castle-boot kairo-castle-boot-r'),
+            h('g', { className: 'kairo-p-body' },
+              P('4.4,13 0.35,10.25 0.9,14.45 0.15,17 2.65,15.65 3.25,17.75 5,15.15', '#583a7b', 'kairo-castle-wing kairo-castle-wing-l'),
+              P('11.6,13 15.65,10.25 15.1,14.45 15.85,17 13.35,15.65 12.75,17.75 11,15.15', '#583a7b', 'kairo-castle-wing kairo-castle-wing-r'),
+              P('0.9,20 4.6,20 4.1,21.1 0.7,21.1', p.acc, 'kairo-castle-wing-edge'),
+              P('15.1,20 11.4,20 11.9,21.1 15.3,21.1', p.acc, 'kairo-castle-wing-edge'),
+              P('12.36,18.8 15.25,16.8 15.9,18.8 14.55,20.75 12.9,20.9', p.shirt, 'kairo-castle-tail'),
+              P('15.0,17.2 16.1,16.7 15.75,18.5', p.acc, 'kairo-castle-tail-tip'),
+              R(1.65, 12.25, 2.15, 4.85, p.shirt, 'kairo-castle-arm kairo-castle-arm-l'),
+              R(1.9, 16.8, 1.65, 1.7, p.skin, 'kairo-castle-hand'),
+              R(12.2, 12.25, 2.15, 4.85, p.shirt, 'kairo-castle-arm kairo-castle-arm-r'),
+              R(12.45, 16.8, 1.65, 1.7, p.skin, 'kairo-castle-hand'),
+              R(4, 12, 8, 6.2, p.shirt, 'kairo-torso kairo-castle-jacket'),
+              R(5, 12, 6, 0.8, '#ffffff', 'kairo-shirt-light', { fillOpacity: 0.19 }),
+              P('4,12.05 7.5,15 6,16 3.65,13.45', '#1b172c', 'kairo-castle-collar'),
+              P('12,12.05 8.5,15 10,16 12.35,13.45', '#1b172c', 'kairo-castle-collar'),
+              R(7.35, 14.25, 1.3, 4.35, p.acc, 'kairo-castle-tie'),
+              R(7.55, 13.95, 0.9, 0.9, p.acc, 'kairo-castle-tie-knot'),
+              R(4, 17.3, 8, 1.05, '#1a162b', 'kairo-castle-belt'),
+              R(7.05, 17.1, 1.9, 1.5, p.acc, 'kairo-castle-buckle'),
+              P('3,6.4 0.75,4.15 3,4.55', p.skin, 'kairo-castle-ear'),
+              P('13,6.4 15.25,4.15 13,4.55', p.skin, 'kairo-castle-ear'),
+              ...bareFace, ...features,
+              P('4.15,4.1 2.15,0.45 5.75,2.8', p.acc, 'kairo-castle-horn kairo-castle-horn-l'),
+              P('11.85,4.1 13.85,0.45 10.25,2.8', p.acc, 'kairo-castle-horn kairo-castle-horn-r'),
+              R(6.05, 9.35, 0.9, 0.95, '#fff3df', 'kairo-castle-fang'),
+              R(9.05, 9.35, 0.9, 0.95, '#fff3df', 'kairo-castle-fang')
+            )
+          );
+        }
+        if (kind === 0) {
+          return h('svg', Object.assign({}, svgProps, { 'data-kind': 'castle-ghost' }),
+            h('g', { className: 'kairo-p-body' },
+              P('3.2,11 3.4,6.4 4.5,3.4 6.4,1.7 8,1.4 9.6,1.7 11.5,3.4 12.6,6.4 12.8,11 15.1,18.8 13.7,22.7 11.2,20.4 8.7,22.75 6.4,20.4 4,22.7 2.3,20.1 1.8,17 2.4,14.1', '#def0f5', 'kairo-castle-ghost-body'),
+              P('7.2,1.55 6.4,-0.25 8.25,1.05 9.25,-0.35 9.1,1.7', '#def0f5', 'kairo-castle-wisp'),
+              P('3.55,12.1 8,13.3 3.55,14.8', p.acc, 'kairo-castle-bow'),
+              P('12.45,12.1 8,13.3 12.45,14.8', p.acc, 'kairo-castle-bow'),
+              R(7.25, 12.8, 1.5, 1.2, p.acc, 'kairo-castle-bow-knot'),
+              R(5.4, 6.45, 1.7, 2.35, '#263247', 'kairo-castle-ghost-eye'),
+              R(8.9, 6.45, 1.7, 2.35, '#263247', 'kairo-castle-ghost-eye'),
+              R(5.8, 6.85, 0.6, 0.75, '#ffffff', 'kairo-castle-ghost-glint'),
+              R(9.3, 6.85, 0.6, 0.75, '#ffffff', 'kairo-castle-ghost-glint'),
+              R(4.55, 9.5, 1.45, 1, '#f3a8b0', 'kairo-castle-ghost-blush'),
+              R(10, 9.5, 1.45, 1, '#f3a8b0', 'kairo-castle-ghost-blush'),
+              R(7.3, 9.75, 1.4, 1.55, '#465c71', 'kairo-castle-ghost-mouth'),
+              R(2.4, 16.1, 1.4, 0.8, p.acc, 'kairo-castle-ghost-band'),
+              R(12.2, 16.1, 1.4, 0.8, p.acc, 'kairo-castle-ghost-band'),
+              R(1.2, 4.1, 0.8, 0.8, '#fff4a5', 'kairo-castle-spark'),
+              R(14, 3.0, 1, 1, '#fff4a5', 'kairo-castle-spark')
+            )
+          );
+        }
+        if (kind === 1) {
+          return h('svg', Object.assign({}, svgProps, { 'data-kind': 'castle-skeleton' }),
+            R(4.35, 19.15, 1.65, 4.2, '#e9e4d3', 'kairo-castle-bone kairo-castle-bone-l kairo-leg kairo-leg-l'),
+            R(9.95, 19.15, 1.65, 4.2, '#e9e4d3', 'kairo-castle-bone kairo-castle-bone-r kairo-leg kairo-leg-r'),
+            R(3.4, 22.5, 3.5, 1.25, '#241d32', 'kairo-castle-boot'),
+            R(9.1, 22.5, 3.5, 1.25, '#241d32', 'kairo-castle-boot'),
+            h('g', { className: 'kairo-p-body' },
+              R(1.65, 13, 1.55, 4.9, '#e9e4d3', 'kairo-castle-bone kairo-castle-bone-arm kairo-castle-arm kairo-castle-arm-l'),
+              R(12.8, 13, 1.55, 4.9, '#e9e4d3', 'kairo-castle-bone kairo-castle-bone-arm kairo-castle-arm kairo-castle-arm-r'),
+              R(1.3, 17.25, 1.45, 1.45, '#e9e4d3', 'kairo-castle-bone kairo-castle-hand-l'),
+              R(13.15, 17.25, 1.45, 1.45, '#e9e4d3', 'kairo-castle-bone kairo-castle-hand-r'),
+              R(4.4, 12.05, 7.2, 7.15, p.shirt, 'kairo-torso kairo-castle-rib-vest'),
+              R(7.3, 12.15, 1.4, 7.1, '#efeadb', 'kairo-castle-spine'),
+              R(5.2, 13.05, 5.9, 0.7, '#efeadb', 'kairo-castle-rib'),
+              R(4.9, 14.4, 6.45, 0.7, '#efeadb', 'kairo-castle-rib'),
+              R(5.25, 15.75, 5.8, 0.7, '#efeadb', 'kairo-castle-rib'),
+              R(4.2, 17.1, 7.6, 1.05, '#28203a', 'kairo-castle-belt'),
+              R(7.15, 16.9, 1.75, 1.45, p.acc, 'kairo-castle-buckle'),
+              R(4.05, 2.8, 7.9, 8.15, '#ede8d8', 'kairo-castle-skull'),
+              R(5.1, 3.35, 5.8, 0.75, p.acc, 'kairo-castle-headband'),
+              R(5.15, 5.55, 2.3, 2.65, '#252033', 'kairo-castle-socket'),
+              R(8.55, 5.55, 2.3, 2.65, '#252033', 'kairo-castle-socket'),
+              R(6.05, 6.35, 0.65, 0.75, p.acc, 'kairo-castle-eye-glint'),
+              R(9.45, 6.35, 0.65, 0.75, p.acc, 'kairo-castle-eye-glint'),
+              R(7.45, 8.45, 1.15, 1.15, '#252033', 'kairo-castle-nose'),
+              R(5.85, 10.25, 0.65, 1.45, '#878375', 'kairo-castle-tooth'),
+              R(7.45, 10.25, 0.65, 1.45, '#878375', 'kairo-castle-tooth'),
+              R(9.05, 10.25, 0.65, 1.45, '#878375', 'kairo-castle-tooth'),
+              R(9.9, 3.75, 1, 0.85, '#b9b5a5', 'kairo-castle-skull-crack'),
+              R(10.55, 4.55, 0.55, 0.9, '#b9b5a5', 'kairo-castle-skull-crack')
+            )
+          );
+        }
+        if (kind === 2) {
+          return h('svg', Object.assign({}, svgProps, { 'data-kind': 'castle-bat' }),
+            h('g', { className: 'kairo-p-body' },
+              P('4.4,12.9 0.15,10.65 0.75,14.9 0.2,17.25 2.6,15.8 3.25,18.1 5,15.2', '#6e4c97', 'kairo-castle-wing kairo-castle-wing-l'),
+              P('11.6,12.9 15.85,10.65 15.25,14.9 15.8,17.25 13.4,15.8 12.75,18.1 11,15.2', '#6e4c97', 'kairo-castle-wing kairo-castle-wing-r'),
+              P('1.15,11.4 3.6,12.2 3.1,13.4', p.acc, 'kairo-castle-wing-bone'),
+              P('14.85,11.4 12.4,12.2 12.9,13.4', p.acc, 'kairo-castle-wing-bone'),
+              P('4.75,6.1 3.2,1.35 6.8,4.45', '#503a6b', 'kairo-castle-bat-ear'),
+              P('11.25,6.1 12.8,1.35 9.2,4.45', '#503a6b', 'kairo-castle-bat-ear'),
+              P('4.9,5.3 4.15,3.15 5.8,4.75', '#d594b5', 'kairo-castle-bat-ear-inner'),
+              P('11.1,5.3 11.85,3.15 10.2,4.75', '#d594b5', 'kairo-castle-bat-ear-inner'),
+              R(4.3, 4.65, 7.4, 6.65, '#503a6b', 'kairo-castle-bat-head'),
+              R(4.8, 10.75, 6.4, 6.7, '#503a6b', 'kairo-castle-bat-body'),
+              P('5.3,11.4 10.7,11.4 11.45,17.4 8,19.5 4.55,17.4', p.shirt, 'kairo-castle-bat-belly'),
+              R(5, 12.1, 6, 0.75, p.acc, 'kairo-castle-bat-collar'),
+              R(7.1, 12.7, 1.8, 1.6, p.acc, 'kairo-castle-bat-tag'),
+              R(5.55, 6.95, 1.5, 1.55, '#ffe586', 'kairo-castle-eye'),
+              R(8.95, 6.95, 1.5, 1.55, '#ffe586', 'kairo-castle-eye'),
+              R(6.2, 7.45, 0.45, 0.9, '#35243c', 'kairo-castle-pupil'),
+              R(9.6, 7.45, 0.45, 0.9, '#35243c', 'kairo-castle-pupil'),
+              R(7.35, 9.05, 1.3, 0.65, '#f1a7b6', 'kairo-castle-nose'),
+              R(6.15, 9.8, 0.8, 1.05, '#fff5e6', 'kairo-castle-fang'),
+              R(9.05, 9.8, 0.8, 1.05, '#fff5e6', 'kairo-castle-fang'),
+              R(5, 17.85, 2.1, 1.65, '#38284f', 'kairo-castle-claw'),
+              R(8.9, 17.85, 2.1, 1.65, '#38284f', 'kairo-castle-claw'),
+              R(5.55, 19.15, 0.55, 0.7, '#fff3b4', 'kairo-castle-claw-tip'),
+              R(9.45, 19.15, 0.55, 0.7, '#fff3b4', 'kairo-castle-claw-tip')
+            )
+          );
+        }
+        return h('svg', Object.assign({}, svgProps, { 'data-kind': 'castle-imp' }),
+          R(4, 17.1, 3, 4.3, p.pants, 'kairo-leg kairo-leg-l'),
+          R(9, 17.1, 3, 4.3, p.pants, 'kairo-leg kairo-leg-r'),
+          R(3.20, 21.4, 4.1, 1.6, '#211a30', 'kairo-castle-boot kairo-castle-boot-l'),
+          R(8.7, 21.4, 4.1, 1.6, '#211a30', 'kairo-castle-boot kairo-castle-boot-r'),
+          h('g', { className: 'kairo-p-body' },
+            P('4.4,13 0.65,10.35 0.8,15.2 2.95,14.2 4.7,16', '#80558f', 'kairo-castle-wing kairo-castle-wing-l'),
+            P('11.6,13 15.35,10.35 15.2,15.2 13.05,14.2 11.3,16', '#80558f', 'kairo-castle-wing kairo-castle-wing-r'),
+            P('12.15,17.65 15.45,15.8 14.95,18.45 13.25,18.9 12.75,20.9 11.55,20.35 11.85,17.65', p.shirt, 'kairo-castle-tail'),
+            P('14.25,15.3 15.55,14.8 15.3,16.5', p.acc, 'kairo-castle-tail-tip'),
+            R(2, 12.2, 1.95, 4.8, p.shirt, 'kairo-castle-arm kairo-castle-arm-l'),
+            R(2.1, 16.2, 1.65, 1.6, p.skin, 'kairo-castle-hand'),
+            R(12.1, 12.2, 1.95, 4.8, p.shirt, 'kairo-castle-arm kairo-castle-arm-r'),
+            R(12.25, 16.2, 1.65, 1.6, p.skin, 'kairo-castle-hand'),
+            R(4, 12.05, 8, 6.25, p.shirt, 'kairo-torso'),
+            R(5, 12.1, 6, 0.8, '#ffffff', 'kairo-shirt-light', { fillOpacity: 0.19 }),
+            P('4.35,12.2 7.5,14.9 6.2,15.7 3.75,13.4', p.acc, 'kairo-castle-collar-l'),
+            P('11.65,12.2 8.5,14.9 9.8,15.7 12.25,13.4', p.acc, 'kairo-castle-collar-r'),
+            R(4.1, 17.15, 7.8, 1.1, '#231b32', 'kairo-castle-belt'),
+            R(7.05, 16.95, 1.9, 1.5, p.acc, 'kairo-castle-buckle'),
+            P('3,6.2 0.65,4.15 3,4.5', p.skin, 'kairo-castle-ear'),
+            P('13,6.2 15.35,4.15 13,4.5', p.skin, 'kairo-castle-ear'),
+            ...bareFace, ...features,
+            P('4.4,3.95 2.35,0.65 5.7,2.8', p.acc, 'kairo-castle-horn kairo-castle-horn-l'),
+            P('11.6,3.95 13.65,0.65 10.3,2.8', p.acc, 'kairo-castle-horn kairo-castle-horn-r'),
+            R(6.1, 9.3, 0.85, 1.05, '#fff4df', 'kairo-castle-fang'),
+            R(9.05, 9.3, 0.85, 1.05, '#fff4df', 'kairo-castle-fang'),
+            R(13.45, 10.85, 0.85, 9.1, '#a77f4d', 'kairo-castle-pitchfork'),
+            R(12.3, 10.85, 0.65, 2.2, '#c3a26c', 'kairo-castle-pitchfork'),
+            R(13.55, 10.25, 0.65, 2.25, '#c3a26c', 'kairo-castle-pitchfork'),
+            R(14.8, 10.85, 0.65, 2.2, '#c3a26c', 'kairo-castle-pitchfork')
+          )
+        );
+      }
+
       return h('svg', svgProps,
         R(4, 17, 3, 4, p.pants, 'kairo-leg kairo-leg-l'),
         R(9, 17, 3, 4, p.pants, 'kairo-leg kairo-leg-r'),
@@ -1727,14 +2239,14 @@ window.__ModuleLoader__.load({
         : info.icon;
       const personState = node.status === 'running' ? 'working' : node.status === 'error' ? 'error' : node.status === 'done' ? 'done' : 'idle';
       const name = displayName(node, t);
-      const role = personaTitle(node, t);
+      const role = displayRole(node, world, t);
       const className = 'kairo-worker' + (isRoot ? ' kairo-root-worker' : '') + (selected ? ' is-selected' : '') + (hovered ? ' is-hovered' : '');
       const choose = () => onSelect(node.id);
       return h('div', {
         className, role: 'button', tabIndex: 0, 'aria-label': name + ' · ' + role + ' · ' + text,
         'aria-pressed': selected, 'aria-haspopup': onOpenHistory ? 'dialog' : undefined,
         'data-agent-id': node.id, 'data-depth': node.orgDepth || 0, 'data-role': node.personaRole || roleKey(node),
-        'data-world': world, 'data-form': worldForm(node.colorIndex || 0, world, t) || 'shopkeeper',
+        'data-world': world, 'data-form': worldForm(node.colorIndex || 0, world, t, node) || 'shopkeeper',
         ref: (el) => registerRef(node.id, el),
         onClick: (event) => { if (event && event.detail > 1) return; choose(); },
         onDoubleClick: (event) => {
@@ -1760,7 +2272,7 @@ window.__ModuleLoader__.load({
           h('span', { className: 'kairo-bubble-text' }, text)
         ),
         h('div', { className: 'kairo-person-wrap' },
-          h(PixelPerson, { variant: node.colorIndex || 0, state: info.working ? 'working' : personState, isRoot, scene: world })
+          h(PixelPerson, { variant: node.colorIndex || 0, state: info.working ? 'working' : personState, isRoot, scene: world, depth: node.orgDepth || 1, reports: node.childCount || 0 })
         ),
         h('div', { className: 'kairo-desk', 'aria-hidden': 'true' },
           h('span', { className: 'kairo-monitor' }, h('i'), h('b')),
@@ -2403,10 +2915,351 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function CourtBackdrop() {
+      const R = (key, x, y, w, hh, fill, extra) => h('rect', Object.assign({ key, x, y, width: w, height: hh, fill }, extra || {}));
+      const C = (key, cx, cy, r, fill, extra) => h('circle', Object.assign({ key, cx, cy, r, fill }, extra || {}));
+      const P = (key, d, fill, extra) => h('path', Object.assign({ key, d, fill: fill || 'none' }, extra || {}));
+      const parts = [];
+      parts.push(R('wall', 0, 0, 600, 184, 'url(#kairo-ct-wall)'));
+      for (let i = 0; i < 12; i += 1) parts.push(R('panel' + i, 8 + i * 50, 46, 42, 132, '#521d24', { opacity: 0.32, stroke: '#d59652', strokeWidth: 0.7 }));
+      parts.push(R('beam', 0, 0, 600, 26, '#1c252a'));
+      parts.push(R('beamGold', 0, 24, 600, 3.5, '#d9a552'));
+      for (let i = 0; i < 16; i += 1) {
+        const x = 5 + i * 38;
+        parts.push(R('bracket' + i, x, 13, 25, 13, '#1b4f4a'));
+        parts.push(R('bracketTrim' + i, x + 3, 23, 19, 2.5, '#e8b55d'));
+        parts.push(C('bracketJewel' + i, x + 12.5, 19, 2.2, i % 2 ? '#e8b55d' : '#87d0ad'));
+      }
+      parts.push(R('dado', 0, 148, 600, 36, '#462026'));
+      parts.push(R('dadoGold', 0, 148, 600, 3, '#d9a552'));
+      for (let i = 0; i < 15; i += 1) parts.push(R('dadoMotif' + i, 11 + i * 40, 158, 23, 17, '#b37a45', { rx: 2, opacity: 0.36 }));
+      parts.push(R('dadoBase', 0, 180, 600, 5, '#a36535'));
+      // Lacquered pillars framing the hall.
+      [16, 247, 574].forEach((x, i) => {
+        parts.push(R('pillar' + i, x, 22, 24, 165, 'url(#kairo-ct-pillar)'));
+        parts.push(R('pillarCap' + i, x - 4, 115, 32, 7, '#d9a552', { rx: 2 }));
+        parts.push(R('pillarBase' + i, x - 5, 176, 34, 10, '#c79851', { rx: 2 }));
+        parts.push(h('path', { key: 'pillarCoil' + i, d: 'M' + (x + 3) + ' 37 Q' + (x + 22) + ' 46 ' + (x + 4) + ' 56 Q' + (x + 20) + ' 66 ' + (x + 4) + ' 78', fill: 'none', stroke: '#f2ca73', strokeWidth: 2, opacity: 0.6 }));
+      });
+      // The moon gate on the east wall.
+      parts.push(C('moonRim', 506, 91, 53, '#d9a552'));
+      parts.push(C('moonRim2', 506, 91, 48, '#142c32'));
+      parts.push(C('moonGlow', 506, 91, 45, 'url(#kairo-ct-moon)'));
+      parts.push(C('moonDisc', 523, 76, 17, '#ffe8a7', { opacity: 0.95 }));
+      parts.push(P('cloud1', 'M480 110 Q489 99 500 104 Q503 92 516 96 Q526 88 537 99 Q547 99 546 110 Z', '#5aa59b', { opacity: 0.63 }));
+      parts.push(P('cloud2', 'M482 123 Q490 116 498 120 Q506 112 516 121 Q525 114 534 124 Z', '#367c7c', { opacity: 0.74 }));
+      parts.push(R('latticeV', 503, 43, 4, 96, '#b58445'));
+      parts.push(R('latticeH', 458, 89, 96, 4, '#b58445'));
+      parts.push(R('latticeV2', 476, 52, 2.5, 78, '#8a6035', { opacity: 0.8 }));
+      parts.push(R('latticeV3', 533, 52, 2.5, 78, '#8a6035', { opacity: 0.8 }));
+      // Golden name tablet with dragon-cloud ears.
+      parts.push(P('plaqueL', 'M48 57 L57 47 L67 50 L67 104 L56 105 L48 96 Z', '#d9a552'));
+      parts.push(P('plaqueR', 'M182 57 L173 47 L163 50 L163 104 L174 105 L182 96 Z', '#d9a552'));
+      parts.push(R('plaque', 60, 46, 110, 59, 'url(#kairo-ct-gold)', { rx: 5, stroke: '#fff0b0', strokeWidth: 2.5 }));
+      parts.push(R('plaqueInner', 66, 52, 98, 47, 'none', { rx: 2, stroke: '#7d3b24', strokeWidth: 1.5 }));
+      parts.push(h('text', { key: 'plaqueText', x: 115, y: 83, textAnchor: 'middle', fontFamily: '"STKaiti","KaiTi","Songti SC",serif', fontWeight: 800, fontSize: 26, fill: '#56251b', letterSpacing: 3 }, '金銮殿'));
+      parts.push(C('plaqueSealL', 75, 75, 4, '#b14532', { opacity: 0.8 }));
+      parts.push(C('plaqueSealR', 155, 75, 4, '#b14532', { opacity: 0.8 }));
+      // Jade dragon medallion behind the dais.
+      parts.push(C('jadeBase', 340, 117, 51, '#19473f'));
+      parts.push(C('jadeRing', 340, 117, 47, 'none', { stroke: '#d8b361', strokeWidth: 2.5 }));
+      parts.push(P('dragonBody', 'M306 129 Q318 99 345 107 Q368 113 366 91 Q363 78 349 82 Q340 86 345 95 M322 119 Q332 107 345 113 M335 140 Q352 145 367 128 Q379 111 372 95', 'none', { stroke: '#8ad5b6', strokeWidth: 4.5, strokeLinecap: 'round' }));
+      parts.push(C('dragonPearl', 374, 86, 5, '#ffe7a1'));
+      parts.push(R('jadeStand', 319, 166, 42, 7, '#d9a552', { rx: 3 }));
+      // Swagged palace lanterns.
+      [[208, 76], [582, 76]].forEach(([x, y], i) => {
+        parts.push(R('lanternCord' + i, x - 1, 25, 2, 31, '#d9a552'));
+        parts.push(h('g', { key: 'lantern' + i, className: 'kairo-ct-lantern', style: { animationDelay: (-i * 1.3) + 's' } },
+          R('lanternGlow' + i, x - 24, y - 13, 48, 53, 'url(#kairo-ct-lanternGlow)', { rx: 16 }),
+          R('lanternBody' + i, x - 16, y - 10, 32, 38, 'url(#kairo-ct-lantern)', { rx: 13, stroke: '#f6c866', strokeWidth: 1.8 }),
+          R('lanternCapTop' + i, x - 10, y - 15, 20, 6, '#d9a552', { rx: 2 }),
+          R('lanternCapBot' + i, x - 10, y + 27, 20, 6, '#d9a552', { rx: 2 }),
+          R('lanternRib' + i, x - 1, y - 7, 2, 34, '#ffdd8b', { opacity: 0.55 }),
+          R('lanternTassel' + i, x - 1.5, y + 33, 3, 23, '#d59b48'),
+          C('lanternTasselBead' + i, x, y + 55, 3.2, '#f3c866')
+        ));
+      });
+      // Floor and the imperial carpet.
+      parts.push(R('floor', 0, 184, 600, 316, 'url(#kairo-ct-floor)'));
+      for (let i = 0; i < 7; i += 1) parts.push(R('floorLine' + i, 0, 202 + i * 36 + i * i * 1.6, 600, 2, '#b47b3e', { opacity: 0.3 }));
+      [70, 170, 280, 420, 530].forEach((x, i) => parts.push(P('floorPersp' + i, 'M' + (x - 70 + i * 8) + ' 184 L' + (x + (i - 2) * 35) + ' 500', 'none', { stroke: '#a96f37', strokeWidth: 1.2, opacity: 0.23 })));
+      parts.push(P('carpetEdge', 'M268 184 L324 184 L396 500 L196 500 Z', '#c79a49'));
+      parts.push(P('carpet', 'M275 184 L318 184 L381 500 L215 500 Z', 'url(#kairo-ct-carpet)'));
+      parts.push(P('carpetGoldL', 'M280 184 L211 500', 'none', { stroke: '#f1ce7d', strokeWidth: 2, strokeDasharray: '10 7', opacity: 0.75 }));
+      parts.push(P('carpetGoldR', 'M313 184 L384 500', 'none', { stroke: '#f1ce7d', strokeWidth: 2, strokeDasharray: '10 7', opacity: 0.75 }));
+      [246, 317, 402, 462].forEach((y, i) => {
+        const half = 28 + (y - 184) * 0.218;
+        parts.push(C('carpetDiamond' + i, 296, y, 10, '#e4b55c', { opacity: 0.42 }));
+        parts.push(P('carpetThreadL' + i, 'M' + (296 - half) + ' ' + y + ' L296 ' + (y + 12) + ' L296 ' + (y - 12) + ' Z', '#e9bd69', { opacity: 0.18 }));
+      });
+      // Bronze incense burners catch the lantern light.
+      [[78, 405], [562, 406]].forEach(([x, y], i) => {
+        parts.push(h('g', { key: 'censer' + i },
+          h('ellipse', { cx: x, cy: y + 27, rx: 34, ry: 8, fill: '#4c2b1e', opacity: 0.32 }),
+          R('censerStem' + i, x - 4, y + 3, 8, 23, '#9b6a34', { rx: 2 }),
+          R('censerFoot' + i, x - 20, y + 23, 40, 6, '#b98039', { rx: 3 }),
+          P('censerBowl' + i, 'M' + (x - 29) + ' ' + (y - 9) + ' H' + (x + 29) + ' Q' + (x + 25) + ' ' + (y + 9) + ' ' + x + ' ' + (y + 10) + ' Q' + (x - 25) + ' ' + (y + 9) + ' ' + (x - 29) + ' ' + (y - 9) + ' Z', 'url(#kairo-ct-gold)', { stroke: '#8a532e', strokeWidth: 1.5 }),
+          R('censerRim' + i, x - 33, y - 13, 66, 6, '#e0ae5b', { rx: 2 }),
+          C('censerJewel' + i, x, y - 1, 4, '#5ab4a3'),
+          P('censerEarA' + i, 'M' + (x - 26) + ' ' + (y - 10) + ' Q' + (x - 34) + ' ' + (y - 24) + ' ' + (x - 19) + ' ' + (y - 18), 'none', { stroke: '#c59147', strokeWidth: 3 }),
+          P('censerEarB' + i, 'M' + (x + 26) + ' ' + (y - 10) + ' Q' + (x + 34) + ' ' + (y - 24) + ' ' + (x + 19) + ' ' + (y - 18), 'none', { stroke: '#c59147', strokeWidth: 3 }),
+          P('censerSmoke' + i, 'M' + (x - 8) + ' ' + (y - 31) + ' Q' + (x - 19) + ' ' + (y - 44) + ' ' + (x - 6) + ' ' + (y - 53) + ' Q' + (x + 5) + ' ' + (y - 63) + ' ' + (x - 7) + ' ' + (y - 75), 'none', { stroke: '#e8e4c7', strokeWidth: 2.2, opacity: 0.32, strokeLinecap: 'round', className: 'kairo-ct-smoke' }),
+          P('censerSmoke2' + i, 'M' + (x + 5) + ' ' + (y - 30) + ' Q' + (x + 18) + ' ' + (y - 44) + ' ' + (x + 4) + ' ' + (y - 55) + ' Q' + (x - 6) + ' ' + (y - 65) + ' ' + (x + 5) + ' ' + (y - 79), 'none', { stroke: '#f5e9bf', strokeWidth: 1.5, opacity: 0.24, strokeLinecap: 'round', className: 'kairo-ct-smoke' })
+        ));
+      });
+      return h('svg', { className: 'kairo-backdrop kairo-backdrop-court', viewBox: '0 0 600 500', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', focusable: 'false' },
+        h('defs', null,
+          h('linearGradient', { id: 'kairo-ct-wall', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: '#39181e' }), h('stop', { offset: '55%', stopColor: '#712f2a' }), h('stop', { offset: '100%', stopColor: '#8d3e30' })),
+          h('linearGradient', { id: 'kairo-ct-pillar', x1: 0, y1: 0, x2: 1, y2: 0 }, h('stop', { offset: '0%', stopColor: '#562a22' }), h('stop', { offset: '35%', stopColor: '#a84e3a' }), h('stop', { offset: '63%', stopColor: '#84382f' }), h('stop', { offset: '100%', stopColor: '#411e1b' })),
+          h('radialGradient', { id: 'kairo-ct-moon', cx: '42%', cy: '36%', r: '72%' }, h('stop', { offset: '0%', stopColor: '#4d8c89' }), h('stop', { offset: '100%', stopColor: '#17383d' })),
+          h('linearGradient', { id: 'kairo-ct-gold', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: '#ffe293' }), h('stop', { offset: '50%', stopColor: '#d8a044' }), h('stop', { offset: '100%', stopColor: '#9d6128' })),
+          h('linearGradient', { id: 'kairo-ct-lantern', x1: 0, y1: 0, x2: 1, y2: 0 }, h('stop', { offset: '0%', stopColor: '#9e2c23' }), h('stop', { offset: '45%', stopColor: '#f0643c' }), h('stop', { offset: '100%', stopColor: '#a62e25' })),
+          h('radialGradient', { id: 'kairo-ct-lanternGlow', cx: '50%', cy: '50%', r: '50%' }, h('stop', { offset: '0%', stopColor: '#ffb054', stopOpacity: 0.55 }), h('stop', { offset: '100%', stopColor: '#ff9e44', stopOpacity: 0 })),
+          h('linearGradient', { id: 'kairo-ct-floor', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: '#dfac62' }), h('stop', { offset: '56%', stopColor: '#c98e4c' }), h('stop', { offset: '100%', stopColor: '#aa6d3b' })),
+          h('linearGradient', { id: 'kairo-ct-carpet', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: '#913632' }), h('stop', { offset: '100%', stopColor: '#5b2029' }))
+        ),
+        parts
+      );
+    }
+
+    function VillaBackdrop() {
+      const R = (key, x, y, w, hh, fill, extra) => h('rect', Object.assign({ key, x, y, width: w, height: hh, fill }, extra || {}));
+      const C = (key, cx, cy, r, fill, extra) => h('circle', Object.assign({ key, cx, cy, r, fill }, extra || {}));
+      const P = (key, d, fill, extra) => h('path', Object.assign({ key, d, fill: fill || 'none' }, extra || {}));
+      const parts = [];
+      parts.push(R('sky', 0, 0, 600, 190, 'url(#kairo-vl-sky)'));
+      parts.push(C('sunGlow', 514, 62, 53, '#fff6c8', { opacity: 0.33 }));
+      parts.push(C('sun', 514, 62, 30, 'url(#kairo-vl-sun)'));
+      [[86, 58, 0.9], [160, 79, 0.6], [374, 43, 0.75]].forEach(([x, y, s], i) => {
+        parts.push(P('cloud' + i, 'M' + x + ' ' + y + ' q10 -12 22 -3 q9 -12 22 -1 q15 -5 22 4 q-14 5 -32 1 q-20 6 -34 -1 Z', '#fff8df', { opacity: 0.64 }));
+      });
+      [[114, 42], [132, 33], [286, 45]].forEach(([x, y], i) => parts.push(P('bird' + i, 'M' + x + ' ' + y + ' q6 -5 10 0 q4 -5 10 0', 'none', { stroke: '#527e85', strokeWidth: 1.5, opacity: 0.6, strokeLinecap: 'round' })));
+      // A sleepy Vesuvius and rolling Campanian hills.
+      parts.push(P('volcano', 'M154 166 L267 66 Q287 53 305 68 L417 166 Z', 'url(#kairo-vl-volcano)'));
+      parts.push(P('volcanoRim', 'M250 82 Q270 90 287 76 Q300 80 318 89 L296 98 Q273 88 250 82 Z', '#6f7454', { opacity: 0.65 }));
+      [[274, 47, 10], [291, 34, 13], [311, 26, 9], [326, 30, 8], [343, 23, 6]].forEach(([x, y, r], i) => parts.push(C('smoke' + i, x, y, r, '#ffffff', { opacity: 0.27, className: 'kairo-vl-smoke' })));
+      parts.push(P('hillFar', 'M0 141 Q92 112 195 139 Q290 116 384 143 Q494 111 600 143 L600 190 L0 190 Z', '#779d83'));
+      parts.push(P('hillNear', 'M0 156 Q95 133 204 158 Q335 134 455 159 Q531 143 600 158 L600 192 L0 192 Z', '#4d805c'));
+      parts.push(P('hillHighlight', 'M0 155 Q95 132 204 157 Q335 133 455 158 Q531 142 600 157', 'none', { stroke: '#b5d18f', strokeWidth: 1.4, opacity: 0.55 }));
+      // Umbrella pines and tall cypresses.
+      [[18, 151, 1.02], [68, 148, 1.18], [585, 148, 1.05]].forEach(([x, y, s], i) => {
+        parts.push(h('g', { key: 'cypress' + i, transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')' },
+          R('cypTrunk' + i, -2.2, -43, 4.4, 45, '#6e4b32'),
+          C('cypCrownA' + i, 0, -54, 16, '#275d45'),
+          C('cypCrownB' + i, 0, -67, 11, '#327257'),
+          C('cypCrownC' + i, 0, -76, 6, '#44876a')
+        ));
+      });
+      [[131, 138, 1.05], [456, 141, 1.25], [545, 136, 0.84]].forEach(([x, y, s], i) => {
+        parts.push(h('g', { key: 'pine' + i, transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')' },
+          R('pineTrunk' + i, -2.6, -44, 5.2, 47, '#775238'),
+          P('pineCrown' + i, 'M-21 -55 Q-22 -70 0 -74 Q25 -72 24 -54 Q10 -63 0 -54 Q-13 -61 -21 -55 Z', '#356e4e'),
+          P('pineLight' + i, 'M-15 -64 Q-5 -73 11 -70', 'none', { stroke: '#7cb47e', strokeWidth: 2, opacity: 0.65, strokeLinecap: 'round' })
+        ));
+      });
+      // The leafy vineyard pergola on the left.
+      const vineLeaves = [[15, 43, 9, '#68a54f'], [34, 55, 11, '#3e7e4a'], [53, 38, 8, '#88bc5e'], [73, 48, 10, '#4b8e51'], [96, 39, 8, '#73aa55'], [116, 51, 10, '#3f8153'], [136, 42, 7, '#8bc063']];
+      parts.push(P('pergolaWoodA', 'M0 61 L172 25', 'none', { stroke: '#8f5a38', strokeWidth: 5, strokeLinecap: 'round' }));
+      parts.push(P('pergolaWoodB', 'M0 88 L160 58', 'none', { stroke: '#a56c42', strokeWidth: 3.5, strokeLinecap: 'round' }));
+      [[18, 93, -3], [63, 84, -5], [107, 75, -8], [151, 68, -10]].forEach(([x, y, rot], i) => parts.push(R('pergolaPost' + i, x, y - 12, 4, 65, '#99603e', { transform: 'rotate(' + rot + ' ' + x + ' ' + y + ')' })));
+      vineLeaves.forEach(([x, y, r, col], i) => {
+        parts.push(C('vineLeaf' + i, x, y, r, col, { opacity: 0.92 }));
+        parts.push(C('vineLeafHi' + i, x - r * 0.25, y - r * 0.25, r * 0.42, '#d7ef9d', { opacity: 0.32 }));
+      });
+      [[19, 67], [27, 73], [31, 63], [42, 74], [47, 65], [51, 77], [89, 66], [94, 57], [102, 67], [107, 55]].forEach(([x, y], i) => parts.push(C('grape' + i, x, y, 3.2, i % 3 ? '#8250a1' : '#a169b7', { stroke: '#4e2e6e', strokeWidth: 0.6 })));
+      parts.push(P('vineTendril', 'M145 54 Q153 72 143 81 Q136 86 141 96', 'none', { stroke: '#6ea250', strokeWidth: 1.7 }));
+      // Terracotta villa with a shaded colonnade.
+      parts.push(P('villaRoof', 'M313 136 L355 92 L497 92 L538 136 Z', '#b4513c', { stroke: '#7e382e', strokeWidth: 2 }));
+      parts.push(P('villaRoofShade', 'M333 127 L367 99 L487 99 L519 127 Z', '#cc6a4f', { opacity: 0.38 }));
+      parts.push(R('villaWall', 332, 136, 189, 56, 'url(#kairo-vl-wall)'));
+      parts.push(R('villaCap', 326, 132, 201, 7, '#e8c48e', { stroke: '#a97e51', strokeWidth: 1.5 }));
+      parts.push(R('villaBase', 328, 183, 197, 7, '#b99165'));
+      parts.push(R('villaDoor', 410, 158, 23, 34, '#5c3a2e', { rx: 11 }));
+      parts.push(R('villaDoorIn', 414, 162, 15, 30, '#3c2827', { rx: 8 }));
+      [353, 382, 463, 492].forEach((x, i) => {
+        parts.push(R('villaCol' + i, x, 145, 11, 41, '#f3dfbd', { stroke: '#b9976d', strokeWidth: 1 }));
+        parts.push(R('villaColCap' + i, x - 3, 143, 17, 4, '#fff0d1'));
+        parts.push(R('villaColBase' + i, x - 3, 181, 17, 5, '#d8ba8d'));
+      });
+      [369, 404, 445, 480].forEach((x, i) => {
+        parts.push(P('villaArch' + i, 'M' + x + ' 181 L' + x + ' 159 Q' + (x + 8) + ' 148 ' + (x + 16) + ' 159 L' + (x + 16) + ' 181 Z', '#36444e', { opacity: 0.82 }));
+        parts.push(P('villaArchFrame' + i, 'M' + (x - 1) + ' 181 L' + (x - 1) + ' 158 Q' + (x + 8) + ' 146 ' + (x + 17) + ' 158 L' + (x + 17) + ' 181', 'none', { stroke: '#f4dfba', strokeWidth: 3 }));
+      });
+      [459, 478, 497].forEach((x, i) => parts.push(R('villaWin' + i, x, 115, 10, 17, '#5c6471', { rx: 5, stroke: '#f1d9ae', strokeWidth: 1.3 })));
+      parts.push(R('villaStepA', 311, 190, 230, 5, '#e5ca9a'));
+      parts.push(R('villaStepB', 316, 195, 220, 5, '#cba777'));
+      // Small garden urns.
+      [[275, 157], [306, 157]].forEach(([x, y], i) => {
+        parts.push(P('urn' + i, 'M' + (x - 8) + ' ' + y + ' q8 8 16 0 l-2 22 h-12 Z', '#bf7a52', { stroke: '#8c533b', strokeWidth: 1 }));
+        parts.push(R('urnRim' + i, x - 10, y - 2, 20, 4, '#e2a578', { rx: 2 }));
+        parts.push(C('urnBloom' + i, x - 4, y - 9, 5, '#e58c79'));
+        parts.push(C('urnBloom2' + i, x + 3, y - 10, 4.5, '#ffcd78'));
+        parts.push(C('urnBloom3' + i, x, y - 4, 4, '#8bbd6d'));
+      });
+      // Terracotta mosaic floor with a garden border.
+      parts.push(R('floor', 0, 185, 600, 315, 'url(#kairo-vl-floor)'));
+      for (let i = 0; i < 7; i += 1) parts.push(R('floorLine' + i, 0, 203 + i * 35 + i * i * 1.4, 600, 2, '#a25e3f', { opacity: 0.33 }));
+      [35, 130, 240, 370, 480, 565].forEach((x, i) => parts.push(P('floorPersp' + i, 'M' + (x - 45 + i * 7) + ' 185 L' + (x + (i - 2.5) * 42) + ' 500', 'none', { stroke: '#a45e3d', strokeWidth: 1.1, opacity: 0.25 })));
+      // A mosaic border peeks out around the edges.
+      parts.push(P('mosaicEdge', 'M0 219 L600 219 L600 235 L0 235 Z', '#f3d28c', { opacity: 0.58 }));
+      for (let i = 0; i < 24; i += 1) {
+        parts.push(R('mosaicA' + i, 12 + i * 25, 223, 14, 8, i % 3 === 0 ? '#a84e3c' : i % 3 === 1 ? '#2f7d7a' : '#34527f', { rx: 1, opacity: 0.77 }));
+        parts.push(P('mosaicLozenge' + i, 'M' + (18 + i * 25) + ' 237 l6 5 l-6 5 l-6 -5 Z', '#f1d68f', { opacity: 0.39 }));
+      }
+      // A sun mosaic medallion underfoot in the foreground.
+      parts.push(C('floorMedallion', 302, 371, 63, 'none', { stroke: '#f4d48a', strokeWidth: 3, opacity: 0.43 }));
+      parts.push(C('floorMedallion2', 302, 371, 53, 'none', { stroke: '#396f72', strokeWidth: 2.5, opacity: 0.4, strokeDasharray: '10 6' }));
+      for (let i = 0; i < 16; i += 1) {
+        const a = i * Math.PI / 8;
+        parts.push(P('floorRay' + i, 'M' + (302 + Math.cos(a) * 22).toFixed(1) + ' ' + (371 + Math.sin(a) * 22 * 0.64).toFixed(1) + ' L' + (302 + Math.cos(a) * 47).toFixed(1) + ' ' + (371 + Math.sin(a) * 47 * 0.64).toFixed(1), 'none', { stroke: i % 2 ? '#f2cb7d' : '#3c8280', strokeWidth: 4, opacity: 0.36, strokeLinecap: 'round' }));
+      }
+      parts.push(C('floorSun', 302, 371, 17, '#f1c76c', { opacity: 0.3 }));
+      // Painted amphorae flank the courtyard.
+      [[49, 405, 1.12], [554, 403, 1.0]].forEach(([x, y, s], i) => {
+        parts.push(h('g', { key: 'amphora' + i, transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')' + (i ? ' scale(-1 1)' : '') },
+          h('ellipse', { cx: 0, cy: 55, rx: 27, ry: 7, fill: '#6d3a28', opacity: 0.25 }),
+          P('ampBody' + i, 'M-14 10 Q-29 26 -20 46 Q-8 55 5 53 Q20 50 23 31 Q24 16 11 9 Z', 'url(#kairo-vl-ampora)', { stroke: '#7f442d', strokeWidth: 1.4 }),
+          R('ampNeck' + i, -10, 1, 20, 13, '#c4774c', { rx: 3 }),
+          R('ampLip' + i, -16, -1, 32, 6, '#df9a68', { rx: 3 }),
+          P('ampHandleA' + i, 'M-10 6 Q-25 3 -24 19', 'none', { stroke: '#a25a3a', strokeWidth: 3.5 }),
+          P('ampHandleB' + i, 'M9 5 Q26 3 23 19', 'none', { stroke: '#a25a3a', strokeWidth: 3.5 }),
+          P('ampBandA' + i, 'M-23 30 Q0 36 23 29', 'none', { stroke: '#f1cf96', strokeWidth: 2.5, opacity: 0.85 }),
+          P('ampBandB' + i, 'M-19 39 Q0 44 20 37', 'none', { stroke: '#326e76', strokeWidth: 2.1, opacity: 0.7 }),
+          P('ampLeaf' + i, 'M-4 24 Q4 15 10 24 Q3 28 -4 24 Z', '#4e8666', { opacity: 0.8 })
+        ));
+      });
+      return h('svg', { className: 'kairo-backdrop kairo-backdrop-villa', viewBox: '0 0 600 500', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', focusable: 'false' },
+        h('defs', null,
+          h('linearGradient', { id: 'kairo-vl-sky', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: '#5fb8d1' }), h('stop', { offset: '58%', stopColor: '#bee9df' }), h('stop', { offset: '100%', stopColor: '#ffe6ad' })),
+          h('radialGradient', { id: 'kairo-vl-sun', cx: '38%', cy: '34%', r: '70%' }, h('stop', { offset: '0%', stopColor: '#fffde5' }), h('stop', { offset: '60%', stopColor: '#ffe289' }), h('stop', { offset: '100%', stopColor: '#f9bb59' })),
+          h('linearGradient', { id: 'kairo-vl-volcano', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: '#777c63' }), h('stop', { offset: '55%', stopColor: '#5e826c' }), h('stop', { offset: '100%', stopColor: '#477257' })),
+          h('linearGradient', { id: 'kairo-vl-wall', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: '#f8e5c3' }), h('stop', { offset: '100%', stopColor: '#e5b682' })),
+          h('linearGradient', { id: 'kairo-vl-floor', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: '#e6b57d' }), h('stop', { offset: '52%', stopColor: '#ce8e5e' }), h('stop', { offset: '100%', stopColor: '#b36d49' })),
+          h('linearGradient', { id: 'kairo-vl-ampora', x1: 0, y1: 0, x2: 1, y2: 0 }, h('stop', { offset: '0%', stopColor: '#b4653d' }), h('stop', { offset: '49%', stopColor: '#dc9262' }), h('stop', { offset: '100%', stopColor: '#984d34' }))
+        ),
+        parts
+      );
+    }
+
+    function CastleBackdrop() {
+      const R = (key, x, y, w, hh, fill, extra) => h('rect', Object.assign({ key, x, y, width: w, height: hh, fill }, extra || {}));
+      const C = (key, cx, cy, r, fill, extra) => h('circle', Object.assign({ key, cx, cy, r, fill }, extra || {}));
+      const P = (key, d, fill, extra) => h('path', Object.assign({ key, d, fill: fill || 'none' }, extra || {}));
+      const parts = [];
+      parts.push(R('sky', 0, 0, 600, 226, 'url(#kairo-cs-sky)'));
+      let seed = 93117;
+      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      for (let i = 0; i < 56; i += 1) {
+        const x = +(rnd() * 600).toFixed(1), y = +(rnd() * 196).toFixed(1);
+        parts.push(C('star' + i, x, y, i % 9 === 0 ? 1.8 : +(0.65 + rnd() * 0.9).toFixed(2), i % 4 === 0 ? '#f3d794' : '#d8d2fb', { opacity: +(0.34 + rnd() * 0.58).toFixed(2), className: 'kairo-cs-star', style: { animationDelay: (-i * 0.37).toFixed(2) + 's' } }));
+      }
+      parts.push(C('moonHalo', 463, 79, 77, 'url(#kairo-cs-halo)'));
+      parts.push(C('moon', 463, 79, 51, 'url(#kairo-cs-moon)'));
+      parts.push(C('moonCraterA', 447, 63, 9, '#c1b399', { opacity: 0.48 }));
+      parts.push(C('moonCraterB', 476, 91, 12, '#bcae92', { opacity: 0.43 }));
+      parts.push(C('moonCraterC', 473, 53, 5, '#b4a58a', { opacity: 0.4 }));
+      parts.push(C('moonCraterD', 438, 99, 5, '#b4a58a', { opacity: 0.34 }));
+      parts.push(P('moonCloud', 'M399 103 Q420 89 442 98 Q458 83 481 96 Q507 81 532 99 Q514 109 489 104 Q459 117 432 108 Q416 111 399 103 Z', '#42316b', { opacity: 0.68 }));
+      // The distant keep on the crag.
+      const tower = (key, x, top, w, bottom, roofH, color) => {
+        const mid = x + w / 2;
+        parts.push(P(key + 'Body', 'M' + x + ' ' + bottom + ' L' + x + ' ' + top + ' H' + (x + w) + ' V' + bottom + ' Z', color || '#1e1737', { stroke: '#3f315c', strokeWidth: 1 }));
+        parts.push(P(key + 'Roof', 'M' + (x - 5) + ' ' + top + ' L' + mid + ' ' + (top - roofH) + ' L' + (x + w + 5) + ' ' + top + ' Z', '#32264e', { stroke: '#5b487e', strokeWidth: 1 }));
+        parts.push(R(key + 'Window', mid - 3.3, top + 15, 6.6, 13, '#f8c865', { rx: 3.3, opacity: 0.87, className: 'kairo-cs-window' }));
+        parts.push(P(key + 'WindowCap', 'M' + (mid - 5.2) + ' ' + (top + 17) + ' Q' + mid + ' ' + (top + 8) + ' ' + (mid + 5.2) + ' ' + (top + 17) + ' Z', '#f8c865', { opacity: 0.83 }));
+      };
+      parts.push(P('crag', 'M0 222 Q43 194 97 215 Q162 180 231 212 Q309 180 372 211 Q451 184 518 208 Q560 195 600 216 L600 242 L0 242 Z', '#1b1530'));
+      tower('keepA', 28, 137, 50, 228, 38);
+      tower('keepB', 84, 109, 58, 232, 46);
+      tower('keepC', 143, 155, 37, 229, 28);
+      tower('keepD', 503, 126, 47, 230, 40);
+      tower('keepE', 552, 156, 37, 230, 28);
+      parts.push(P('keepWall', 'M101 165 H526 V237 H101 Z', '#1a1630', { stroke: '#3c2e56', strokeWidth: 1 }));
+      for (let i = 0; i < 13; i += 1) parts.push(R('crenel' + i, 104 + i * 33, 156, 21, 13, '#1a1630'));
+      [140, 186, 234, 290, 344, 399, 451, 489].forEach((x, i) => {
+        parts.push(P('keepWin' + i, 'M' + x + ' 206 L' + x + ' 193 Q' + (x + 5) + ' 184 ' + (x + 10) + ' 193 L' + (x + 10) + ' 206 Z', i % 3 === 0 ? '#f3b85d' : '#835aad', { opacity: 0.7 }));
+      });
+      parts.push(R('gate', 279, 186, 42, 50, '#120e24', { rx: 21 }));
+      parts.push(P('gateBars', 'M290 187 V235 M300 181 V236 M310 187 V235 M281 211 H319', 'none', { stroke: '#59436f', strokeWidth: 2, opacity: 0.75 }));
+      // A huge ogive window on the west wall, patterned like stained glass.
+      parts.push(P('windowFrame', 'M55 186 V100 Q56 58 106 34 Q157 58 158 100 V186 Z', '#35254b', { stroke: '#b18b57', strokeWidth: 3 }));
+      parts.push(P('windowGlass', 'M64 181 V101 Q66 66 106 46 Q147 66 149 101 V181 Z', 'url(#kairo-cs-glass)'));
+      parts.push(P('windowMullionA', 'M106 44 V181 M64 104 H149 M80 79 Q107 105 134 79 M81 146 Q106 125 133 146', 'none', { stroke: '#251b39', strokeWidth: 3 }));
+      parts.push(P('windowRose', 'M106 67 Q120 82 106 96 Q92 82 106 67 Z', '#e7a356', { opacity: 0.74 }));
+      parts.push(C('windowRosette', 106, 128, 12, '#6c48a4', { opacity: 0.8, stroke: '#e5bd67', strokeWidth: 2 }));
+      parts.push(P('windowCurtainL', 'M55 104 Q67 127 58 174 Q42 158 49 114 Z', '#4f244f', { opacity: 0.84 }));
+      parts.push(P('windowCurtainR', 'M157 104 Q145 127 154 174 Q170 158 163 114 Z', '#4f244f', { opacity: 0.84 }));
+      // Stone columns, candelabras and wall sconces.
+      [0, 578].forEach((x, i) => {
+        parts.push(R('stone' + i, x, 77, 22, 176, 'url(#kairo-cs-stone)'));
+        parts.push(R('stoneCap' + i, x - 4, 72, 30, 9, '#514068', { rx: 2 }));
+        parts.push(R('stoneBase' + i, x - 4, 248, 30, 12, '#473659', { rx: 2 }));
+        parts.push(P('crack' + i, 'M' + (x + 6) + ' 96 l6 11 l-4 9 l8 12 l-3 10', 'none', { stroke: '#221932', strokeWidth: 1.4, opacity: 0.8 }));
+      });
+      [[219, 115], [560, 119]].forEach(([x, y], i) => {
+        parts.push(h('g', { key: 'sconce' + i },
+          C('torchGlow' + i, x, y - 8, 32, 'url(#kairo-cs-torch)'),
+          R('sconceArm' + i, x - 3, y, 6, 20, '#765939', { rx: 2 }),
+          P('sconceCup' + i, 'M' + (x - 12) + ' ' + y + ' h24 l-6 8 h-12 Z', '#a57b4c'),
+          P('flameA' + i, 'M' + x + ' ' + (y - 19) + ' Q' + (x + 9) + ' ' + (y - 8) + ' ' + x + ' ' + (y + 1) + ' Q' + (x - 9) + ' ' + (y - 8) + ' ' + x + ' ' + (y - 19) + ' Z', '#ffba4e', { className: 'kairo-cs-flame' }),
+          P('flameB' + i, 'M' + x + ' ' + (y - 11) + ' Q' + (x + 4) + ' ' + (y - 5) + ' ' + x + ' ' + (y + 1) + ' Q' + (x - 4) + ' ' + (y - 5) + ' ' + x + ' ' + (y - 11) + ' Z', '#fff0a8', { className: 'kairo-cs-flame' })
+        ));
+      });
+      // Gloomy flagstone floor and crimson runner.
+      parts.push(R('floor', 0, 225, 600, 275, 'url(#kairo-cs-floor)'));
+      for (let i = 0; i < 7; i += 1) parts.push(R('floorLine' + i, 0, 245 + i * 37 + i * i * 1.35, 600, 2, '#5e4b88', { opacity: 0.31 }));
+      [40, 145, 260, 395, 510, 574].forEach((x, i) => parts.push(P('floorPersp' + i, 'M' + (x - 42 + i * 6) + ' 225 L' + (x + (i - 2.5) * 44) + ' 500', 'none', { stroke: '#59487d', strokeWidth: 1.1, opacity: 0.25 })));
+      parts.push(P('runnerEdge', 'M254 225 L346 225 L414 500 L186 500 Z', '#ad7e4d', { opacity: 0.86 }));
+      parts.push(P('runner', 'M261 225 L339 225 L400 500 L201 500 Z', 'url(#kairo-cs-runner)'));
+      parts.push(P('runnerPatternL', 'M264 225 L205 500', 'none', { stroke: '#f1cc7a', strokeWidth: 2.5, strokeDasharray: '11 7', opacity: 0.76 }));
+      parts.push(P('runnerPatternR', 'M336 225 L396 500', 'none', { stroke: '#f1cc7a', strokeWidth: 2.5, strokeDasharray: '11 7', opacity: 0.76 }));
+      [270, 331, 410, 472].forEach((y, i) => {
+        parts.push(P('runnerDiamond' + i, 'M300 ' + (y - 15) + ' L314 ' + y + ' L300 ' + (y + 15) + ' L286 ' + y + ' Z', 'none', { stroke: '#c39b62', strokeWidth: 1.7, opacity: 0.4 }));
+        parts.push(C('runnerGem' + i, 300, y, 4, '#b29055', { opacity: 0.3 }));
+      });
+      // Iron chandelier with glowing candles.
+      parts.push(R('chandChain', 300, 0, 3, 43, '#7d6c91'));
+      parts.push(P('chandFrame', 'M237 69 Q300 96 363 69 M250 65 Q300 82 350 65', 'none', { stroke: '#6c5a83', strokeWidth: 3.2, strokeLinecap: 'round' }));
+      for (let i = 0; i < 5; i += 1) {
+        const x = 245 + i * 27.5, y = 69 - Math.sin((i / 4) * Math.PI) * 0 + (i === 1 || i === 3 ? 6 : i === 2 ? 11 : 0);
+        parts.push(C('chandGlow' + i, x, y - 4, 15, '#ffb74d', { opacity: 0.13, className: 'kairo-cs-candle-glow' }));
+        parts.push(R('chandCandle' + i, x - 2, y - 9, 4, 13, '#e5d1a1', { rx: 1.5 }));
+        parts.push(P('chandFlame' + i, 'M' + x + ' ' + (y - 19) + ' Q' + (x + 4) + ' ' + (y - 12) + ' ' + x + ' ' + (y - 8) + ' Q' + (x - 4) + ' ' + (y - 12) + ' ' + x + ' ' + (y - 19) + ' Z', '#ffd36b', { className: 'kairo-cs-flame' }));
+      }
+      // Cobwebs frame the corners.
+      parts.push(P('webL', 'M0 226 L91 225 M0 206 L75 225 M0 184 L51 225 M0 166 L25 225 M45 225 Q22 201 0 204 M63 225 Q36 183 0 178', 'none', { stroke: '#a59bc8', strokeWidth: 0.9, opacity: 0.32 }));
+      parts.push(P('webR', 'M600 228 L520 227 M600 207 L540 227 M600 186 L558 227 M600 168 L576 227 M555 227 Q575 200 600 200 M538 227 Q565 181 600 181', 'none', { stroke: '#a59bc8', strokeWidth: 0.9, opacity: 0.29 }));
+      // A little sleeping gargoyle on the ledge.
+      parts.push(h('g', { key: 'gargoyle', transform: 'translate(173 203)' },
+        P('gargBody', 'M-18 0 Q-16 -17 -1 -17 Q13 -17 18 0 Z', '#534566', { stroke: '#7c6a96', strokeWidth: 1 }),
+        P('gargEarA', 'M-10 -15 L-14 -27 L-3 -19 Z', '#624f7e'),
+        P('gargEarB', 'M6 -16 L11 -27 L14 -13 Z', '#624f7e'),
+        C('gargEyeA', -5, -8, 1.7, '#ffd87d'),
+        C('gargEyeB', 5, -8, 1.7, '#ffd87d'),
+        P('gargWing', 'M5 -8 Q26 -20 28 -1 Q17 -5 15 1 Z', '#3d315c', { opacity: 0.9 })
+      ));
+      return h('svg', { className: 'kairo-backdrop kairo-backdrop-castle', viewBox: '0 0 600 500', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', focusable: 'false' },
+        h('defs', null,
+          h('linearGradient', { id: 'kairo-cs-sky', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: '#09071e' }), h('stop', { offset: '58%', stopColor: '#1b163f' }), h('stop', { offset: '100%', stopColor: '#433064' })),
+          h('radialGradient', { id: 'kairo-cs-halo', cx: '50%', cy: '50%', r: '50%' }, h('stop', { offset: '0%', stopColor: '#b898f0', stopOpacity: 0.35 }), h('stop', { offset: '100%', stopColor: '#b898f0', stopOpacity: 0 })),
+          h('radialGradient', { id: 'kairo-cs-moon', cx: '37%', cy: '31%', r: '74%' }, h('stop', { offset: '0%', stopColor: '#fff9d8' }), h('stop', { offset: '65%', stopColor: '#e7d7a1' }), h('stop', { offset: '100%', stopColor: '#bdab83' })),
+          h('linearGradient', { id: 'kairo-cs-glass', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: '#7c4ca8' }), h('stop', { offset: '50%', stopColor: '#39548d' }), h('stop', { offset: '100%', stopColor: '#6a355f' })),
+          h('linearGradient', { id: 'kairo-cs-stone', x1: 0, y1: 0, x2: 1, y2: 0 }, h('stop', { offset: '0%', stopColor: '#2d2444' }), h('stop', { offset: '50%', stopColor: '#5a476f' }), h('stop', { offset: '100%', stopColor: '#2b2240' })),
+          h('radialGradient', { id: 'kairo-cs-torch', cx: '50%', cy: '50%', r: '50%' }, h('stop', { offset: '0%', stopColor: '#ffb659', stopOpacity: 0.5 }), h('stop', { offset: '100%', stopColor: '#f58848', stopOpacity: 0 })),
+          h('linearGradient', { id: 'kairo-cs-floor', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: '#40325d' }), h('stop', { offset: '58%', stopColor: '#2f264b' }), h('stop', { offset: '100%', stopColor: '#251d40' })),
+          h('linearGradient', { id: 'kairo-cs-runner', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: '0%', stopColor: '#7c354c' }), h('stop', { offset: '100%', stopColor: '#3f203d' }))
+        ),
+        parts
+      );
+    }
+
     function Backdrop({ scene }) {
       if (scene === 'cyber') return h(CyberBackdrop);
       if (scene === 'ocean') return h(OceanBackdrop);
       if (scene === 'space') return h(SpaceBackdrop);
+      if (scene === 'court') return h(CourtBackdrop);
+      if (scene === 'villa') return h(VillaBackdrop);
+      if (scene === 'castle') return h(CastleBackdrop);
       return h(StudioBackdrop);
     }
 
@@ -2461,6 +3314,47 @@ window.__ModuleLoader__.load({
           }))
         );
       }
+      if (scene === 'court') {
+        return h('div', { className: 'kairo-scene-fx kairo-fx-court', 'aria-hidden': 'true' },
+          Array.from({ length: 14 }, (_, i) => h('i', {
+            key: 'glint' + i, className: 'kairo-ct-glint',
+            style: { left: ((i * 37 + 9) % 95) + '%', top: ((i * 29 + 11) % 82) + '%', animationDelay: (-i * 0.71).toFixed(2) + 's', animationDuration: (4.2 + (i % 5) * 0.75).toFixed(2) + 's' },
+          })),
+          Array.from({ length: 6 }, (_, i) => h('i', {
+            key: 'petal' + i, className: 'kairo-ct-petal',
+            style: { left: (6 + i * 16) + '%', animationDelay: (-i * 2.3).toFixed(1) + 's', animationDuration: (11 + (i % 3) * 2.4) + 's' },
+          })),
+          h('span', { key: 'sweep', className: 'kairo-ct-sweep' })
+        );
+      }
+      if (scene === 'villa') {
+        return h('div', { className: 'kairo-scene-fx kairo-fx-villa', 'aria-hidden': 'true' },
+          h('span', { key: 'beamA', className: 'kairo-vl-beam kairo-vl-beam-a' }),
+          h('span', { key: 'beamB', className: 'kairo-vl-beam kairo-vl-beam-b' }),
+          Array.from({ length: 8 }, (_, i) => h('i', {
+            key: 'leaf' + i, className: 'kairo-vl-leaf',
+            style: { left: ((i * 37 + 5) % 88) + '%', animationDelay: (-i * 1.85).toFixed(2) + 's', animationDuration: (10.5 + (i % 4) * 1.8).toFixed(1) + 's' },
+          })),
+          Array.from({ length: 10 }, (_, i) => h('i', {
+            key: 'pollen' + i, className: 'kairo-vl-pollen',
+            style: { left: ((i * 43 + 15) % 95) + '%', top: ((i * 27 + 14) % 80) + '%', animationDelay: (-i * 0.92).toFixed(2) + 's' },
+          }))
+        );
+      }
+      if (scene === 'castle') {
+        return h('div', { className: 'kairo-scene-fx kairo-fx-castle', 'aria-hidden': 'true' },
+          h('span', { key: 'mistA', className: 'kairo-cs-mist kairo-cs-mist-a' }),
+          h('span', { key: 'mistB', className: 'kairo-cs-mist kairo-cs-mist-b' }),
+          Array.from({ length: 12 }, (_, i) => h('i', {
+            key: 'wisp' + i, className: 'kairo-cs-wisp',
+            style: { left: ((i * 41 + 11) % 94) + '%', bottom: ((i * 13 + 3) % 46) + '%', animationDelay: (-i * 1.1).toFixed(2) + 's', animationDuration: (7.5 + (i % 4) * 1.4).toFixed(1) + 's' },
+          })),
+          [[6, 17, 'a'], [65, 22, 'b'], [32, 35, 'c']].map(([left, top, suffix], i) => h('span', {
+            key: 'bat' + i, className: 'kairo-cs-batfx kairo-cs-batfx-' + suffix,
+            style: { left: left + '%', top: top + '%', animationDelay: (-i * 1.9).toFixed(1) + 's' },
+          }, '🦇'))
+        );
+      }
       return h('div', { className: 'kairo-scene-fx kairo-fx-morning', 'aria-hidden': 'true' },
         h('span', { className: 'kairo-sunbeam kairo-sunbeam-a' }),
         h('span', { className: 'kairo-sunbeam kairo-sunbeam-b' }),
@@ -2479,7 +3373,8 @@ window.__ModuleLoader__.load({
       const route = direct ? '· ' + t('teamDirect') : '↳ ' + parentName;
       const fullRoute = direct ? t('teamDirect') : t('teamReportsTo', { name: parentName });
       const depth = node.orgDepth || 1;
-      const title = personaTitle(node, t);
+      const world = normalizeScene(scene || 'studio');
+      const title = displayRole(node, world, t);
       const shared = { byId, t, selectedId, hoveredId, transients, flash, registerRef, onSelect, onHoverAgent, onLeaveAgent, onShowTip, onHideTip, onOpenHistory, scene };
       return h('section', {
         className: 'kairo-team ' + (entry.children.length ? 'is-branch' : 'is-leaf') + (direct ? ' is-direct' : ' is-nested'),
@@ -2508,7 +3403,7 @@ window.__ModuleLoader__.load({
     function Dossier({ node, snapshot, agents, byId, nameOf, t, now, onBack, pinned = false, onPin, onOpenHistory, scene = 'studio' }) {
       if (!node) return null;
       const world = normalizeScene(scene || 'studio');
-      const form = worldForm(node.colorIndex || 0, world, t);
+      const form = worldForm(node.colorIndex || 0, world, t, node);
       const cur = node.current || {};
       const info = agentBubbleInfo(node, t);
       const meaning = currentMeaning(node, t);
@@ -2522,7 +3417,7 @@ window.__ModuleLoader__.load({
         if (index) chainParts.push(h('span', { key: a.id + '-arrow', className: 'kairo-chain-arrow', 'aria-hidden': 'true' }, '›'));
         chainParts.push(h('button', {
           key: a.id, type: 'button', className: 'kairo-chain-chip' + (a.id === node.id ? ' is-current' : ''),
-          onClick: () => onPin(a.id), title: displayName(a, t) + ' · ' + personaTitle(a, t),
+          onClick: () => onPin(a.id), title: displayName(a, t) + ' · ' + displayRole(a, world, t),
           'aria-current': a.id === node.id ? 'true' : undefined,
         }, (a.isRoot ? '🏪 ' : '') + displayName(a, t)));
       });
@@ -2548,12 +3443,12 @@ window.__ModuleLoader__.load({
           ),
           h('div', { className: 'kairo-dossier-person' },
             h('div', { className: 'kairo-dossier-avatar' },
-              h(PixelPerson, { variant: node.colorIndex || 0, state: info.working ? 'working' : 'idle', isRoot: node.isRoot, scene: world })
+              h(PixelPerson, { variant: node.colorIndex || 0, state: info.working ? 'working' : 'idle', isRoot: node.isRoot, scene: world, depth: node.orgDepth || 1, reports: node.childCount || 0 })
             ),
             h('div', { className: 'kairo-dossier-name' },
-              h('strong', { title: personaTitle(node, t) + ' · DSH: ' + (node.name || nameOf(node.id)) }, displayName(node, t)),
+              h('strong', { title: displayRole(node, world, t) + ' · DSH: ' + (node.name || nameOf(node.id)) }, displayName(node, t)),
               h('small', { title: clean(node.path || node.name || '', 80) },
-                personaTitle(node, t),
+                displayRole(node, world, t),
                 form ? h('span', { className: 'kairo-world-form' }, ' · ' + form) : null
               )
             ),
@@ -2629,7 +3524,7 @@ window.__ModuleLoader__.load({
       const cur = node.current || {};
       const info = agentBubbleInfo(node, t);
       const meaning = currentMeaning(node, t);
-      const form = worldForm(node.colorIndex || 0, world, t);
+      const form = worldForm(node.colorIndex || 0, world, t, node);
       const parent = node.orgParentId ? byId.get(node.orgParentId) : null;
       const rank = node.isRoot
         ? t('hoverRootRank')
@@ -2649,7 +3544,7 @@ window.__ModuleLoader__.load({
         ),
         h('div', { className: 'kairo-hovercard-name' },
           h('span', null, displayName(node, t)),
-          h('small', null, personaTitle(node, t), form ? ' · ' + form : '')
+          h('small', null, displayRole(node, world, t), form ? ' · ' + form : '')
         ),
         h('div', { className: 'kairo-hovercard-rank' }, '🌿 ' + rank),
         h('div', { className: 'kairo-hovercard-main' },
@@ -3299,6 +4194,226 @@ window.__ModuleLoader__.load({
 .kairo-pill:not([data-scene="studio"]) .kairo-pill-text small { color: var(--k-title-sub); }
 .kairo-pill:not([data-scene="studio"]):hover { border-color: var(--k-accent2); box-shadow: 0 5px 0 rgba(0, 0, 0, .45), 0 0 28px var(--k-glow), 0 14px 28px rgba(0, 0, 0, .32); }
 
+/* ---- Three ceremonial worlds: Jade Court, Laurel Villa and Duskfall Keep ---- */
+.kairo-panel[data-scene="court"], .kairo-hovercard[data-scene="court"], .kairo-pill[data-scene="court"] { --k-bg: #1d0d0d; --k-bg2: #341414; --k-panel-border: #803b1e; --k-title-a: #aa2b23; --k-title-b: #6f1c1b; --k-title-border: #dca83f; --k-title-text: #fff1bd; --k-title-sub: #ffd993; --k-text: #fff4dc; --k-muted: #cbb79b; --k-accent: #f7c95c; --k-accent-ink: #352008; --k-accent2: #61c9b3; --k-card: rgba(42, 19, 18, .91); --k-card-edge: #855749; --k-field: #180a0a; --k-field-text: #fff0d4; --k-border-soft: #6f4034; --k-glow: rgba(247, 192, 83, .19); --k-root-name: #ffe3a3; --k-root-name-border: #f0b94e; --k-root-name-text: #42200d; --k-dossier-bg: #24110f; --k-dossier-border: #9b5631; --k-toolbar-bg: #2a1311; --k-toolbar-border: #7c4831; --k-ticker-bg: #1b0c0c; --k-avatar-bg: #f8dca9; --k-name-bg: #fff0d0; --k-name-border: #ca8a53; --k-name-text: #422114; --k-name-muted: #80543a; --k-worker-glow: rgba(251, 203, 92, .2); --k-foot-line: rgba(176, 117, 68, .34); --k-org-edge: #8a513f; --k-state-a: #62261d; --k-state-b: #1a0c0b; --k-control: rgba(255, 237, 204, .08); --k-control-border: rgba(247, 201, 92, .34); --k-hover: rgba(247, 201, 92, .15); --k-chip-bg: rgba(247, 201, 92, .11); --k-chip-border: rgba(247, 201, 92, .45); --k-org-bg: rgba(35, 15, 15, .87); --k-run-bg: rgba(247, 201, 92, .17); --k-run-text: #ffe7a6; --k-run-edge: #e9b950; --k-done-bg: rgba(97, 201, 179, .17); --k-done-text: #c4f7e7; --k-done-edge: #63bfae; --k-pause-on: #94701b; }
+.kairo-panel[data-scene="villa"], .kairo-hovercard[data-scene="villa"], .kairo-pill[data-scene="villa"] { --k-bg: #2b130d; --k-bg2: #512719; --k-panel-border: #86462b; --k-title-a: #cc6031; --k-title-b: #8a361f; --k-title-border: #efbc6e; --k-title-text: #fff6dc; --k-title-sub: #ffe4b8; --k-text: #fff3df; --k-muted: #d9bca0; --k-accent: #c9e27c; --k-accent-ink: #293108; --k-accent2: #77d8e2; --k-card: rgba(64, 29, 19, .88); --k-card-edge: #995a3c; --k-field: #26110b; --k-field-text: #fff2dc; --k-border-soft: #7c4430; --k-glow: rgba(255, 156, 76, .22); --k-root-name: #fff1c7; --k-root-name-border: #e9b669; --k-root-name-text: #592d15; --k-dossier-bg: #32160e; --k-dossier-border: #a26039; --k-toolbar-bg: #2c130c; --k-toolbar-border: #86432a; --k-ticker-bg: #25100b; --k-avatar-bg: #f6dba6; --k-name-bg: #fff2d4; --k-name-border: #ce8d62; --k-name-text: #492414; --k-name-muted: #84583e; --k-worker-glow: rgba(255, 174, 88, .21); --k-foot-line: rgba(170, 102, 68, .34); --k-org-edge: #91543d; --k-state-a: #74331b; --k-state-b: #28110b; --k-control: rgba(255, 239, 209, .08); --k-control-border: rgba(233, 182, 105, .32); --k-hover: rgba(255, 212, 141, .15); --k-chip-bg: rgba(201, 226, 124, .11); --k-chip-border: rgba(201, 226, 124, .43); --k-org-bg: rgba(48, 20, 13, .86); --k-run-bg: rgba(201, 226, 124, .16); --k-run-text: #f1f6ca; --k-run-edge: #c9e27c; --k-done-bg: rgba(119, 216, 226, .17); --k-done-text: #cbf7fb; --k-done-edge: #75cbd5; --k-pause-on: #718934; }
+.kairo-panel[data-scene="castle"], .kairo-hovercard[data-scene="castle"], .kairo-pill[data-scene="castle"] { --k-bg: #0d0812; --k-bg2: #21101e; --k-panel-border: #55243a; --k-title-a: #55172f; --k-title-b: #260d1c; --k-title-border: #9b4057; --k-title-text: #ffe6d7; --k-title-sub: #e6b9c0; --k-text: #f9e9e6; --k-muted: #cbaeba; --k-accent: #ff7a69; --k-accent-ink: #2a0a12; --k-accent2: #a8e0c0; --k-card: rgba(26, 12, 27, .91); --k-card-edge: #70405b; --k-field: #140a19; --k-field-text: #fff2ed; --k-border-soft: #54314a; --k-glow: rgba(203, 61, 91, .26); --k-root-name: #ffd8ce; --k-root-name-border: #b96572; --k-root-name-text: #3d1424; --k-dossier-bg: #160b1a; --k-dossier-border: #703952; --k-toolbar-bg: #170b1c; --k-toolbar-border: #592b44; --k-ticker-bg: #110915; --k-avatar-bg: #d8c1ce; --k-name-bg: #2c1630; --k-name-border: #8f5878; --k-name-text: #ffe3df; --k-name-muted: #d5acb6; --k-worker-glow: rgba(255, 108, 105, .17); --k-foot-line: rgba(134, 76, 102, .33); --k-org-edge: #75455e; --k-state-a: #441428; --k-state-b: #0b0711; --k-control: rgba(255, 226, 222, .075); --k-control-border: rgba(255, 168, 157, .27); --k-hover: rgba(255, 168, 157, .13); --k-chip-bg: rgba(168, 224, 192, .09); --k-chip-border: rgba(168, 224, 192, .39); --k-org-bg: rgba(18, 8, 23, .88); --k-run-bg: rgba(255, 122, 105, .17); --k-run-text: #ffdfd3; --k-run-edge: #eb8c83; --k-done-bg: rgba(168, 224, 192, .15); --k-done-text: #c6f7df; --k-done-edge: #88c3ac; --k-pause-on: #8a3045; }
+
+.kairo-panel[data-scene="court"] .kairo-bubble { background: #fff2d1; border-color: #a96325; color: #43230d; box-shadow: 0 2px 0 rgba(63, 29, 10, .24), 0 0 13px rgba(255, 209, 105, .16); }
+.kairo-panel[data-scene="court"] .kairo-bubble::after { background: #fff2d1; border-color: #a96325; }
+.kairo-panel[data-scene="court"] .kairo-bubble.tone-idle { background: #e8dcc6; border-color: #9b8169; color: #62503d; }
+.kairo-panel[data-scene="court"] .kairo-bubble.tone-idle::after { background: #e8dcc6; border-color: #9b8169; }
+.kairo-panel[data-scene="court"] .kairo-bubble.tone-done { background: #dff3e4; border-color: #488d75; color: #154f3c; }
+.kairo-panel[data-scene="court"] .kairo-bubble.tone-done::after { background: #dff3e4; border-color: #488d75; }
+.kairo-panel[data-scene="court"] .kairo-bubble.tone-error { background: #ffe0d3; border-color: #bd5b40; color: #7b2618; }
+.kairo-panel[data-scene="court"] .kairo-bubble.tone-error::after { background: #ffe0d3; border-color: #bd5b40; }
+.kairo-panel[data-scene="court"] .kairo-bubble.tone-assign { background: #ffe3a0; border-color: #ba7b20; color: #583308; }
+.kairo-panel[data-scene="court"] .kairo-bubble.tone-assign::after { background: #ffe3a0; border-color: #ba7b20; }
+.kairo-panel[data-scene="court"] .kairo-bubble.tone-report { background: #d6f3e8; border-color: #368e7d; color: #114c44; }
+.kairo-panel[data-scene="court"] .kairo-bubble.tone-report::after { background: #d6f3e8; border-color: #368e7d; }
+.kairo-panel[data-scene="court"] .kairo-bubble.tone-chat { background: #f3ddf0; border-color: #a76c9b; color: #60355a; }
+.kairo-panel[data-scene="court"] .kairo-bubble.tone-chat::after { background: #f3ddf0; border-color: #a76c9b; }
+
+.kairo-panel[data-scene="villa"] .kairo-bubble { background: #fff3dc; border-color: #995025; color: #4b2411; box-shadow: 0 2px 0 rgba(63, 26, 10, .25), 0 0 13px rgba(255, 178, 95, .15); }
+.kairo-panel[data-scene="villa"] .kairo-bubble::after { background: #fff3dc; border-color: #995025; }
+.kairo-panel[data-scene="villa"] .kairo-bubble.tone-idle { background: #ecdcc8; border-color: #a98a70; color: #6e5340; }
+.kairo-panel[data-scene="villa"] .kairo-bubble.tone-idle::after { background: #ecdcc8; border-color: #a98a70; }
+.kairo-panel[data-scene="villa"] .kairo-bubble.tone-done { background: #e5f1d0; border-color: #7b9748; color: #3f5420; }
+.kairo-panel[data-scene="villa"] .kairo-bubble.tone-done::after { background: #e5f1d0; border-color: #7b9748; }
+.kairo-panel[data-scene="villa"] .kairo-bubble.tone-error { background: #ffe0cf; border-color: #c26243; color: #782a17; }
+.kairo-panel[data-scene="villa"] .kairo-bubble.tone-error::after { background: #ffe0cf; border-color: #c26243; }
+.kairo-panel[data-scene="villa"] .kairo-bubble.tone-assign { background: #ffe2a1; border-color: #b67723; color: #563108; }
+.kairo-panel[data-scene="villa"] .kairo-bubble.tone-assign::after { background: #ffe2a1; border-color: #b67723; }
+.kairo-panel[data-scene="villa"] .kairo-bubble.tone-report { background: #dff4e5; border-color: #458f78; color: #145043; }
+.kairo-panel[data-scene="villa"] .kairo-bubble.tone-report::after { background: #dff4e5; border-color: #458f78; }
+.kairo-panel[data-scene="villa"] .kairo-bubble.tone-chat { background: #f1e4f8; border-color: #a67fba; color: #5f3b73; }
+.kairo-panel[data-scene="villa"] .kairo-bubble.tone-chat::after { background: #f1e4f8; border-color: #a67fba; }
+
+.kairo-panel[data-scene="castle"] .kairo-bubble { background: #24101b; border-color: #e6a65a; color: #ffe8c1; box-shadow: 0 2px 0 rgba(0, 0, 0, .38), 0 0 14px rgba(255, 153, 92, .14); }
+.kairo-panel[data-scene="castle"] .kairo-bubble::after { background: #24101b; border-color: #e6a65a; }
+.kairo-panel[data-scene="castle"] .kairo-bubble.tone-idle { background: #17101c; border-color: #756679; color: #cdc0d2; }
+.kairo-panel[data-scene="castle"] .kairo-bubble.tone-idle::after { background: #17101c; border-color: #756679; }
+.kairo-panel[data-scene="castle"] .kairo-bubble.tone-done { background: #122f29; border-color: #74d5ad; color: #c9ffe8; }
+.kairo-panel[data-scene="castle"] .kairo-bubble.tone-done::after { background: #122f29; border-color: #74d5ad; }
+.kairo-panel[data-scene="castle"] .kairo-bubble.tone-error { background: #3e111b; border-color: #ff766c; color: #ffd9d2; }
+.kairo-panel[data-scene="castle"] .kairo-bubble.tone-error::after { background: #3e111b; border-color: #ff766c; }
+.kairo-panel[data-scene="castle"] .kairo-bubble.tone-assign { background: #342110; border-color: #ffc265; color: #ffebc4; }
+.kairo-panel[data-scene="castle"] .kairo-bubble.tone-assign::after { background: #342110; border-color: #ffc265; }
+.kairo-panel[data-scene="castle"] .kairo-bubble.tone-report { background: #1b243a; border-color: #9ab8ed; color: #dceaff; }
+.kairo-panel[data-scene="castle"] .kairo-bubble.tone-report::after { background: #1b243a; border-color: #9ab8ed; }
+.kairo-panel[data-scene="castle"] .kairo-bubble.tone-chat { background: #2f1733; border-color: #d58dca; color: #fad9f3; }
+.kairo-panel[data-scene="castle"] .kairo-bubble.tone-chat::after { background: #2f1733; border-color: #d58dca; }
+
+/* Different desks, different seating charts: the emperor holds court from the dais, the dominus lounges on the right terrace, and the butler receives reports from below the gallery. */
+.kairo-panel[data-scene="court"] .kairo-root-zone { left: 28%; right: 28%; top: 0.5%; bottom: auto; width: auto; align-items: flex-start; justify-content: center; }
+.kairo-panel[data-scene="court"] .kairo-root-zone .kairo-root-worker { padding-top: 4px; padding-bottom: 16px; }
+.kairo-panel[data-scene="court"] .kairo-agents-zone { left: 1.8%; right: 1.8%; top: 29%; bottom: 1.2%; padding: 2px 4px 5px; }
+.kairo-panel[data-scene="court"] .kairo-org.is-dense .kairo-worker { padding-top: 2px; padding-bottom: 16px; }
+.kairo-panel[data-scene="court"] .kairo-org.is-wide:not(.is-deep) { column-count: 3; column-gap: 9px; }
+.kairo-panel[data-scene="court"] .kairo-desk { border-color: #d1a04c; background: linear-gradient(#9a2f2a 0, #9a2f2a 6px, #651e25 6px, #4c1924 100%); box-shadow: inset 0 2px 0 rgba(255, 220, 142, .52), 0 3px 0 rgba(26, 10, 12, .4); }
+.kairo-panel[data-scene="court"] .kairo-monitor { background: #1b4a42; border-color: #d9b15d; box-shadow: 0 0 0 1px #75411f, 0 1px 0 rgba(0, 0, 0, .3); }
+.kairo-panel[data-scene="court"] .kairo-monitor > i { background: linear-gradient(135deg, #fff0b5, #d7a64e 46%, #ffe4a1); box-shadow: 0 0 0 1px #845122; }
+.kairo-panel[data-scene="court"] .kairo-monitor > b { background: #8d592b; }
+.kairo-panel[data-scene="court"] .kairo-mug { background: #e9bd64; border-color: #82501e; }
+.kairo-panel[data-scene="court"] .kairo-mug::after { border-color: #82501e; }
+
+.kairo-panel[data-scene="villa"] .kairo-root-zone { left: auto; right: 1.8%; top: 10%; bottom: auto; width: 29%; align-items: flex-start; justify-content: center; }
+.kairo-panel[data-scene="villa"] .kairo-agents-zone { left: 1.8%; right: 32%; top: 11%; bottom: 2.2%; }
+.kairo-panel[data-scene="villa"] .kairo-org.is-wide:not(.is-deep):not(.is-single) { column-count: 2; column-gap: 8px; }
+.kairo-panel[data-scene="villa"] .kairo-desk { border-color: #713e25; background: linear-gradient(#e4b47a 0, #e4b47a 6px, #b86d45 6px, #9b5432 100%); box-shadow: inset 0 2px 0 rgba(255, 236, 198, .52), 0 3px 0 rgba(49, 20, 10, .3); }
+.kairo-panel[data-scene="villa"] .kairo-monitor { background: #913f2e; border-color: #54281c; box-shadow: 0 0 0 1px #d7974b, 0 1px 0 rgba(0, 0, 0, .24); }
+.kairo-panel[data-scene="villa"] .kairo-monitor > i { background: linear-gradient(135deg, #fff2c3, #f0c36a 42%, #8dd4c3); box-shadow: 0 0 0 1px #5c2d1e; }
+.kairo-panel[data-scene="villa"] .kairo-monitor > b { background: #693321; }
+.kairo-panel[data-scene="villa"] .kairo-mug { background: #d68a54; border-color: #64311f; }
+.kairo-panel[data-scene="villa"] .kairo-mug::after { border-color: #64311f; }
+.kairo-panel[data-scene="villa"] .kairo-keyboard { background: repeating-linear-gradient(90deg, #f3dcae 0 3px, #b18c67 3px 4px); border-color: #704329; }
+
+.kairo-panel[data-scene="castle"] .kairo-root-zone { left: 35%; right: 35%; top: auto; bottom: 1.2%; width: auto; align-items: flex-end; justify-content: center; }
+.kairo-panel[data-scene="castle"] .kairo-root-zone .kairo-root-worker { padding-top: 2px; padding-bottom: 14px; }
+.kairo-panel[data-scene="castle"] .kairo-agents-zone { left: 1.8%; right: 1.8%; top: 0.8%; bottom: 28.5%; padding: 2px 4px 5px; }
+.kairo-panel[data-scene="castle"] .kairo-org.is-dense .kairo-worker { padding-top: 2px; padding-bottom: 16px; }
+.kairo-panel[data-scene="castle"] .kairo-org.is-wide:not(.is-deep) { column-count: 3; column-gap: 9px; }
+.kairo-panel[data-scene="castle"] .kairo-desk { border-color: #1d0e25; background: linear-gradient(#754262 0, #754262 6px, #492a42 6px, #321f35 100%); box-shadow: inset 0 2px 0 rgba(255, 173, 166, .3), 0 3px 0 rgba(0, 0, 0, .38), 0 0 12px rgba(185, 82, 133, .2); }
+.kairo-panel[data-scene="castle"] .kairo-monitor { background: #27152c; border-color: #8e5975; box-shadow: 0 0 0 1px #3a1d3b, 0 0 8px rgba(130, 241, 197, .27); }
+.kairo-panel[data-scene="castle"] .kairo-monitor > i { background: radial-gradient(circle at 35% 35%, #d3ffe6 0, #77d9ad 52%, #225f58 100%); box-shadow: 0 0 0 1px #2d1730, 0 0 7px rgba(112, 238, 187, .58); }
+.kairo-panel[data-scene="castle"] .kairo-monitor > b { background: #6f506a; }
+.kairo-panel[data-scene="castle"] .kairo-mug { background: #b79e9a; border-color: #64394b; }
+.kairo-panel[data-scene="castle"] .kairo-mug::after { border-color: #64394b; }
+
+/* Palace light, Mediterranean noon and candlelit fog. */
+.kairo-ct-lantern { transform-box: fill-box; transform-origin: 50% 0%; animation: kairo-ct-swing 5.4s ease-in-out infinite alternate; }
+.kairo-ct-smoke { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-ct-smoke 5.2s ease-in-out infinite alternate; }
+.kairo-ct-glint { position: absolute; width: 5px; height: 5px; opacity: 0; pointer-events: none; background: #ffe8a9; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); filter: drop-shadow(0 0 4px #ffd073); animation-name: kairo-ct-glint; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.kairo-ct-petal { position: absolute; top: -6%; width: 6px; height: 4px; border-radius: 70% 15% 70% 15%; background: #ffd2bf; box-shadow: 0 0 4px rgba(255, 190, 184, .32); opacity: 0; pointer-events: none; animation-name: kairo-ct-petal; animation-timing-function: linear; animation-iteration-count: infinite; }
+.kairo-ct-petal:nth-child(3n) { background: #ffe6c1; }
+.kairo-ct-sweep { position: absolute; inset: -30% -20%; pointer-events: none; background: linear-gradient(112deg, transparent 35%, rgba(255, 223, 157, .1) 46%, rgba(255, 244, 207, .19) 50%, transparent 62%); mix-blend-mode: screen; animation: kairo-ct-sweep 11s ease-in-out infinite; }
+.kairo-fx-court { background: radial-gradient(ellipse at 50% 16%, rgba(255, 196, 95, .17), transparent 51%), linear-gradient(180deg, transparent 56%, rgba(73, 22, 19, .18)); }
+
+.kairo-vl-smoke { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-vl-smoke 5.8s ease-in-out infinite alternate; }
+.kairo-vl-beam { position: absolute; top: -20%; left: 2%; width: 26%; height: 132%; pointer-events: none; transform: rotate(13deg); transform-origin: 50% 0; background: linear-gradient(102deg, transparent 0%, rgba(255, 238, 170, .16) 42%, rgba(255, 247, 204, .31) 55%, transparent 100%); clip-path: polygon(21% 0, 79% 0, 100% 100%, 0 100%); filter: blur(10px); opacity: .45; mix-blend-mode: screen; animation: kairo-vl-beam 7.8s ease-in-out infinite alternate; }
+.kairo-vl-beam-b { left: 48%; transform: rotate(7deg) scaleX(1.35); animation-duration: 9.6s; animation-delay: -3.1s; }
+.kairo-vl-leaf { position: absolute; top: -8%; width: 6px; height: 4px; border-radius: 75% 10% 75% 10%; background: #b5cf75; opacity: .78; pointer-events: none; animation-name: kairo-vl-leaf; animation-timing-function: linear; animation-iteration-count: infinite; }
+.kairo-vl-leaf:nth-child(3n) { background: #dbb860; }
+.kairo-vl-leaf:nth-child(4n) { background: #8fb36c; width: 5px; height: 5px; }
+.kairo-vl-pollen { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff0a6; box-shadow: 0 0 7px 2px rgba(255, 224, 126, .54); opacity: .55; pointer-events: none; animation: kairo-vl-pollen 6.5s ease-in-out infinite alternate; }
+.kairo-fx-villa { background: radial-gradient(ellipse at 18% 4%, rgba(255, 231, 157, .16), transparent 46%), linear-gradient(180deg, transparent 52%, rgba(67, 24, 12, .18)); }
+
+.kairo-cs-star { animation: kairo-twinkle 3.2s ease-in-out infinite alternate; }
+.kairo-cs-moon { animation: kairo-glow 7s ease-in-out infinite; }
+.kairo-cs-candle-glow { animation: kairo-cs-glow 2.8s ease-in-out infinite alternate; }
+.kairo-cs-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-cs-flame 1.15s steps(3, end) infinite alternate; }
+.kairo-cs-window { animation: kairo-cs-window 5.4s ease-in-out infinite alternate; }
+.kairo-cs-mist { position: absolute; width: 70%; height: 34%; border-radius: 50%; pointer-events: none; filter: blur(22px); background: radial-gradient(ellipse, rgba(139, 183, 200, .19), rgba(108, 83, 143, .08) 52%, transparent 73%); mix-blend-mode: screen; animation: kairo-cs-mist 14s ease-in-out infinite alternate; }
+.kairo-cs-mist-a { left: -24%; bottom: 4%; }
+.kairo-cs-mist-b { right: -24%; bottom: 13%; animation-duration: 18s; animation-delay: -6s; }
+.kairo-cs-wisp { position: absolute; width: 4px; height: 6px; border-radius: 50%; background: #b6f7e1; box-shadow: 0 0 8px 3px rgba(135, 245, 209, .47), 0 0 19px 6px rgba(135, 245, 209, .13); pointer-events: none; animation-name: kairo-cs-wisp; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.kairo-cs-batfx { position: absolute; z-index: 2; color: #6c4567; font-size: 13px; line-height: 1; opacity: .73; pointer-events: none; filter: drop-shadow(0 0 5px rgba(255, 115, 158, .38)); animation: kairo-cs-batfx 12s ease-in-out infinite alternate; }
+.kairo-cs-batfx-b { font-size: 10px; color: #845775; animation-name: kairo-cs-batfx-back; animation-duration: 15s; }
+.kairo-cs-batfx-c { font-size: 15px; color: #583c60; animation-duration: 9.5s; }
+.kairo-fx-castle { background: radial-gradient(ellipse at 50% 64%, transparent 0, transparent 48%, rgba(5, 2, 11, .37) 100%); }
+
+/* Working animations for the three new worlds: each courtier, villager and monster actually does something different. */
+.kairo-person[data-world="court"] .kairo-court-beads { transform-box: fill-box; transform-origin: 50% 0%; animation: kairo-court-beads 2.8s steps(4, end) infinite alternate; }
+.kairo-person[data-world="court"].is-working .kairo-court-beads { animation-duration: .82s; }
+.kairo-person[data-world="court"] .kairo-court-hat-wing { transform-box: fill-box; transform-origin: 50% 50%; animation: kairo-court-wings 3.1s steps(2, end) infinite alternate; }
+.kairo-person[data-world="court"] .kairo-court-sleeve { transform-box: fill-box; transform-origin: 50% 8%; }
+.kairo-person[data-world="court"].is-working .kairo-court-sleeve-r { animation: kairo-court-sleeve-r .48s steps(2, end) infinite alternate; }
+.kairo-person[data-world="court"].is-working .kairo-court-sleeve-l { animation: kairo-court-sleeve-l 1.56s steps(2, end) infinite alternate; }
+.kairo-person[data-world="court"].is-working .kairo-court-tablet { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-court-tablet .56s steps(2, end) infinite alternate; }
+.kairo-person[data-world="court"].is-working[data-kind="court-emperor"] .kairo-court-seal { transform-box: fill-box; transform-origin: 50% 50%; animation: kairo-court-seal .46s steps(2, end) infinite alternate; }
+.kairo-person[data-world="court"].is-working[data-kind="court-emperor"] .kairo-court-beads { animation-name: kairo-court-beads-fast; animation-duration: .46s; }
+.kairo-person[data-world="court"].is-walking .kairo-court-robe { transform-box: fill-box; transform-origin: 50% 0%; animation: kairo-court-shuffle .3s steps(2, end) infinite alternate; }
+
+.kairo-person[data-world="villa"] .kairo-villa-goblet { transform-box: fill-box; transform-origin: 50% 100%; }
+.kairo-person[data-world="villa"].is-working .kairo-villa-goblet { animation: kairo-villa-toast .86s steps(2, end) infinite alternate; }
+.kairo-person[data-world="villa"].is-working .kairo-villa-tablet { transform-box: fill-box; transform-origin: 20% 80%; animation: kairo-villa-write .44s steps(2, end) infinite alternate; }
+.kairo-person[data-world="villa"].is-working .kairo-villa-forearm { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-villa-write .32s steps(2, end) infinite alternate-reverse; }
+.kairo-person[data-world="villa"] .kairo-villa-wreath, .kairo-person[data-world="villa"] .kairo-villa-laurel { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-villa-rustle 3.4s steps(2, end) infinite alternate; }
+.kairo-person[data-world="villa"].is-working[data-kind="villa-worker-0"] .kairo-villa-basket,
+.kairo-person[data-world="villa"].is-working[data-kind="villa-worker-0"] .kairo-villa-grape { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-villa-basket .5s steps(2, end) infinite alternate; }
+.kairo-person[data-world="villa"].is-working[data-kind="villa-worker-1"] .kairo-villa-branch,
+.kairo-person[data-world="villa"].is-working[data-kind="villa-worker-1"] .kairo-villa-olive,
+.kairo-person[data-world="villa"].is-working[data-kind="villa-worker-1"] .kairo-villa-olive-fruit { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-villa-branch .72s steps(2, end) infinite alternate; }
+.kairo-person[data-world="villa"].is-working[data-kind="villa-worker-2"] .kairo-villa-pot,
+.kairo-person[data-world="villa"].is-working[data-kind="villa-worker-2"] .kairo-villa-pot-rim,
+.kairo-person[data-world="villa"].is-working[data-kind="villa-worker-2"] .kairo-villa-pot-handle,
+.kairo-person[data-world="villa"].is-working[data-kind="villa-worker-2"] .kairo-villa-pot-paint { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-villa-pot .42s steps(2, end) infinite alternate; }
+.kairo-person[data-world="villa"].is-working[data-kind="villa-worker-3"] .kairo-villa-bowl { transform-box: fill-box; transform-origin: 50% 50%; animation: kairo-villa-stir .52s steps(2, end) infinite alternate; }
+.kairo-person[data-world="villa"].is-working[data-kind="villa-worker-3"] .kairo-villa-ladle { transform-box: fill-box; transform-origin: 30% 75%; animation: kairo-villa-ladle .52s steps(2, end) infinite alternate; }
+
+.kairo-person[data-world="castle"] .kairo-castle-lantern { transform-box: fill-box; transform-origin: 50% 0%; animation: kairo-castle-swing 3.4s steps(4, end) infinite alternate; }
+.kairo-person[data-world="castle"].is-working[data-kind="castle-butler"] .kairo-castle-lantern { animation-duration: .86s; }
+.kairo-person[data-world="castle"] .kairo-castle-cape { transform-box: fill-box; transform-origin: 50% 0%; animation: kairo-castle-cape 4.1s steps(4, end) infinite alternate; }
+.kairo-person[data-world="castle"] .kairo-castle-wing { transform-box: fill-box; animation: kairo-castle-flap 1.9s steps(2, end) infinite alternate; }
+.kairo-person[data-world="castle"] .kairo-castle-wing-l { transform-origin: 100% 55%; animation-name: kairo-castle-flap-l; }
+.kairo-person[data-world="castle"] .kairo-castle-wing-r { transform-origin: 0% 55%; animation-name: kairo-castle-flap-r; }
+.kairo-person[data-world="castle"].is-working[data-kind="castle-overseer"] .kairo-castle-wing { animation-duration: .52s; }
+.kairo-person[data-world="castle"].is-working[data-kind="castle-overseer"] .kairo-castle-tail { transform-box: fill-box; transform-origin: 100% 20%; animation: kairo-castle-tail .62s steps(2, end) infinite alternate; }
+.kairo-person[data-world="castle"][data-kind="castle-bat"] .kairo-castle-wing { animation-duration: 1.25s; }
+.kairo-person[data-world="castle"][data-kind="castle-bat"].is-working .kairo-castle-wing { animation-duration: .52s; }
+.kairo-person[data-world="castle"][data-kind="castle-bat"] .kairo-castle-wing-bone { animation: kairo-castle-flutter 1.25s steps(2, end) infinite alternate; }
+.kairo-person[data-world="castle"][data-kind="castle-bat"].is-working .kairo-castle-wing-bone { animation-duration: .52s; }
+.kairo-person[data-world="castle"] .kairo-castle-ghost-wisp, .kairo-person[data-world="castle"] .kairo-castle-wisp { transform-box: fill-box; transform-origin: center; animation: kairo-castle-wisp 1.9s steps(2, end) infinite alternate; }
+.kairo-person[data-world="castle"].is-working[data-kind="castle-ghost"] .kairo-castle-ghost-body { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-castle-ghost .9s steps(2, end) infinite alternate; }
+.kairo-person[data-world="castle"].is-working[data-kind="castle-ghost"] .kairo-castle-wisp { animation-duration: .68s; }
+.kairo-person[data-world="castle"] .kairo-castle-skull { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-castle-skull 3.3s steps(2, end) infinite alternate; }
+.kairo-person[data-world="castle"].is-working[data-kind="castle-skeleton"] .kairo-castle-skull { animation-duration: .46s; }
+.kairo-person[data-world="castle"].is-working[data-kind="castle-skeleton"] .kairo-castle-bone-arm { transform-box: fill-box; transform-origin: 50% 100%; animation: kairo-castle-rattle .38s steps(2, end) infinite alternate; }
+.kairo-person[data-world="castle"].is-working[data-kind="castle-imp"] .kairo-castle-pitchfork { transform-box: fill-box; transform-origin: 50% 90%; animation: kairo-castle-jab .48s steps(2, end) infinite alternate; }
+.kairo-person[data-world="castle"][data-kind="castle-imp"] .kairo-castle-tail { transform-box: fill-box; transform-origin: 100% 20%; animation: kairo-castle-tail 2.2s steps(2, end) infinite alternate; }
+
+@keyframes kairo-ct-swing { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+@keyframes kairo-ct-smoke { from { opacity: .16; transform: translateY(1px) scaleX(.9); } to { opacity: .56; transform: translateY(-4px) scaleX(1.08); } }
+@keyframes kairo-ct-glint { 0%, 70%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 78% { opacity: .95; transform: scale(1) rotate(30deg); } 87% { opacity: .25; transform: scale(.65) rotate(60deg); } }
+@keyframes kairo-ct-petal { 0% { opacity: 0; transform: translate3d(0, -18px, 0) rotate(0); } 10% { opacity: .8; } 80% { opacity: .62; } 100% { opacity: 0; transform: translate3d(42px, 650px, 0) rotate(310deg); } }
+@keyframes kairo-ct-sweep { 0%, 100% { opacity: 0; transform: translateX(-22%); } 42% { opacity: .9; } 68% { opacity: .5; transform: translateX(22%); } }
+@keyframes kairo-vl-smoke { from { opacity: .25; transform: translate(-2px, 2px) scale(.97); } to { opacity: .78; transform: translate(5px, -7px) scale(1.08); } }
+@keyframes kairo-vl-beam { from { opacity: .22; } to { opacity: .63; } }
+@keyframes kairo-vl-leaf { 0% { opacity: 0; transform: translate3d(0, -20px, 0) rotate(15deg); } 12% { opacity: .8; } 50% { transform: translate3d(37px, 300px, 0) rotate(170deg); } 100% { opacity: 0; transform: translate3d(-22px, 650px, 0) rotate(410deg); } }
+@keyframes kairo-vl-pollen { from { opacity: .2; transform: translate(0, 0); } to { opacity: .8; transform: translate(10px, -13px); } }
+@keyframes kairo-cs-glow { from { opacity: .42; } to { opacity: .95; } }
+@keyframes kairo-cs-flame { from { opacity: .7; transform: scaleY(.84) rotate(-3deg); } to { opacity: 1; transform: scaleY(1.15) rotate(3deg); } }
+@keyframes kairo-cs-window { from { opacity: .82; } to { opacity: 1; } }
+@keyframes kairo-cs-mist { from { transform: translateX(-7%) scale(1); opacity: .38; } to { transform: translateX(8%) scale(1.1); opacity: .8; } }
+@keyframes kairo-cs-wisp { 0%, 100% { transform: translate(0, 0); opacity: .24; } 28% { transform: translate(8px, -12px); opacity: .9; } 55% { transform: translate(-3px, -27px); opacity: .42; } 80% { transform: translate(6px, -39px); opacity: .75; } }
+@keyframes kairo-cs-batfx { 0% { transform: translate(-8px, 0) rotate(-5deg); opacity: .38; } 35% { transform: translate(44px, -16px) rotate(5deg); opacity: .85; } 70% { transform: translate(98px, -34px) rotate(-4deg); opacity: .62; } 100% { transform: translate(142px, -10px) rotate(5deg); opacity: .3; } }
+@keyframes kairo-cs-batfx-back { 0% { transform: translate(0, 0) rotate(5deg); opacity: .32; } 40% { transform: translate(-48px, -19px) rotate(-5deg); opacity: .8; } 78% { transform: translate(-104px, -42px) rotate(4deg); opacity: .58; } 100% { transform: translate(-152px, -14px) rotate(-4deg); opacity: .25; } }
+@keyframes kairo-court-beads { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+@keyframes kairo-court-beads-fast { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes kairo-court-wings { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes kairo-court-sleeve-r { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(5deg) translateY(-1.1px); } }
+@keyframes kairo-court-sleeve-l { from { transform: rotate(3deg); } to { transform: rotate(-2.5deg); } }
+@keyframes kairo-court-tablet { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-1.35px) rotate(3deg); } }
+@keyframes kairo-court-seal { from { transform: translateY(0) rotate(0); } to { transform: translateY(1.25px) rotate(-3deg); } }
+@keyframes kairo-court-shuffle { from { transform: skewX(2deg); } to { transform: skewX(-2.5deg) translateY(-.6px); } }
+@keyframes kairo-villa-toast { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(12deg) translateY(-1.2px); } }
+@keyframes kairo-villa-write { from { transform: rotate(-1.5deg) translate(0, 0); } to { transform: rotate(2.5deg) translate(1px, -.9px); } }
+@keyframes kairo-villa-rustle { from { transform: rotate(-1deg); } to { transform: rotate(1.4deg); } }
+@keyframes kairo-villa-basket { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-1.3px) rotate(4deg); } }
+@keyframes kairo-villa-branch { from { transform: rotate(-5deg); } to { transform: rotate(7deg) translateY(-.7px); } }
+@keyframes kairo-villa-pot { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-1.3px) rotate(3deg); } }
+@keyframes kairo-villa-stir { from { transform: translate(-.5px, 0) rotate(-2deg); } to { transform: translate(.8px, -.5px) rotate(2deg); } }
+@keyframes kairo-villa-ladle { from { transform: rotate(-8deg) translateY(0); } to { transform: rotate(10deg) translateY(-1px); } }
+@keyframes kairo-castle-swing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes kairo-castle-cape { from { transform: skewX(-2deg); } to { transform: skewX(3deg); } }
+@keyframes kairo-castle-flap-l { from { transform: rotate(3deg); } to { transform: rotate(-13deg); } }
+@keyframes kairo-castle-flap-r { from { transform: rotate(-3deg); } to { transform: rotate(13deg); } }
+@keyframes kairo-castle-tail { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
+@keyframes kairo-castle-flutter { from { transform: translateY(0); } to { transform: translateY(-1.2px); } }
+@keyframes kairo-castle-wisp { from { transform: translateY(0) scale(.8); opacity: .45; } to { transform: translateY(-4px) scale(1.15); opacity: 1; } }
+@keyframes kairo-castle-ghost { from { transform: translateY(0) skewX(-2deg); } to { transform: translateY(-1.9px) skewX(3deg); } }
+@keyframes kairo-castle-skull { from { transform: rotate(-3deg); } to { transform: rotate(3.5deg); } }
+@keyframes kairo-castle-rattle { from { transform: rotate(-5deg) translateY(0); } to { transform: rotate(8deg) translateY(-1.3px); } }
+@keyframes kairo-castle-jab { from { transform: translateY(0) rotate(0); } to { transform: translateY(-1.4px) rotate(5deg); } }
+
+@media (max-width: 560px) {
+  .kairo-panel[data-scene="court"] .kairo-org:not(.is-single), .kairo-panel[data-scene="castle"] .kairo-org:not(.is-single), .kairo-panel[data-scene="villa"] .kairo-org:not(.is-single) { column-count: 1; }
+  .kairo-panel[data-scene="court"] .kairo-root-zone { left: 22%; right: 22%; }
+  .kairo-panel[data-scene="villa"] .kairo-root-zone { width: 36%; right: 1%; }
+  .kairo-panel[data-scene="villa"] .kairo-agents-zone { right: 38%; left: 1%; }
+  .kairo-panel[data-scene="castle"] .kairo-root-zone { left: 27%; right: 27%; }
+}
+
 /* Flying particles and far-off lights belong to the three new worlds. */
 .kairo-cyb-star { animation: kairo-twinkle 2.8s ease-in-out infinite alternate; }
 .kairo-cyb-sun { animation: kairo-glow 6s ease-in-out infinite; }
@@ -3517,7 +4632,7 @@ window.__ModuleLoader__.load({
       }, []);
       if (!agent) return null;
       const world = normalizeScene(scene || 'studio');
-      const form = worldForm(agent.colorIndex || 0, world, t);
+      const form = worldForm(agent.colorIndex || 0, world, t, agent);
       const data = history.data && history.data.agent && history.data.agent.id === agentId ? history.data : null;
       const hist = data && data.history && typeof data.history === 'object' ? data.history : null;
       const items = hist && Array.isArray(hist.items) ? hist.items : [];
@@ -3658,12 +4773,12 @@ window.__ModuleLoader__.load({
         },
           h('header', { className: 'kairo-journal-head' },
             h('span', { className: 'kairo-journal-avatar', 'aria-hidden': 'true' },
-              h(PixelPerson, { variant: agent.colorIndex || 0, state: agent.status === 'running' ? 'working' : 'idle', isRoot: !!agent.isRoot, scene: world })
+              h(PixelPerson, { variant: agent.colorIndex || 0, state: agent.status === 'running' ? 'working' : 'idle', isRoot: !!agent.isRoot, scene: world, depth: agent.orgDepth || 1, reports: agent.childCount || 0 })
             ),
             h('div', { className: 'kairo-journal-heading' },
               h('h2', null, '📒 ' + t('journalFor', { name: displayName(agent, t) })),
               h('p', { className: 'kairo-journal-role' },
-                personaTitle(agent, t),
+                displayRole(agent, world, t),
                 form ? h('span', { className: 'kairo-journal-form' }, form) : null,
                 h('span', null, t('journalSubtitle'))
               )
