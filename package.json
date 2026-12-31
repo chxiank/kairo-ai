@@ -1,10 +1,10 @@
 {
   "name": "@local/kairo-ai",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "author": "coxok",
   "license": "MIT",
   "type": "module",
-  "description": "开罗AI：会跟着当前对话走的像素风 AI 办公室。用短委托气泡、动作意义、多级团队树和可翻阅的工作手账，看懂主 agent 与每位子 agent 在忙什么；还有慢节奏跑腿互动与七套完整像素世界。员工会在霓虹、海底、星环、金銮朝堂、古罗马庄园与暗夜魔堡间换装变身、换座开工。",
+  "description": "开罗AI：DeepSeek Harness 的只读像素显示面板。用团队树、短委托气泡、动作意义、工作手账和慢节奏信使动画，看懂主 agent 与每位子 agent 在忙什么；追踪每位伙伴与整个项目的 token 用量，并按峰谷时段估算人民币花费。七套完整像素世界会连同员工造型、座位与工作动作一起切换。",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -17,6 +17,11 @@
     "roman-villa",
     "gothic-castle",
     "multi-agent",
+    "subagent",
+    "agent-monitor",
+    "token-usage",
+    "cost-estimation",
+    "dashboard",
     "visualization"
   ],
   "repository": {
@@ -43,6 +48,8 @@
     "icon.png",
     "README.md",
     "preview.png",
+    "preview-usage.png",
+    "preview-usage-rates.png",
     "preview-hover.png",
     "preview-journal.png",
     "preview-cyber.png",

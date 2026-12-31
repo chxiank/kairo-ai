@@ -269,6 +269,49 @@ window.__ModuleLoader__.load({
         journalNotes: '对话',
         journalBriefFull: '查看委托全文',
         journalLoadingHint: '正在把做过的每件小事轻轻理好…',
+        usageTitle: '用量账单',
+        usageOpen: '打开用量面板',
+        usageNoData: '还没有模型用量记录',
+        usageNoDataHint: '完成一次模型调用，这里就会记上一笔。',
+        usageCalls: '{n} 次模型调用',
+        usageUnpriced: '{n} tokens 未定价',
+        usageModalTitle: '开罗 AI · 用量总览',
+        usageModalSubtitle: '看看每份 token 花在了哪里。估算仅供参考，以官方账单为准。',
+        usageClose: '关闭用量面板',
+        usageTotal: '项目总用量',
+        usageTotalOf: '店长与全部子 Agent',
+        usageTotalTokens: '合计 Token',
+        usageEstimate: '估算花费',
+        usageCurrentPeak: '当前 · 峰时',
+        usageCurrentOffPeak: '当前 · 谷时',
+        usagePeak: '峰时',
+        usageOffPeak: '谷时',
+        usageByAgent: '伙伴用量榜',
+        usageByAgentHint: '按估算花费从高到低',
+        usageTokens: 'Token',
+        usageEstimateShort: '估算花费',
+        usageRequests: '模型调用',
+        usageNoUsage: '还没开工',
+        usageRates: '模型费率参考',
+        usageRatesHint: '人民币元 / 百万 tokens · 费率为 {d}',
+        usageInput: '未命中输入',
+        usageCacheRead: '缓存命中',
+        usageCacheWrite: '缓存写入',
+        usageOutput: '模型输出',
+        usageReasoning: '含推理 token',
+        usageRateHit: '缓存命中',
+        usageRateMiss: '未命中输入',
+        usageRateOut: '模型输出',
+        usagePeakRule: '峰时：周一至周五 09:00–12:00、14:00–18:00（北京时间，不含法定节假日）。周末与节假日全天按谷时。',
+        usageFoot: '估算只计模型 token，不含工具调用、搜索、外部服务等费用，也不是官方账单。',
+        usageNoPricing: '当前快照暂无费率信息',
+        usageUnknownModel: '未定价模型',
+        usageTime: '最近记账',
+        usageSplitTitle: '峰谷切分',
+        usageOffPeakUnit: '谷时',
+        usagePeakUnit: '峰时',
+        usageClickAgent: '查看 {name} 的档案',
+        usageByModel: '模型调用',
       },
       en: {
         lang: 'en',
@@ -524,6 +567,49 @@ window.__ModuleLoader__.load({
         journalNotes: 'Notes',
         journalBriefFull: 'Read the full assignment',
         journalLoadingHint: 'Tucking every little moment neatly into place…',
+        usageTitle: 'Usage ledger',
+        usageOpen: 'Open the usage dashboard',
+        usageNoData: 'No model usage recorded yet',
+        usageNoDataHint: 'Once a model call finishes, its tokens and estimate will appear here.',
+        usageCalls: '{n} model calls',
+        usageUnpriced: '{n} tokens unpriced',
+        usageModalTitle: 'Kairo AI · Usage overview',
+        usageModalSubtitle: 'See where every token went. Estimates only — your official bill is the source of truth.',
+        usageClose: 'Close usage dashboard',
+        usageTotal: 'Project total',
+        usageTotalOf: 'Lead and every subagent',
+        usageTotalTokens: 'Total tokens',
+        usageEstimate: 'Estimated cost',
+        usageCurrentPeak: 'Now · Peak',
+        usageCurrentOffPeak: 'Now · Off-peak',
+        usagePeak: 'Peak',
+        usageOffPeak: 'Off-peak',
+        usageByAgent: 'Agent usage ranking',
+        usageByAgentHint: 'Sorted by estimated cost',
+        usageTokens: 'Tokens',
+        usageEstimateShort: 'Est. cost',
+        usageRequests: 'Model calls',
+        usageNoUsage: 'No calls yet',
+        usageRates: 'Model rate reference',
+        usageRatesHint: 'CNY per million tokens · rate as of {d}',
+        usageInput: 'Uncached input',
+        usageCacheRead: 'Cache read',
+        usageCacheWrite: 'Cache write',
+        usageOutput: 'Model output',
+        usageReasoning: 'incl. reasoning tokens',
+        usageRateHit: 'Cache read',
+        usageRateMiss: 'Uncached input',
+        usageRateOut: 'Model output',
+        usagePeakRule: 'Peak: Mon–Fri, 09:00–12:00 and 14:00–18:00 Beijing time, excluding Chinese statutory holidays. Weekends and holidays are off-peak all day.',
+        usageFoot: 'Estimate covers model tokens only; tool calls, search, external services and exchange-rate differences are excluded. Not an official bill.',
+        usageNoPricing: 'No rate table in this snapshot',
+        usageUnknownModel: 'Unpriced model',
+        usageTime: 'Last entry',
+        usageSplitTitle: 'Peak / off-peak split',
+        usageOffPeakUnit: 'off-peak',
+        usagePeakUnit: 'peak',
+        usageClickAgent: 'Open {name}’s profile',
+        usageByModel: 'Model calls',
       },
     };
 
@@ -610,6 +696,64 @@ window.__ModuleLoader__.load({
       if (s < 60) return t('elapsedSec', { s });
       if (s < 3600) return t('elapsedMin', { m: Math.floor(s / 60), s: s % 60 });
       return t('elapsedHour', { h: Math.floor(s / 3600), m: Math.floor((s % 3600) / 60) });
+    }
+    function usageBucket(raw) {
+      const pick = (value) => Math.max(0, Math.round(Number(value) || 0));
+      const inputTokens = pick(raw && raw.inputTokens);
+      const outputTokens = pick(raw && raw.outputTokens);
+      const cacheReadTokens = pick(raw && raw.cacheReadTokens);
+      const cacheWriteTokens = pick(raw && raw.cacheWriteTokens);
+      const reasoningTokens = pick(raw && raw.reasoningTokens);
+      const computed = inputTokens + outputTokens + cacheReadTokens + cacheWriteTokens;
+      return {
+        inputTokens, outputTokens, cacheReadTokens, cacheWriteTokens, reasoningTokens,
+        totalTokens: Math.max(computed, pick(raw && raw.totalTokens)),
+      };
+    }
+    function normalizeUsageView(raw) {
+      const source = raw && typeof raw === 'object' ? raw : {};
+      const pick = (value) => Math.max(0, Math.round(Number(value) || 0));
+      const peak = source.peak || {};
+      const offPeak = source.offPeak || {};
+      return {
+        requests: pick(source.requests),
+        totals: usageBucket(source.totals),
+        costCny: Math.max(0, Number(source.costCny) || 0),
+        pricedTokens: pick(source.pricedTokens),
+        unpricedTokens: pick(source.unpricedTokens),
+        peak: { requests: pick(peak.requests), tokens: usageBucket(peak.tokens), costCny: Math.max(0, Number(peak.costCny) || 0) },
+        offPeak: { requests: pick(offPeak.requests), tokens: usageBucket(offPeak.tokens), costCny: Math.max(0, Number(offPeak.costCny) || 0) },
+        groups: Array.isArray(source.groups) ? source.groups.map((group) => ({
+          id: clean(group && group.id, 120),
+          label: clean(group && group.label, 160),
+          priced: Boolean(group && group.priced),
+          requests: pick(group && group.requests),
+          totals: usageBucket(group && group.totals),
+          costCny: Math.max(0, Number(group && group.costCny) || 0),
+        })) : [],
+        lastModel: clean(source.lastModel, 120),
+        updatedAt: Number(source.updatedAt) || 0,
+      };
+    }
+    function usageHasData(usage) {
+      return Boolean(usage && (usage.requests > 0 || usage.totals.totalTokens > 0));
+    }
+    function compactTokens(value) {
+      const n = Math.max(0, Number(value) || 0);
+      if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
+      if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e8 ? 1 : 2).replace(/\.?0+$/, '') + 'M';
+      if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e5 ? 1 : 2).replace(/\.?0+$/, '') + 'K';
+      return String(Math.round(n));
+    }
+    function exactTokens(value) {
+      return Math.max(0, Math.round(Number(value) || 0)).toLocaleString('en-US');
+    }
+    function formatCny(value, precise = false) {
+      const n = Math.max(0, Number(value) || 0);
+      if (n === 0) return '¥0.00';
+      if (precise) return '¥' + n.toFixed(6).replace(/0+$/, '').replace(/\.$/, '');
+      if (n < 0.01) return '¥' + n.toFixed(6).replace(/0+$/, '').replace(/\.$/, '');
+      return '¥' + n.toFixed(2);
     }
     function roleKey(node) {
       if (!node) return 'roleHelper';
@@ -3400,7 +3544,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function Dossier({ node, snapshot, agents, byId, nameOf, t, now, onBack, pinned = false, onPin, onOpenHistory, scene = 'studio' }) {
+    function Dossier({ node, snapshot, agents, byId, nameOf, t, now, onBack, pinned = false, onPin, onOpenHistory, onOpenUsage, scene = 'studio' }) {
       if (!node) return null;
       const world = normalizeScene(scene || 'studio');
       const form = worldForm(node.colorIndex || 0, world, t, node);
@@ -3435,6 +3579,8 @@ window.__ModuleLoader__.load({
         ['commands', stats.commands], ['messages', stats.messages], ['spawns', stats.spawns],
       ];
       const statusClass = node.status === 'running' ? 'is-running' : node.status === 'error' ? 'is-error' : node.status === 'done' ? 'is-done' : '';
+      const usage = normalizeUsageView(node.usage);
+      const hasUsage = usageHasData(usage);
       return h('aside', { className: 'kairo-dossier', 'aria-label': t('dossierTitle') },
         h('div', { className: 'kairo-dossier-scroll' },
           h('div', { className: 'kairo-dossier-top' },
@@ -3453,6 +3599,37 @@ window.__ModuleLoader__.load({
               )
             ),
             h('span', { className: 'kairo-status ' + statusClass }, t(statusKey(node)))
+          ),
+          h('button', {
+            type: 'button', className: 'kairo-dossier-card kairo-usage-mini' + (hasUsage ? '' : ' is-empty'),
+            onClick: () => { if (onOpenUsage) onOpenUsage(node.id); },
+            title: t('usageOpen'), 'aria-label': t('usageOpen') + ' · ' + displayName(node, t),
+          },
+            h('div', { className: 'kairo-usage-mini-head' },
+              h('span', { className: 'kairo-card-label' }, '⚡ ' + t('usageTitle')),
+              h('span', { className: 'kairo-usage-mini-more' }, t('usageOpen') + ' ↗')
+            ),
+            hasUsage
+              ? h(React.Fragment, null,
+                  h('div', { className: 'kairo-usage-mini-main' },
+                    h('div', { className: 'kairo-usage-mini-total', title: exactTokens(usage.totals.totalTokens) + ' tokens' },
+                      h('strong', null, compactTokens(usage.totals.totalTokens)),
+                      h('span', null, ' ' + t('usageTokens'))
+                    ),
+                    h('div', { className: 'kairo-usage-mini-cost', title: exactTokens(usage.totals.totalTokens) + ' tokens · ' + t('usageEstimate') + ' ' + formatCny(usage.costCny, true) },
+                      h('span', null, '≈ '), h('strong', null, formatCny(usage.costCny))
+                    )
+                  ),
+                  h('div', { className: 'kairo-usage-mini-sub' },
+                    h('span', null, t('usageCalls', { n: exactTokens(usage.requests) })),
+                    h('span', { className: 'kairo-usage-mini-now' + (snapshot && snapshot.peakNow ? ' is-peak' : '') }, '● ' + t(snapshot && snapshot.peakNow ? 'usageCurrentPeak' : 'usageCurrentOffPeak'))
+                  ),
+                  usage.unpricedTokens > 0
+                    ? h('div', { className: 'kairo-usage-mini-warn' }, '⚠ ' + t('usageUnpriced', { n: compactTokens(usage.unpricedTokens) }))
+                    : null
+                )
+              : h('div', { className: 'kairo-usage-mini-empty' }, t('usageNoData')),
+            hasUsage ? null : h('div', { className: 'kairo-usage-mini-sub' }, t('usageNoDataHint'))
           ),
           h('div', { className: 'kairo-dossier-card kairo-chain-card' },
             h('div', { className: 'kairo-chain-head' },
@@ -3525,6 +3702,7 @@ window.__ModuleLoader__.load({
       const info = agentBubbleInfo(node, t);
       const meaning = currentMeaning(node, t);
       const form = worldForm(node.colorIndex || 0, world, t, node);
+      const usage = normalizeUsageView(node.usage);
       const parent = node.orgParentId ? byId.get(node.orgParentId) : null;
       const rank = node.isRoot
         ? t('hoverRootRank')
@@ -3562,6 +3740,7 @@ window.__ModuleLoader__.load({
         h('div', { className: 'kairo-hovercard-hint' },
           h('span', null, t('clickToFollow')),
           h('span', null, '📒 ' + t('doubleClickHistory')),
+          usageHasData(usage) ? h('span', { className: 'kairo-hovercard-usage', title: exactTokens(usage.totals.totalTokens) + ' tokens' }, '⚡ ' + compactTokens(usage.totals.totalTokens) + ' ' + t('usageTokens') + ' · ≈ ' + formatCny(usage.costCny)) : null,
           node.status === 'running' && node.startedAt ? h('span', null, '⏱ ' + formatElapsed(Math.max(0, Date.now() - node.startedAt), t)) : null
         )
       );
@@ -3821,6 +4000,112 @@ window.__ModuleLoader__.load({
 .kairo-empty-small { margin: 0; font-size: 11px; line-height: 1.45; color: var(--dsw-alias-label-secondary, #8a7760); }
     .kairo-dossier-btn { flex: 0 0 auto; align-self: flex-start; border: 2px solid #8e6238; background: #fff0cf; color: #4e341b; border-radius: 8px; font-size: 11px; font-weight: 700; padding: 4px 9px; box-shadow: 0 2px 0 rgba(80, 50, 25, .2); }
 .kairo-dossier-btn:hover { background: #fff8e6; }
+
+/* Usage ledger: the compact card lives in the dossier; the full ledger is a styled dashboard modal. */
+.kairo-usage-mini { display: block; width: 100%; min-width: 0; padding: 7px 9px 8px; border: 2px solid #c6954a; border-radius: 10px; background: linear-gradient(145deg, #fff8de, #ffeab9); color: #3c2a16; font: inherit; line-height: 1.35; text-align: left; cursor: pointer; box-shadow: 0 2px 0 rgba(108, 67, 22, .18); transition: transform .13s ease, background .13s ease, box-shadow .13s ease; }
+.kairo-usage-mini:hover { background: linear-gradient(145deg, #fffdf0, #ffe6a2); transform: translateY(-1px); box-shadow: 0 3px 0 rgba(108, 67, 22, .16); }
+.kairo-usage-mini:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(108, 67, 22, .16); }
+.kairo-usage-mini:focus-visible { outline: 2px solid #a65f20; outline-offset: 2px; }
+.kairo-usage-mini.is-empty { background: #fff6e3; }
+.kairo-usage-mini-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+.kairo-usage-mini-head .kairo-card-label { margin: 0; font-size: 10px; font-weight: 800; letter-spacing: .5px; color: #7e5427; }
+.kairo-usage-mini-more { flex: 0 0 auto; font-size: 9.5px; font-weight: 700; color: #8a5a28; }
+.kairo-usage-mini-main { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1px 7px; }
+.kairo-usage-mini-total { white-space: nowrap; color: #3e2a13; line-height: 1.15; }
+.kairo-usage-mini-total strong { font-size: 21px; font-weight: 900; letter-spacing: -.3px; }
+.kairo-usage-mini-total span { margin-left: 2px; font-size: 10px; font-weight: 700; color: #745431; }
+.kairo-usage-mini-cost { white-space: nowrap; color: #b34822; line-height: 1.2; }
+.kairo-usage-mini-cost strong { font-size: 15px; font-weight: 900; }
+.kairo-usage-mini-cost span { font-size: 10px; font-weight: 700; }
+.kairo-usage-mini-sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1px 6px; margin-top: 3px; font-size: 9.5px; font-weight: 600; color: #79603e; line-height: 1.35; }
+.kairo-usage-mini-now { color: #2e7962; font-weight: 800; white-space: nowrap; }
+.kairo-usage-mini-now.is-peak { color: #ad541c; }
+.kairo-usage-mini-warn { margin-top: 3px; color: #9a5d1a; font-size: 9px; font-weight: 600; line-height: 1.35; }
+.kairo-usage-mini-empty { display: block; padding: 2px 0 1px; color: #73562f; font-size: 11px; font-weight: 800; line-height: 1.35; }
+.kairo-usage-mini-hint { display: block; margin-top: 2px; font-size: 9.5px; line-height: 1.4; color: #8d704a; }
+.kairo-hovercard-usage { color: #a1481f; font-weight: 800; white-space: nowrap; }
+
+.kairo-usage-modal { width: min(720px, 100%); height: min(626px, 100%); }
+.kairo-usage-head-badge { width: 41px; height: 41px; flex: 0 0 auto; display: grid; place-items: center; border: 2px solid #a67136; border-radius: 10px; background: linear-gradient(160deg, #fff6d8, #ffd985); box-shadow: 0 2px 0 rgba(88, 56, 22, .24); font-size: 23px; line-height: 1; }
+.kairo-usage-body { padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 9px; }
+.kairo-usage-top { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 10px; align-items: stretch; }
+.kairo-usage-summary { position: relative; overflow: hidden; min-width: 0; padding: 11px 13px 10px; border: 2px solid #c48d43; border-radius: 12px; background: linear-gradient(145deg, #fff8df 0%, #ffecbd 100%); box-shadow: 0 2px 0 rgba(130, 80, 20, .18); }
+.kairo-usage-summary::after { content: "🪙"; position: absolute; right: -5px; bottom: 18px; font-size: 58px; line-height: 1; opacity: .09; transform: rotate(-12deg); pointer-events: none; }
+.kairo-usage-summary-head { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-bottom: 2px; }
+.kairo-usage-kicker { font-size: 11px; font-weight: 800; letter-spacing: .45px; color: #775026; }
+.kairo-usage-window-pill { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border: 1px solid #ce914b; border-radius: 999px; font-size: 9.5px; font-weight: 800; line-height: 1.35; white-space: nowrap; }
+.kairo-usage-window-pill.is-peak { border-color: #db9550; background: #ffe0a3; color: #8f4716; }
+.kairo-usage-window-pill.is-off { border-color: #76aaa0; background: #d9f0e9; color: #225e60; }
+.kairo-usage-big-tokens { position: relative; z-index: 1; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; margin-top: 3px; color: #3c290f; line-height: 1.14; }
+.kairo-usage-big-tokens strong { font-size: 31px; font-weight: 900; letter-spacing: -.8px; }
+.kairo-usage-big-tokens span { font-size: 10.5px; font-weight: 700; color: #785630; }
+.kairo-usage-big-cost { position: relative; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 4px; color: #b14620; line-height: 1.2; }
+.kairo-usage-big-cost strong { font-size: 24px; font-weight: 900; letter-spacing: -.2px; }
+.kairo-usage-est-label { padding: 1px 5px; border: 1px solid #d6a667; border-radius: 4px; background: rgba(255, 250, 235, .68); color: #87602e; font-size: 9px; font-weight: 800; }
+.kairo-usage-total-sub { position: relative; z-index: 1; margin-top: 2px; color: #83653f; font-size: 9.5px; font-weight: 600; line-height: 1.4; }
+.kairo-usage-breakdown { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin-top: 8px; padding-top: 7px; border-top: 1px dashed #cbab78; }
+.kairo-usage-stat { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 5px; min-width: 0; font-size: 10px; line-height: 1.35; color: #6e5435; }
+.kairo-usage-stat b { font-size: 11px; font-weight: 800; color: #432f18; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kairo-usage-stat small { grid-column: 1 / -1; text-align: right; font-size: 8.5px; line-height: 1.3; color: #8e7050; }
+.kairo-usage-unpriced-note { position: relative; z-index: 1; margin-top: 6px; padding: 4px 6px; border: 1px solid #e0b074; border-radius: 6px; background: rgba(255, 239, 204, .72); color: #8b541b; font-size: 9.5px; line-height: 1.4; }
+.kairo-usage-updated { position: relative; z-index: 1; margin-top: 5px; color: #8c7250; font-size: 9px; line-height: 1.4; }
+.kairo-usage-empty-note { position: relative; z-index: 1; margin: 8px 0 3px; font-size: 11px; font-weight: 600; line-height: 1.55; color: #7f623e; }
+.kairo-usage-ranking-card { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 8px 9px 7px; border: 2px solid #d3b37f; border-radius: 12px; background: #fffdf6; box-shadow: 0 2px 0 rgba(110, 70, 20, .12); }
+.kairo-usage-section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; margin-bottom: 5px; }
+.kairo-usage-section-head h3 { margin: 0; color: #4c321a; font-size: 12px; font-weight: 800; line-height: 1.4; }
+.kairo-usage-section-head span { color: #886b4a; font-size: 9.5px; line-height: 1.4; text-align: right; }
+.kairo-usage-rows { display: flex; flex-direction: column; gap: 2px; }
+.kairo-usage-row { position: relative; display: grid; grid-template-columns: 18px 28px minmax(0, 1fr) auto auto; align-items: center; gap: 6px; width: 100%; min-width: 0; padding: 3px 5px 5px; overflow: hidden; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #3b2916; font: inherit; text-align: left; cursor: pointer; transition: background .12s ease, border-color .12s ease; }
+.kairo-usage-row:hover { border-color: #dbbc7d; background: #fff2cf; }
+.kairo-usage-row:focus-visible { outline: 2px solid #b56c1c; outline-offset: -1px; }
+.kairo-usage-rank { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: #f0e1c1; color: #7e5d33; font-size: 9px; font-weight: 800; line-height: 1; }
+.kairo-usage-row.is-top-1 .kairo-usage-rank { background: #ffd05d; color: #6d3d08; box-shadow: 0 1px 0 #c58b30; }
+.kairo-usage-row.is-top-2 .kairo-usage-rank { background: #e5dccb; color: #5f5547; }
+.kairo-usage-row.is-top-3 .kairo-usage-rank { background: #edc3a0; color: #78472c; }
+.kairo-usage-avatar { width: 28px; height: 34px; flex: 0 0 auto; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.kairo-usage-avatar .kairo-person-wrap { width: 26px; height: 34px; flex: 0 0 auto; }
+.kairo-usage-avatar .kairo-person { width: 100%; height: 100%; }
+.kairo-usage-row-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.22; }
+.kairo-usage-row-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 800; }
+.kairo-usage-row-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #876b4d; font-size: 8.5px; font-weight: 600; }
+.kairo-usage-row-tokens { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; line-height: 1.2; }
+.kairo-usage-row-tokens b { color: #41301d; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.kairo-usage-row-tokens small { color: #8b7050; font-size: 8px; font-weight: 600; }
+.kairo-usage-row-cost { display: flex; flex-direction: column; align-items: flex-end; min-width: 58px; white-space: nowrap; line-height: 1.2; }
+.kairo-usage-row-cost b { color: #ad4d1f; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.kairo-usage-row-cost small { color: #a76a25; font-size: 8px; font-weight: 600; }
+.kairo-usage-row-bar { position: absolute; right: 7px; bottom: 1px; left: 32px; height: 2px; overflow: hidden; border-radius: 2px; background: rgba(173, 136, 76, .12); pointer-events: none; }
+.kairo-usage-row-bar i { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #e6aa43, #e27942); opacity: .72; }
+.kairo-usage-empty-inline { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; gap: 4px; padding: 16px 8px; color: #8a6b47; font-size: 11px; text-align: center; }
+.kairo-usage-empty-inline span { font-size: 24px; line-height: 1.1; }
+.kairo-usage-panel { padding: 8px 11px 9px; border: 2px solid #d3b37f; border-radius: 12px; background: #fffdf6; box-shadow: 0 2px 0 rgba(110, 70, 20, .12); }
+.kairo-usage-split-bar { display: flex; height: 10px; overflow: hidden; border: 1px solid #cfb17e; border-radius: 999px; background: #efe2c9; }
+.kairo-usage-split-bar i { display: block; height: 100%; flex: 0 0 auto; }
+.kairo-usage-split-bar i.is-peak { background: linear-gradient(90deg, #f6b743, #f08c3b); }
+.kairo-usage-split-bar i.is-off { background: linear-gradient(90deg, #80c5c0, #4f9ca7); }
+.kairo-usage-window-legends { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 7px; }
+.kairo-usage-window-legend { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.kairo-usage-window-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: #f5a53d; }
+.kairo-usage-window-legend.is-off .kairo-usage-window-dot { background: #59aeb0; }
+.kairo-usage-window-copy { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.3; }
+.kairo-usage-window-copy b { color: #49331b; font-size: 11px; font-weight: 800; }
+.kairo-usage-window-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #806a4d; font-size: 9px; }
+.kairo-usage-window-cost { flex: 0 0 auto; color: #a44b23; font-size: 12px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kairo-usage-rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.kairo-usage-rate-card { min-width: 0; padding: 6px 8px 5px; border: 1px solid #dcc39a; border-radius: 9px; background: #fffaf0; }
+.kairo-usage-rate-title { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+.kairo-usage-rate-title b { color: #4b331b; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.kairo-usage-rate-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #8f6b41; font-size: 9px; }
+.kairo-usage-rate-table { display: flex; flex-direction: column; gap: 2px; }
+.kairo-usage-rate-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; align-items: center; gap: 4px; padding: 2px 4px; border-radius: 4px; color: #4d3823; font-size: 10px; line-height: 1.35; }
+.kairo-usage-rate-row b { font-weight: 800; }
+.kairo-usage-rate-row span:not(:first-child) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kairo-usage-rate-head { padding-bottom: 1px; background: transparent !important; color: #8e7354; font-size: 8.5px; }
+.kairo-usage-rate-head span:first-child { text-align: left; }
+.kairo-usage-rate-row.is-peak-row { background: #fff0cf; }
+.kairo-usage-rate-row.is-off-row { background: #e8f4f0; }
+.kairo-usage-rule { margin: 7px 0 0; padding-top: 6px; border-top: 1px dashed #d2b382; color: #755a3a; font-size: 10px; line-height: 1.5; }
+.kairo-usage-foot { margin: 3px 0 0; color: #8e775a; font-size: 9.5px; line-height: 1.5; }
 
 .kairo-hovercard { position: fixed; z-index: 2000; pointer-events: none; background: #fffaf0; color: #362719; border: 3px solid #5a3e28; border-radius: 11px; padding: 9px 11px; box-shadow: 0 4px 0 #3c2918, 0 14px 28px rgba(0, 0, 0, .28); font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif; line-height: 1.4; text-align: left; animation: kairo-tipin .12s ease-out both; max-height: calc(100vh - 16px); overflow-y: auto; }
 .kairo-hovercard-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
@@ -4090,6 +4375,15 @@ window.__ModuleLoader__.load({
 .kairo-panel:not([data-scene="studio"]) .kairo-chain-chip.is-current { background: var(--k-accent); border-color: var(--k-accent2); color: var(--k-accent-ink); box-shadow: 0 1px 0 rgba(0, 0, 0, .28); }
 .kairo-panel:not([data-scene="studio"]) .kairo-chain-arrow, .kairo-panel:not([data-scene="studio"]) .kairo-chain-meta { color: var(--k-muted); }
 .kairo-panel:not([data-scene="studio"]) .kairo-card-label { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-usage-mini { background: linear-gradient(145deg, var(--k-card), color-mix(in srgb, var(--k-accent) 16%, var(--k-card))); border-color: var(--k-accent); color: var(--k-text); box-shadow: 0 2px 0 rgba(0, 0, 0, .24); }
+.kairo-panel:not([data-scene="studio"]) .kairo-usage-mini:hover { background: var(--k-hover); }
+.kairo-panel:not([data-scene="studio"]) .kairo-usage-mini-head .kairo-card-label { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-usage-mini-more, .kairo-panel:not([data-scene="studio"]) .kairo-usage-mini-total span, .kairo-panel:not([data-scene="studio"]) .kairo-usage-mini-sub, .kairo-panel:not([data-scene="studio"]) .kairo-usage-mini-hint { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-usage-mini-total, .kairo-panel:not([data-scene="studio"]) .kairo-usage-mini-total strong { color: var(--k-text); }
+.kairo-panel:not([data-scene="studio"]) .kairo-usage-mini-cost { color: var(--k-accent2); }
+.kairo-panel:not([data-scene="studio"]) .kairo-usage-mini-now { color: var(--k-accent); }
+.kairo-panel:not([data-scene="studio"]) .kairo-usage-mini-now.is-peak { color: var(--k-accent2); }
+.kairo-panel:not([data-scene="studio"]) .kairo-usage-mini-warn { color: var(--k-accent2); }
 .kairo-panel:not([data-scene="studio"]) .kairo-now-line { color: var(--k-text); }
 .kairo-panel:not([data-scene="studio"]) .kairo-detail-code { background: var(--k-field); border-color: var(--k-card-edge); color: var(--k-field-text); }
 .kairo-panel:not([data-scene="studio"]) .kairo-detail { border-top-color: var(--k-card-edge); color: var(--k-muted); }
@@ -4107,6 +4401,7 @@ window.__ModuleLoader__.load({
 .kairo-panel:not([data-scene="studio"]) .kairo-meaning-kicker { color: var(--k-accent); }
 .kairo-panel:not([data-scene="studio"]) .kairo-meaning-text { color: var(--k-text); }
 .kairo-panel:not([data-scene="studio"]) .kairo-command-label { color: var(--k-muted); }
+.kairo-panel:not([data-scene="studio"]) .kairo-hovercard-usage { color: var(--k-accent2); }
 
 .kairo-panel:not([data-scene="studio"]) .kairo-ticker { background: var(--k-ticker-bg); border-top-color: var(--k-toolbar-border); color: var(--k-text); }
 .kairo-panel:not([data-scene="studio"]) .kairo-ticker-label { background: var(--k-accent2); color: var(--k-accent-ink); }
@@ -4533,6 +4828,8 @@ window.__ModuleLoader__.load({
   .kairo-root-worker .kairo-bubble { font-size: 11px; }
   .kairo-journal-layer { padding: 8px; }
   .kairo-journal { width: 100%; height: 100%; }
+  .kairo-usage-top { grid-template-columns: 1fr; }
+  .kairo-usage-modal { height: 100%; }
 }
 @media (max-width: 540px) {
   .kairo-panel { right: 6px; bottom: 6px; width: calc(100vw - 12px); height: min(680px, calc(100vh - 12px)); border-radius: 12px; }
@@ -4565,6 +4862,15 @@ window.__ModuleLoader__.load({
   .kairo-journal-body { padding: 10px 9px 14px; }
   .kairo-journal-tally { width: 100%; margin-left: 0; }
   .kairo-journal-command-row, .kairo-journal-event-detail, .kairo-journal-receipt { margin-left: 0; }
+  .kairo-usage-body { padding: 8px 8px 12px; gap: 7px; }
+  .kairo-usage-head-badge { width: 34px; height: 34px; font-size: 19px; }
+  .kairo-usage-summary { padding: 8px 9px; }
+  .kairo-usage-big-tokens strong { font-size: 26px; }
+  .kairo-usage-big-cost strong { font-size: 21px; }
+  .kairo-usage-window-legends { grid-template-columns: 1fr; gap: 5px; }
+  .kairo-usage-rate-grid { grid-template-columns: 1fr; gap: 6px; }
+  .kairo-usage-avatar { width: 24px; }
+  .kairo-usage-avatar .kairo-person-wrap { flex: 0 0 auto; transform: scale(.86); transform-origin: bottom center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kairo-root *, .kairo-root *::before, .kairo-root *::after, .kairo-hovercard, .kairo-pill, .kairo-header-btn { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
@@ -4612,6 +4918,217 @@ window.__ModuleLoader__.load({
       if (isNaN(d.getTime())) return '';
       const pad = (n) => String(n).padStart(2, '0');
       return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+
+    function UsageModal({ usage: rawUsage, agents, pricing, peakNow, t, onClose, onPick, scene = 'studio' }) {
+      const closeRef = useRef(onClose);
+      closeRef.current = onClose;
+      useEffect(() => {
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') return;
+          event.preventDefault();
+          event.stopPropagation();
+          closeRef.current();
+        };
+        document.addEventListener('keydown', onKeyDown, true);
+        return () => document.removeEventListener('keydown', onKeyDown, true);
+      }, []);
+      const usage = normalizeUsageView(rawUsage);
+      const world = normalizeScene(scene || 'studio');
+      const totals = usage.totals;
+      const ranked = (Array.isArray(agents) ? agents : []).map((agent, index) => ({
+        agent, index, usage: normalizeUsageView(agent.usage),
+      })).sort((a, b) => (b.usage.costCny - a.usage.costCny)
+        || (b.usage.totals.totalTokens - a.usage.totals.totalTokens)
+        || ((a.agent.isRoot ? 0 : 1) - (b.agent.isRoot ? 0 : 1))
+        || (a.index - b.index));
+      const maxTokens = ranked.reduce((m, entry) => Math.max(m, entry.usage.totals.totalTokens), 0);
+      const totalTokens = totals.totalTokens;
+      const peakTokens = usage.peak.tokens.totalTokens;
+      const offPeakTokens = usage.offPeak.tokens.totalTokens;
+      const splitTotal = peakTokens + offPeakTokens;
+      const peakWidth = splitTotal > 0 ? Math.max(0, Math.min(100, peakTokens / splitTotal * 100)) : 0;
+      const breakdown = [
+        ['usageInput', totals.inputTokens, ''],
+        ['usageCacheRead', totals.cacheReadTokens, ''],
+        ['usageCacheWrite', totals.cacheWriteTokens, ''],
+        ['usageOutput', totals.outputTokens, totals.reasoningTokens > 0 ? t('usageReasoning') + ' ' + compactTokens(totals.reasoningTokens) : ''],
+      ];
+      const models = pricing && Array.isArray(pricing.models) ? pricing.models : [];
+      const asOf = pricing && pricing.asOf ? String(pricing.asOf) : '';
+      const peakRate = (rates, key) => {
+        const value = rates && Number(rates[key]);
+        return Number.isFinite(value) ? value.toFixed(2) : '—';
+      };
+      const windowLegend = (key, window) => h('div', { className: 'kairo-usage-window-legend is-' + key },
+        h('span', { className: 'kairo-usage-window-dot', 'aria-hidden': 'true' }),
+        h('div', { className: 'kairo-usage-window-copy' },
+          h('b', null, t(key === 'peak' ? 'usagePeak' : 'usageOffPeak')),
+          h('small', null, t('usageCalls', { n: exactTokens(window.requests) }) + ' · ' + exactTokens(window.tokens.totalTokens) + ' ' + t('usageTokens'))
+        ),
+        h('strong', { className: 'kairo-usage-window-cost', title: formatCny(window.costCny, true) }, '≈ ' + formatCny(window.costCny))
+      );
+      const unpricedGroups = usage.groups.filter((group) => !group.priced && (group.requests > 0 || group.totals.totalTokens > 0));
+
+      return h('div', {
+        className: 'kairo-journal-layer kairo-usage-layer',
+        onMouseDown: (event) => { if (event.target === event.currentTarget) onClose(); },
+      },
+        h('section', {
+          className: 'kairo-journal kairo-usage-modal', role: 'dialog', 'aria-modal': 'true',
+          'aria-label': t('usageModalTitle'), 'data-kairo-usage': 'dashboard',
+        },
+          h('header', { className: 'kairo-journal-head kairo-usage-head' },
+            h('span', { className: 'kairo-usage-head-badge', 'aria-hidden': 'true' }, '📊'),
+            h('div', { className: 'kairo-journal-heading' },
+              h('h2', null, t('usageModalTitle')),
+              h('p', { className: 'kairo-journal-role' }, t('usageModalSubtitle'))
+            ),
+            h('div', { className: 'kairo-journal-head-actions' },
+              h('button', {
+                type: 'button', autoFocus: true, className: 'kairo-journal-icon-btn is-close', 'data-kairo-action': 'usage-close',
+                onClick: onClose, title: t('usageClose'), 'aria-label': t('usageClose'),
+              }, '×')
+            )
+          ),
+          h('div', { className: 'kairo-journal-body kairo-usage-body', 'data-kairo-usage-body': 'scroll' },
+            h('div', { className: 'kairo-usage-top' },
+              h('section', { className: 'kairo-usage-summary' + (usageHasData(usage) ? '' : ' is-empty') },
+                h('div', { className: 'kairo-usage-summary-head' },
+                  h('span', { className: 'kairo-usage-kicker' }, '🪙 ' + t('usageTotal')),
+                  h('span', { className: 'kairo-usage-window-pill ' + (peakNow ? 'is-peak' : 'is-off') },
+                    (peakNow ? '☀️ ' : '🌙 ') + t(peakNow ? 'usageCurrentPeak' : 'usageCurrentOffPeak')
+                  )
+                ),
+                h('div', { className: 'kairo-usage-big-tokens', title: exactTokens(totalTokens) + ' ' + t('usageTokens') },
+                  h('strong', null, compactTokens(totalTokens)), h('span', null, t('usageTokens'))
+                ),
+                h('div', { className: 'kairo-usage-big-cost', title: t('usageEstimate') + ' · ' + formatCny(usage.costCny, true) },
+                  h('span', { className: 'kairo-usage-est-label' }, t('usageEstimate')),
+                  h('strong', null, '≈ ' + formatCny(usage.costCny))
+                ),
+                h('div', { className: 'kairo-usage-total-sub' },
+                  t('usageTotalOf') + ' · ' + t('usageCalls', { n: exactTokens(usage.requests) })
+                ),
+                usageHasData(usage)
+                  ? h('div', { className: 'kairo-usage-breakdown' },
+                      breakdown.map(([key, value, extra]) => h('div', { key, className: 'kairo-usage-stat' },
+                        h('span', null, t(key)),
+                        h('strong', { title: exactTokens(value) }, compactTokens(value)),
+                        extra ? h('small', null, extra) : null
+                      ))
+                    )
+                  : h('p', { className: 'kairo-usage-empty-note' }, t('usageNoDataHint')),
+                usage.unpricedTokens > 0
+                  ? h('div', { className: 'kairo-usage-unpriced-note' }, '⚠ ' + t('usageUnpriced', { n: exactTokens(usage.unpricedTokens) }))
+                  : null,
+                usage.updatedAt ? h('div', { className: 'kairo-usage-updated' }, '🕒 ' + t('usageTime') + ' ' + clockLabel(usage.updatedAt)) : null
+              ),
+              h('section', { className: 'kairo-usage-ranking-card' },
+                h('div', { className: 'kairo-usage-section-head' },
+                  h('h3', null, '🏆 ' + t('usageByAgent')),
+                  h('span', null, t('usageByAgentHint'))
+                ),
+                ranked.length
+                  ? h('div', { className: 'kairo-usage-rows' },
+                      ranked.map((entry, index) => {
+                        const agent = entry.agent;
+                        const own = entry.usage;
+                        const ownTokens = own.totals.totalTokens;
+                        const share = maxTokens > 0 ? Math.max(2, Math.round(ownTokens / maxTokens * 100)) : 0;
+                        const name = displayName(agent, t);
+                        return h('button', {
+                          key: agent.id, type: 'button', className: 'kairo-usage-row' + (agent.isRoot ? ' is-root' : ''),
+                          'data-agent-id': agent.id, onClick: () => onPick && onPick(agent.id),
+                          title: t('usageClickAgent', { name }),
+                        },
+                          h('span', { className: 'kairo-usage-rank ' + (index < 3 ? 'is-top is-top-' + (index + 1) : '') }, String(index + 1)),
+                          h('span', { className: 'kairo-usage-avatar', 'aria-hidden': 'true' },
+                            h(PixelPerson, {
+                              variant: agent.colorIndex || 0, state: agent.status === 'running' ? 'working' : 'idle',
+                              isRoot: !!agent.isRoot, scene: world, depth: agent.orgDepth || 1, reports: agent.childCount || 0,
+                            })
+                          ),
+                          h('span', { className: 'kairo-usage-row-name' },
+                            h('strong', null, name),
+                            h('small', null, displayRole(agent, world, t))
+                          ),
+                          h('span', { className: 'kairo-usage-row-tokens', title: exactTokens(ownTokens) + ' ' + t('usageTokens') },
+                            h('b', null, compactTokens(ownTokens)),
+                            h('small', null, t('usageCalls', { n: exactTokens(own.requests) }))
+                          ),
+                          h('span', { className: 'kairo-usage-row-cost', title: t('usageEstimate') + ' ' + formatCny(own.costCny, true) },
+                            h('b', null, '≈ ' + formatCny(own.costCny)),
+                            own.unpricedTokens > 0 ? h('small', null, '⚠ ' + compactTokens(own.unpricedTokens)) : null
+                          ),
+                          h('span', { className: 'kairo-usage-row-bar', 'aria-hidden': 'true' },
+                            h('i', { style: { width: share + '%' } })
+                          )
+                        );
+                      })
+                    )
+                  : h('p', { className: 'kairo-usage-empty-note' }, t('usageNoData'))
+              )
+            ),
+            h('section', { className: 'kairo-usage-panel kairo-usage-windows' },
+              h('div', { className: 'kairo-usage-section-head' },
+                h('h3', null, '🏔 ' + t('usageSplitTitle')),
+                h('span', null, '☀️ ' + t('usagePeak') + ' / 🌙 ' + t('usageOffPeak'))
+              ),
+              h('div', { className: 'kairo-usage-split-bar', role: 'img', 'aria-label': t('usageSplitTitle') + ': ' + Math.round(peakWidth) + '% / ' + Math.round(100 - peakWidth) + '%' },
+                h('i', { className: 'is-peak', style: { width: peakWidth + '%' } }),
+                h('i', { className: 'is-off', style: { width: (splitTotal > 0 ? 100 - peakWidth : 0) + '%' } })
+              ),
+              h('div', { className: 'kairo-usage-window-legends' },
+                windowLegend('peak', usage.peak),
+                windowLegend('off', usage.offPeak)
+              )
+            ),
+            h('section', { className: 'kairo-usage-panel kairo-usage-rates' },
+              h('div', { className: 'kairo-usage-section-head' },
+                h('h3', null, '🧾 ' + t('usageRates')),
+                h('span', null, models.length && asOf ? t('usageRatesHint', { d: asOf }) : t('usageNoPricing'))
+              ),
+              models.length
+                ? h('div', { className: 'kairo-usage-rate-grid' },
+                    models.map((model) => {
+                      const group = usage.groups.find((item) => item.id === model.id);
+                      return h('div', { key: model.id, className: 'kairo-usage-rate-card' },
+                        h('div', { className: 'kairo-usage-rate-title' },
+                          h('b', null, model.label || model.id),
+                          group && group.requests > 0
+                            ? h('span', null, compactTokens(group.totals.totalTokens) + ' ' + t('usageTokens') + ' · ≈ ' + formatCny(group.costCny, true))
+                            : null
+                        ),
+                        h('div', { className: 'kairo-usage-rate-table' },
+                          h('div', { className: 'kairo-usage-rate-row kairo-usage-rate-head' },
+                            h('span', null, t('usagePeak') + ' / ' + t('usageOffPeak')),
+                            h('span', null, t('usageRateHit')),
+                            h('span', null, t('usageRateMiss')),
+                            h('span', null, t('usageRateOut'))
+                          ),
+                          ['peak', 'offPeak'].map((window) => h('div', { key: window, className: 'kairo-usage-rate-row' },
+                            h('b', null, t(window === 'peak' ? 'usagePeak' : 'usageOffPeak')),
+                            h('span', null, peakRate(model.rates && model.rates[window], 'cacheHit')),
+                            h('span', null, peakRate(model.rates && model.rates[window], 'cacheMiss')),
+                            h('span', null, peakRate(model.rates && model.rates[window], 'output'))
+                          ))
+                        )
+                      );
+                    })
+                  )
+                : null,
+              unpricedGroups.length
+                ? h('div', { className: 'kairo-usage-unpriced-note' },
+                    '⚠ ' + unpricedGroups.map((group) => (group.label || group.id || t('usageUnknownModel')) + ' · ' + exactTokens(group.totals.totalTokens) + ' ' + t('usageTokens')).join('；')
+                  )
+                : null,
+              h('p', { className: 'kairo-usage-rule' }, '☀️🌙 ' + t('usagePeakRule')),
+              h('p', { className: 'kairo-usage-foot' }, t('usageFoot'))
+            )
+          )
+        )
+      );
     }
 
     function JournalModal({ history, agent, byId, t, onClose, onRetry, onRefresh, scene = 'studio' }) {
@@ -4806,6 +5323,7 @@ window.__ModuleLoader__.load({
       const { w: vw, h: vh } = useViewport();
       const [tip, setTip] = useState(null);
       const [hoveredId, setHoveredId] = useState(null);
+      const [usageOpen, setUsageOpen] = useState(false);
       const sceneRef = useRef(null);
       const panelRef = useRef(null);
       const refs = useRef({});
@@ -4823,8 +5341,8 @@ window.__ModuleLoader__.load({
         bus.pointResolver = resolver;
         return () => { if (bus.pointResolver === resolver) bus.pointResolver = null; };
       }, []);
-      useEffect(() => { if (!s.open) { setTip(null); setHoveredId(null); } }, [s.open]);
-      useEffect(() => { setTip(null); setHoveredId(null); }, [s.rootId]);
+      useEffect(() => { if (!s.open) { setTip(null); setHoveredId(null); setUsageOpen(false); } }, [s.open]);
+      useEffect(() => { setTip(null); setHoveredId(null); setUsageOpen(false); }, [s.rootId]);
 
       const snap = s.snapshot;
       const agents = decorateAgents((snap && Array.isArray(snap.agents) && snap.agents) || [], t);
@@ -4864,6 +5382,15 @@ window.__ModuleLoader__.load({
         if (!id) return;
         setTip(null); setHoveredId(null);
         bus.openHistory(id);
+      };
+      const openUsage = () => {
+        setTip(null); setHoveredId(null);
+        setUsageOpen(true);
+      };
+      const pickFromUsage = (id) => {
+        if (!rootNode) return;
+        bus.selectAgent(!id || id === rootNode.id ? null : id);
+        setUsageOpen(false);
       };
 
       const startDrag = (event) => {
@@ -4991,7 +5518,7 @@ window.__ModuleLoader__.load({
             node: viewNode, snapshot: snap, agents, byId, nameOf, t, now,
             onBack: () => bus.selectAgent(null), pinned: !!(s.selectedId && s.selectedId === viewNode.id),
             onPin: (id) => bus.selectAgent(!id || id === rootNode.id ? null : id),
-            onOpenHistory: openJournal, scene: sceneKey,
+            onOpenHistory: openJournal, onOpenUsage: openUsage, scene: sceneKey,
           })
         );
       }
@@ -5122,12 +5649,16 @@ window.__ModuleLoader__.load({
           ),
           ticker,
           toolbar,
-          journalOpen ? h(JournalModal, {
+          journalOpen && !usageOpen ? h(JournalModal, {
             history: s.history, agent: byId(s.history.agentId), byId, t, scene: sceneKey,
             onClose: () => bus.closeHistory(), onRetry: () => bus.refreshHistory(), onRefresh: () => bus.refreshHistory(),
           }) : null
+          ,usageOpen && snap && rootNode ? h(UsageModal, {
+            usage: snap.usage, agents, pricing: snap.pricing, peakNow: !!snap.peakNow, t, scene: sceneKey,
+            onClose: () => setUsageOpen(false), onPick: pickFromUsage,
+          }) : null
         ),
-        tipNode && !journalOpen ? h(HoverCard, { tip, node: tipNode, snapshot: snap, byId, nameOf, t, vw, vh, scene: sceneKey }) : null
+        tipNode && !journalOpen && !usageOpen ? h(HoverCard, { tip, node: tipNode, snapshot: snap, byId, nameOf, t, vw, vh, scene: sceneKey }) : null
       );
     }
 

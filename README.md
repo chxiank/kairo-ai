@@ -1,12 +1,20 @@
 # 开罗AI · Kairo AI
 
-把 DeepSeek Harness 的 agent 会话变成会穿越世界的像素办公室：平时是暖木画室，窗外一换就成了 **霓虹雨巷、珊瑚海底、星环轨道、金銮朝堂、古罗马庄园或暗夜魔堡**。员工也会跟着入乡随俗：化身霓虹改造人、不同的人鱼、星环宇航员、朝堂君臣、罗马庄园里的主仆，或是魔堡里的死神管家、恶魔管事和捣蛋小怪。店长（主 agent）坐镇前台，子 agent 们有自己的正式名字和职务，按真实上下级住进「今日团队树」。谁在带队、谁在干活、收到的委托是什么、手上这步有什么意义，都能一眼看见。
+[![DeepSeek Harness plugin](https://img.shields.io/badge/DeepSeek%20Harness-plugin-7a5fc7)](https://awesome-dsh-plugin.com/p/chxiank/kairo-ai/) [![Version](https://img.shields.io/badge/version-0.7.0-d0872e)](https://github.com/chxiank/kairo-ai/releases/tag/v0.7.0) [![License: MIT](https://img.shields.io/badge/license-MIT-4b8a65)](LICENSE)
 
-> 插件包名：`@local/kairo-ai` · **v0.6.0** · 作者：**coxok** · [MIT License](LICENSE)
+**一个只读、实时、可交互的像素显示面板：让 DeepSeek Harness 里的主 agent、子 agent 和每一份 token 花费都看得见。**
+
+店长（主 agent）和子 agent 按真实上下级住进像素办公室。同一屏里能看清：谁在带队、谁在干活、刚收到什么委托、这一步操作有什么意义、各自用了多少 token、按峰谷时段估算大概花了多少钱。界面有 **暖木画室、霓虹雨巷、珊瑚海底、星环轨道、金銮朝堂、古罗马庄园、暗夜魔堡** 七套完整像素世界：不同世界有不同布景、配色和员工造型，金銮朝堂、古罗马庄园、暗夜魔堡还各有专属座位布局和工作动作。名字、团队关系、任务和用量始终来自真实会话，不是演示或角色扮演，也不会干预 agent 执行。
+
+> 插件包名：`@local/kairo-ai` · **v0.7.0** · 作者：**coxok** · [MIT License](LICENSE)
 >
 > GitHub：[chxiank/kairo-ai](https://github.com/chxiank/kairo-ai)
 
-![开罗AI 办公室总览：像素办公室、三层团队树与短委托气泡](preview.png)
+![开罗AI 办公室总览：像素办公室、三层团队树、短委托气泡与右侧观察窗里的用量账单](preview.png)
+
+![用量总览：整个项目的 token、按峰谷估算的花费与每位伙伴的用量排行](preview-usage.png)
+
+![用量总览往下翻：峰谷拆分、模型费率表和未定价模型提示](preview-usage-rates.png)
 
 ![悬停看动作意义与具体命令：珊瑚海底的南乔是潮汐海豚](preview-hover.png)
 
@@ -23,6 +31,14 @@
 ![珊瑚海底：玻璃穹顶、蝠鲼、鱼群、珊瑚、水草与上升的气泡](preview-ocean.png)
 
 ![星环轨道：星云、带环行星、星座、探测器与甲板观测站](preview-space.png)
+
+## v0.7 新看点：每位伙伴的 token 与花费，一屏看清
+
+- **⚡ 用量账单**：右侧观察窗多了一张用量卡——显示当前盯住的这位伙伴累计用了多少 token、估算花费、模型调用次数、当前属于峰时还是谷时；如果有未定价模型，会单独标出 token 数，不悄悄算成 0 元。悬停小人时，浮卡也会带上同样的用量摘要。
+- **📊 用量总览**：点用量卡或 `打开用量面板 ↗`，就能看到项目总计（店长与全部子 agent 合计）的总 token、估算花费、模型调用次数；下方拆开 **未命中输入 / 缓存命中 / 缓存写入 / 模型输出**，并单列其中“含推理 token”。左边是峰谷切分，右边是伙伴用量排行榜：每位 agent 分别用了多少 token、调用几次、估算花多少钱，按估算花费从高到低排，点一下可以跳回那位伙伴的档案。榜单和费率区都能滚动，窄面板里也不会挤成一团。
+- **⛰️ 按时段估算人民币花费**：每笔模型调用按它发生时的时间判断峰谷，而不是按你现在打开面板的时间。峰时为北京时间周一至周五 `09:00–12:00`、`14:00–18:00`（不含法定节假日）；周末与法定节假日全天按谷时。模型、缓存命中/未命中/写入与输出分别计价，帮你看懂钱大概花在哪里。
+- **🧾 口径诚实**：总 token 为未命中输入、缓存命中、缓存写入与输出四个互不重叠的桶之和；推理 token 已包含在输出里，只展示不重复相加。有请求重试或同一 turn/step 被重复记录时，按 DSH 的用量折叠规则去重或替换，不把一次调用算两遍。未知模型会被标成“未定价”，不瞎猜价格。
+- **仍是那块只读显示面板**：用量从 DSH 已记录的会话事件里本地计算并显示，不调用模型、不上传数据、不改变会话；它只负责把账讲清楚，不会自动调参、替你花钱或给模型发指令。
 
 ## v0.6 新看点：三座新世界，换景、换座、换装又换戏
 
@@ -67,6 +83,21 @@
 - **「跟随对话 / 固定项目」开关**：标题栏右侧默认选中 `🧭 跟随对话`。你在 DSH 里换一个对话，办公室会自动切到那个项目；还没有正在看的对话时，会显示一张“还没找到你正在看的对话”的小等待卡，不会乱抓别的项目。点 `📌 固定项目` 就把办公室停在这里，之后切对话也不动；直接点项目下拉框选项目会自动进入固定模式。这个选择和固定项目 id 会记在浏览器本地，下次打开接着用。
 - **场景氛围可以换**：v0.3 先试了晨光、雨日、落日、夜灯四种轻量氛围；v0.4 已把它们升级成四个拥有各自布景、主题和动态细节的完整世界（见上）。
 
+## 用量与花费的估算口径
+
+面板内使用的费率快照日期为 **2026-12-31**，单位为人民币元 / 百万 token：
+
+| 模型 | 时段 | 缓存命中 | 未命中输入 | 模型输出 |
+| --- | --- | ---: | ---: | ---: |
+| DeepSeek Flash | 峰时 | 0.04 | 2.00 | 8.00 |
+| DeepSeek Flash | 谷时 | 0.02 | 1.00 | 4.00 |
+| DeepSeek V4 Pro | 峰时 | 0.30 | 9.00 | 27.00 |
+| DeepSeek V4 Pro | 谷时 | 0.15 | 4.50 | 13.50 |
+
+- **峰时**：北京时间周一至周五 `09:00–12:00`、`14:00–18:00`，不含法定节假日；其余时段（含周末与法定节假日全天）按谷时。节日日期表与这套参考价取自本机使用的 DeepSeek 用量参考实现（`dsh-whale-widget`），以官方实时公告为准。插件不会联网更新价格，也没有偷偷调用付费接口去查价。
+- **计价**：每条用量记录按事件时间确定峰/谷，分别累计缓存命中、未命中输入、缓存写入和输出。`缓存写入` 按该模型的未命中输入价估算；`缓存命中` 按命中价；`推理 token` 是输出的子集，只单列不额外收费。`request/header`、`request/context` 和 `assistant/message` 里的模型字段用于归属模型；`deepseek-flash` / `deepseek-v4-flash` / `deepseek-v4-flash-vision-exp` 归 DeepSeek Flash，`deepseek-v4-pro` 归 DeepSeek V4 Pro。其他模型只统计 token 并标记“未定价”，估算花费只计已定价部分。
+- **估算不是账单**：仅计算模型 token 费用，不含工具调用、联网搜索、外部服务等可能单独计费的项目，也不含充值折扣、代金券或官方未来的调价；人民币金额保留两位小数展示，排序使用未四舍五入的累计值。请以 DeepSeek 官方账单为准。
+
 ## 一直都在的趣味
 
 - **多级团队树**：子 agent 之间也有上下级。卡片按真实 `parentId` 套进上级的小组：鹿鸣（L1）带队，南乔（L2）归鹿鸣管，画屏（L3）又归南乔管——部门色、虚线树枝、`↳ 上级` 与 `L1 / L2 / L3` 徽章直接把关系画出来。铺满时自动排成三列；更深时会切成两列并在团队区滚动，五层嵌套也试过看得清、点得到。
@@ -83,7 +114,7 @@
 1. 在 DSH 的插件页确认 **开罗AI** 已启用（`kairo-ai` / `@local/kairo-ai`）。
 2. 打开任意会话。如果右侧会话顶部还没出现开罗AI按钮，或者右下角没有浮动胶囊：先刷新页面；若仍没有，请完整重启一次 DSH 桌面端，让主进程重新生成客户端模块清单。
 3. 点会话顶部的 **开罗AI** 或右下角浮动胶囊打开办公室。默认是 `跟随对话`；想一直看同一个项目就点 `固定项目` 或直接选下拉框。建议点 `▢` 铺满窗口，在看板旁边看员工干活。
-4. 干活的子 agent 头顶显示的是上级的短委托。悬停气泡看「这件事的意义 + 具体命令」；点小人钉住观察窗；双击小人翻工作手账。
+4. 干活的子 agent 头顶显示的是上级的短委托。悬停气泡看「这件事的意义 + 具体命令 + 用量摘要」；点小人钉住观察窗；双击小人翻工作手账。右侧观察窗的 `⚡ 用量账单` 会打开整个项目的用量总览，里面能看见每位伙伴分别用了多少 token、估算花了多少钱。
 5. 开一个真实任务让店长招募子 agent。新伙伴会按真实层级住进团队树，新互动会慢慢排进演出队列；也可以暂停、调速度、换场景、只看干活中的。
 
 ### 安装
@@ -111,6 +142,8 @@ dsh plugin --profile desktop add git+https://github.com/chxiank/kairo-ai.git
 | 悬停气泡 / 工位 | 浮卡：简短委托、动作意义、工具名与参数摘要、任务全文、耗时 |
 | 点小人工位 | 在右侧钉住 / 取消观察窗；悬停时标“悬停预览”，钉住后标“已盯住” |
 | 双击小人 | 打开他的工作手账；也可以点观察窗的 `📒 工作手账`，右上角 `↻` 刷新 |
+| 悬停浮卡里的 `⚡ … Token` / 观察窗的 `⚡ 用量账单` | 查看这位伙伴的累计 token、估算花费与模型调用次数；点开进入用量总览 |
+| 用量总览里的伙伴行 | 跳回这位伙伴的档案并关掉账本；按 `Esc`、右上角 `×` 或点背景也能合上 |
 | `跟随对话` / `固定项目` | 跟随当前主对话自动切换，或固定在所选项目；点项目下拉会切到固定模式 |
 | `🎬 暖木画室 / 霓虹雨巷 / 珊瑚海底 / 星环轨道 / 金銮朝堂 / 古罗马庄园 / 暗夜魔堡` | 在七个完整像素世界之间换景；新世界还会成套更换工位、角色服装与工作动作，偏好会记住 |
 | `⏸ 歇业` / `▶ 继续营业` | 暂停或继续动画；暂停时顶部显示“办公室歇业中 · 动画暂停，消息照常记录”，新消息照常进队列 |
@@ -130,28 +163,29 @@ dsh plugin --profile desktop add git+https://github.com/chxiank/kairo-ai.git
 - `subagents.listDescendants`：补齐子 agent 档案、父子关系、标签；`parentId` 决定小人住进哪一层小组；
 - `agent/status` 与子 agent 生命周期事件：跟踪谁开始、谁干完、停在哪一步；
 - 会话事件里的 `turn/start`、`user/message`、`assistant/message`、`tool/call`、`tool/result`、`turn/end`：折叠成当前动作、统计和互动流水；
+- `assistant/message` 与 `assistant/attempt` 的 `usage` 字段：提取模型、turn/step 以及未命中输入、缓存命中、缓存写入、输出、推理 token；`request/header`、`request/context` 和消息来源里的模型名用于归属模型。`assistant/attempt` 先流式给出用量、`assistant/message` 随后给出最终值时，同一 turn/step 用后来者替换而不是重复相加；`llm/retry-started` 清空该槽位，重试才作为新的一次调用计入；
 - 父会话里的 `subagent` / `subagent_fork` 工具调用：与子会话按名字、标签、时间和调用顺序配对，恢复“主 agent 发给他的委托”；
 - `sessions.list` 的当前主视图（`mainView`）：让“跟随对话”知道你在看哪个会话。
 
 两个只读路由：
 
-- `GET /api/kairo-ai/state[?root=<sessionId>]`：约每 1 秒轮询；实时状态和互动队列。
+- `GET /api/kairo-ai/state[?root=<sessionId>]`：约每 1 秒轮询；实时状态、互动队列、每位 agent 的 `usage` 和计价规则 `pricing`，客户端据此聚合出项目用量总览。
 - `GET /api/kairo-ai/history?agentId=<id>&root=<rootId>`：打开手账时才请求；返回 `history.delegation`（收到的委托）、`history.report`（交付回执）、`history.items`（最多 500 条工具/对话事项）和 `history.omitted`。
 
-气泡短句和动作意义是确定性的本地文案模板：根据实际工具名、参数、文件、命令与上层委托提炼，不调用额外模型、不编造命令；原始工具名、路径、改动摘要和命令仍原样列在浮卡、观察窗与手账里。工作手账里的「交付回执」以父会话的 `subagent-settled` 为权威，没有可靠回执时会如实标成“已寄出 / 还在办事 / 暂未查到”，不会把“正在送”说成“已经送到”。
+气泡短句和动作意义是确定性的本地文案模板：根据实际工具名、参数、文件、命令与上层委托提炼，不调用额外模型、不编造命令；原始工具名、路径、改动摘要和命令仍原样列在浮卡、观察窗与手账里。用量由本地读取的真实 usage 事件折叠而来，不是估算的 token 数；只有人民币金额是按上表费率做的估算。工作手账里的「交付回执」以父会话的 `subagent-settled` 为权威，没有可靠回执时会如实标成“已寄出 / 还在办事 / 暂未查到”，不会把“正在送”说成“已经送到”。
 
 ## 源码结构
 
-- `index.js`：DSH 主进程插件。注册 `/api/kairo-ai/state` 与 `/api/kairo-ai/history`；维护项目记录、折叠事件、统计、互动流水、委托恢复与 `buildHistory`；纯函数在末尾 `__test` 导出，便于单测。
+- `index.js`：DSH 主进程插件。注册 `/api/kairo-ai/state` 与 `/api/kairo-ai/history`；维护项目记录、折叠事件、统计、互动流水、委托恢复与 `buildHistory`；`usageFromEvent` / `applyUsageEvent` 按 DSH 的 turn/step 语义折叠用量，`usageCost` / `isPeakAt` 负责分时计价与聚合，`serializeNode` 把每位 agent 的 `usage` 带进快照；纯函数在末尾 `__test` 导出，便于单测。
 - `client.js`：DSH Web 客户端插件（无需打包，React via DSH ModuleLoader）。注册全局办公室覆盖层、会话顶部按钮和右下角浮动胶囊；包含像素小人 / 七世界布景 SVG（`StudioBackdrop`、`CyberBackdrop`、`OceanBackdrop`、`SpaceBackdrop`、`CourtBackdrop`、`VillaBackdrop`、`CastleBackdrop`）、CSS、中英双语词典、活动队列与偏好；
   - 员工名字和职务在 `decorateAgents` / `persona*` / `displayName` 里生成；
   - 换装由 `PixelPerson` 的 `studio / cyber / ocean / space / court / villa / castle` 七套 SVG 分支负责；`worldRole` 决定各世界里的趣味职务，`worldForm` 与 `CYBER_FORMS`、`OCEAN_FORMS`、`SPACE_FORMS`、`COURT_FORMS`、`VILLA_FORMS`、`CASTLE_FORMS` 等按团队层级与 `colorIndex` 决定形态称谓、服装和身份色；
   - 递归团队树是 `TeamBranch`，小人是 `Worker`，背景世界是 `StudioBackdrop` / `CyberBackdrop` / `OceanBackdrop` / `SpaceBackdrop` / `CourtBackdrop` / `VillaBackdrop` / `CastleBackdrop`，浮卡是 `HoverCard`，右栏是 `Dossier`；
-  - 工作手账是 `JournalModal`；场景特效是 `SceneFx`；跟随后端的逻辑在 `bus` / `attachMainWatcher` / `readMainTarget`。
+  - 工作手账是 `JournalModal`；用量总览是 `UsageModal`，观察窗小卡是 `UsageMini`，悬停浮卡的用量摘要在 `HoverCard`；场景特效是 `SceneFx`；跟随后端的逻辑在 `bus` / `attachMainWatcher` / `readMainTarget`。
 - `cordis.patch.yml`：向 profile 插入 `kairo-ai` bundle 的补丁。
 - `locale/zh.json`、`locale/en.json`、`icon.svg`、`icon.png`：插件元数据。
 - `package.json`：`exports` 暴露 `./client` 和 `./locale/*.json`，`dsh.client` 声明 web 端注入依赖；`screenshots.json` 列出市场展示图。
-- `preview*.png`：本 README 使用的功能与七世界截图；`preview-court.png`、`preview-villa.png`、`preview-castle.png` 是 v0.6 三座新世界的员工换装与专属座次。
+- `preview*.png`：本 README 使用的功能与七世界截图；`preview-usage.png`、`preview-usage-rates.png` 是 v0.7 用量总览及计价明细，`preview-court.png`、`preview-villa.png`、`preview-castle.png` 是三座新世界的员工换装与专属座次。`tests/usage.test.mjs` 是无需 DSH 运行时的计价/重试/未定价模型单元测试。
 
 不需要构建，也没有外网依赖、外部字体或额外 npm 包。七个世界的布景、粒子、换装与工作动作都画在插件内。
 
@@ -166,6 +200,7 @@ dsh plugin --profile desktop add git+https://github.com/chxiank/kairo-ai.git
 - “跟随对话”依赖 DSH 客户端 `sessions` 服务的当前主视图；如果找不到正在看的对话，会显示等待卡而不是乱选项目，可随时切到「固定项目」。
 - 所有动画为前端时间模拟，不修改会话、不影响 agent 执行；即使关闭、暂停或收起面板，消息仍由 DSH 正常记录，下次打开会补齐最近状态。
 - 目前互动队列最多保留 18 段；一次性新到很多互动时会丢掉最旧待演段，只回放最近 6 段。世界、跟随模式、固定项目、声音、暂停、倍速、窗口位置都保存在当前浏览器本地。
+- 用量和费用是本地只读估算：token 数字来自 DSH 会话里真实记录的 usage 字段，费率是 2026-12-31 的参考快照；未收录模型会标成“未定价”，工具/搜索等非 token 费用和官方优惠不在其中，实际应付金额以官方账单为准。用量总览最多列出当前项目已知的根 agent 与各子 agent。
 
 ## 作者与许可
 

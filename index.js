@@ -82,6 +82,325 @@ function clampInt(value, min, max) {
   return Number.isFinite(n) ? Math.max(min, Math.min(max, Math.trunc(n))) : min;
 }
 
+// ── Model usage & cost estimate ─────────────────────────────────────────────
+// Source: the official DeepSeek pricing page (CNY / million tokens), checked
+// 2026-12-31. Prices are estimates for this dashboard, never an account bill.
+// Peak: Mon–Fri 09:00–12:00 and 14:00–18:00, Beijing time, excluding Chinese
+// statutory holidays. Weekends (including makeup workdays) and holidays are
+// off-peak all day. Holiday arrangements for 2026 and 2027 are listed below.
+const PRICING_AS_OF = '2026-12-31';
+const PRICING_TIMEZONE = 'Asia/Shanghai';
+const PEAK_HOURS = [[9, 12], [14, 18]];
+const WEEKEND_VALLEY_FROM_MS = Date.UTC(2026, 7, 22, 16, 0, 0); // 2026-08-23 00:00 +08:00
+const HOLIDAY_VALLEY_FROM_MS = Date.UTC(2026, 8, 18, 16, 0, 0); // 2026-09-19 00:00 +08:00
+
+function expandDayRanges(ranges) {
+  const days = [];
+  for (const [from, to] of ranges) {
+    let at = Date.parse(from + 'T00:00:00Z');
+    const end = Date.parse(to + 'T00:00:00Z');
+    while (at <= end) {
+      days.push(new Date(at).toISOString().slice(0, 10));
+      at += 86400000;
+    }
+  }
+  return days;
+}
+
+const HOLIDAY_VALLEY = new Set(expandDayRanges([
+  ['2026-01-01', '2026-01-03'], ['2026-02-15', '2026-02-23'], ['2026-04-04', '2026-04-06'],
+  ['2026-05-01', '2026-05-05'], ['2026-06-19', '2026-06-21'], ['2026-09-25', '2026-09-27'],
+  ['2026-10-01', '2026-10-07'], ['2027-01-01', '2027-01-03'], ['2027-02-05', '2027-02-13'],
+  ['2027-04-03', '2027-04-05'], ['2027-05-01', '2027-05-05'], ['2027-06-09', '2027-06-09'],
+  ['2027-09-15', '2027-09-15'], ['2027-10-01', '2027-10-07'],
+]));
+
+const PRICING_MODELS = Object.freeze({
+  'deepseek-flash': {
+    label: 'DeepSeek Flash',
+    rates: {
+      offPeak: { cacheHit: 0.02, cacheMiss: 1, output: 4 },
+      peak: { cacheHit: 0.04, cacheMiss: 2, output: 8 },
+    },
+  },
+  'deepseek-v4-pro': {
+    label: 'DeepSeek V4 Pro',
+    rates: {
+      offPeak: { cacheHit: 0.15, cacheMiss: 4.5, output: 13.5 },
+      peak: { cacheHit: 0.3, cacheMiss: 9, output: 27 },
+    },
+  },
+});
+
+const MODEL_ALIASES = Object.freeze({
+  'deepseek-flash': 'deepseek-flash',
+  'deepseek-v4-flash': 'deepseek-flash',
+  'deepseek-v4-flash-vision-exp': 'deepseek-flash',
+  'deepseek-v4-pro': 'deepseek-v4-pro',
+});
+
+const USAGE_TOKEN_KEYS = ['totalTokens', 'inputTokens', 'outputTokens', 'cacheReadTokens', 'cacheWriteTokens', 'reasoningTokens'];
+
+function emptyUsageTokens() {
+  return { totalTokens: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, reasoningTokens: 0 };
+}
+
+function roundMoney(value) {
+  if (!Number.isFinite(value) || Math.abs(value) < 0.0000005) return 0;
+  return Number(value.toFixed(6));
+}
+
+function eventTimeMs(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return n > 1e11 ? n : n * 1000;
+}
+
+function isPeakAt(value) {
+  const ms = eventTimeMs(value);
+  if (ms == null) return false;
+  // Shift UTC by +8h so UTC getters describe the Beijing calendar clock.
+  const bj = new Date(ms + 8 * 3600000);
+  if (ms >= WEEKEND_VALLEY_FROM_MS) {
+    const dow = bj.getUTCDay();
+    if (dow === 0 || dow === 6) return false;
+  }
+  if (ms >= HOLIDAY_VALLEY_FROM_MS && HOLIDAY_VALLEY.has(bj.toISOString().slice(0, 10))) return false;
+  const hour = bj.getUTCHours();
+  return PEAK_HOURS.some(([start, end]) => hour >= start && hour < end);
+}
+
+function canonicalModelId(raw) {
+  let id = String(raw || '').trim().toLowerCase();
+  if (!id) return '';
+  if (Object.prototype.hasOwnProperty.call(MODEL_ALIASES, id)) return MODEL_ALIASES[id];
+  // Accept provider-qualified ids such as deepseek-account/deepseek-flash.
+  for (const [alias, canonical] of Object.entries(MODEL_ALIASES)) {
+    if (id.endsWith('/' + alias) || id.endsWith(':' + alias)) return canonical;
+  }
+  return '';
+}
+
+function pricingMeta() {
+  return {
+    asOf: PRICING_AS_OF,
+    currency: 'CNY',
+    unit: 'CNY per million tokens',
+    timezone: PRICING_TIMEZONE,
+    peakHours: PEAK_HOURS,
+    weekendValley: true,
+    holidayValleyThrough: '2027-12-31',
+    models: Object.entries(PRICING_MODELS).map(([id, entry]) => ({
+      id, label: entry.label,
+      rates: {
+        offPeak: { ...entry.rates.offPeak },
+        peak: { ...entry.rates.peak },
+      },
+    })),
+  };
+}
+
+function normalizeUsage(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const count = (value) => {
+    const n = Number(value);
+    return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+  };
+  const inputTokens = count(raw.inputTokens);
+  const outputTokens = count(raw.outputTokens);
+  const cacheReadTokens = count(raw.cacheReadTokens);
+  const cacheWriteTokens = count(raw.cacheWriteTokens);
+  const reasoningTokens = count(raw.reasoningTokens);
+  // DSH's TokenUsage keeps these four buckets disjoint. reasoningTokens is a
+  // subset of outputTokens and must never be added to the total again.
+  const totalTokens = inputTokens + outputTokens + cacheReadTokens + cacheWriteTokens;
+  if (totalTokens <= 0) return null;
+  return { totalTokens, inputTokens, outputTokens, cacheReadTokens, cacheWriteTokens, reasoningTokens };
+}
+
+function usageModelOfEvent(event) {
+  const data = event && event.data && typeof event.data === 'object' ? event.data : {};
+  const source = data.message && data.message.source;
+  const candidates = [
+    source && typeof source === 'object' ? source.model : '',
+    data.source && typeof data.source === 'object' ? data.source.model : '',
+    typeof data.model === 'string' ? data.model : '',
+    data.header && typeof data.header === 'object' ? data.header.model : '',
+    data.header && typeof data.header === 'object' && data.header.config && typeof data.header.config === 'object' ? data.header.config.model : '',
+  ];
+  for (const candidate of candidates) {
+    if (typeof candidate === 'string' && candidate.trim()) return candidate.trim().slice(0, 120);
+  }
+  return '';
+}
+
+function usageFromEvent(event) {
+  const type = event && event.type;
+  const data = event && event.data && typeof event.data === 'object' ? event.data : {};
+  if (type === 'assistant/message' && data.usage != null) {
+    const direct = normalizeUsage(data.usage);
+    if (direct) return direct;
+  }
+  if (type === 'assistant/message' || type === 'assistant/attempt') {
+    const stream = Array.isArray(data.stream) ? data.stream : [];
+    for (let index = stream.length - 1; index >= 0; index--) {
+      const record = stream[index];
+      if (record && record.type === 'chunk' && record.chunk && record.chunk.type === 'usage') {
+        const streamed = normalizeUsage(record.chunk.usage);
+        if (streamed) return streamed;
+      }
+    }
+  }
+  return null;
+}
+
+function createUsageState() {
+  return {
+    totals: emptyUsageTokens(),
+    windows: {
+      peak: { tokens: emptyUsageTokens(), costCny: 0, requests: 0 },
+      offPeak: { tokens: emptyUsageTokens(), costCny: 0, requests: 0 },
+    },
+    groups: new Map(),
+    requests: 0,
+    costCny: 0,
+    pricedTokens: 0,
+    unpricedTokens: 0,
+    last: null,
+    lastModel: '',
+    updatedAt: null,
+  };
+}
+
+function addUsageTokens(target, source, sign = 1) {
+  for (const key of USAGE_TOKEN_KEYS) target[key] += sign * (Number(source[key]) || 0);
+}
+
+function sameUsageBuckets(a, b) {
+  return !!a && !!b && a.inputTokens === b.inputTokens && a.outputTokens === b.outputTokens
+    && a.cacheReadTokens === b.cacheReadTokens && a.cacheWriteTokens === b.cacheWriteTokens;
+}
+
+function costOfUsage(tokens, rates) {
+  // Cache writes are conservatively charged at the cache-miss rate. reasoning
+  // tokens are already inside outputTokens, which is why they are absent here.
+  const missTokens = tokens.inputTokens + tokens.cacheWriteTokens;
+  return (tokens.cacheReadTokens * rates.cacheHit + missTokens * rates.cacheMiss + tokens.outputTokens * rates.output) / 1000000;
+}
+
+function accumulateUsage(state, sample, sign) {
+  addUsageTokens(state.totals, sample.usage, sign);
+  const windowKey = sample.peak ? 'peak' : 'offPeak';
+  const window = state.windows[windowKey];
+  addUsageTokens(window.tokens, sample.usage, sign);
+  window.requests += sign;
+  window.costCny += sign * sample.cost;
+  state.requests += sign;
+  state.costCny += sign * sample.cost;
+  if (sample.priced) state.pricedTokens += sign * sample.usage.totalTokens;
+  else state.unpricedTokens += sign * sample.usage.totalTokens;
+
+  let group = state.groups.get(sample.groupKey);
+  if (!group) {
+    group = {
+      id: sample.groupKey,
+      label: sample.label,
+      priced: sample.priced,
+      requests: 0,
+      totals: emptyUsageTokens(),
+      costCny: 0,
+      peak: { requests: 0, costCny: 0 },
+      offPeak: { requests: 0, costCny: 0 },
+    };
+    state.groups.set(sample.groupKey, group);
+  }
+  addUsageTokens(group.totals, sample.usage, sign);
+  group.requests += sign;
+  group.costCny += sign * sample.cost;
+  group[windowKey].requests += sign;
+  group[windowKey].costCny += sign * sample.cost;
+  if (group.requests <= 0) state.groups.delete(sample.groupKey);
+}
+
+function makeUsageSample(tokens, info) {
+  const canonical = canonicalModelId(info.model || '');
+  const modelRaw = String(info.model || '').trim().slice(0, 120);
+  const priced = !!canonical;
+  const label = canonical ? PRICING_MODELS[canonical].label : (modelRaw || 'Unknown model');
+  const peak = isPeakAt(info.time);
+  const cost = priced ? costOfUsage(tokens, PRICING_MODELS[canonical].rates[peak ? 'peak' : 'offPeak']) : 0;
+  return {
+    turn: info.turn, step: info.step, time: eventTimeMs(info.time) || Date.now(), peak,
+    priced, canonical: canonical || null,
+    groupKey: canonical || ('unpriced:' + (modelRaw.toLowerCase() || 'unknown')),
+    label, modelRaw, usage: tokens, cost,
+  };
+}
+
+// Returns true when a new or corrected usage sample was recorded. The retry
+// and duplicate rules mirror DSH's own tokenUsageProjectionDefinition: retries
+// clear the current (turn, step) slot, and a duplicate final usage reading for
+// that slot replaces instead of adding.
+function applyUsageEvent(state, event) {
+  if (!state || !event || typeof event !== 'object') return false;
+  const data = event.data && typeof event.data === 'object' ? event.data : {};
+  const model = usageModelOfEvent(event);
+  if (model) state.lastModel = model;
+
+  if (event.type === 'llm/retry-started') {
+    if (state.last && state.last.turn === data.turn && state.last.step === data.step) state.last = null;
+    return false;
+  }
+  if (event.type !== 'assistant/message' && event.type !== 'assistant/attempt') return false;
+  const tokens = usageFromEvent(event);
+  if (!tokens) return false;
+  const info = {
+    turn: data.turn == null ? null : data.turn,
+    step: data.step == null ? null : data.step,
+    time: event.time,
+    model: model || state.lastModel || '',
+  };
+  const sample = makeUsageSample(tokens, info);
+  if (state.last && state.last.turn === sample.turn && state.last.step === sample.step) {
+    if (sameUsageBuckets(state.last.usage, sample.usage)) return false;
+    accumulateUsage(state, state.last, -1);
+  }
+  accumulateUsage(state, sample, 1);
+  state.last = sample;
+  state.updatedAt = Math.max(state.updatedAt || 0, sample.time);
+  return true;
+}
+
+function serializeUsage(state) {
+  const source = state || createUsageState();
+  const groups = [...source.groups.values()].map((group) => ({
+    id: group.id,
+    label: group.label,
+    priced: group.priced,
+    requests: group.requests,
+    totals: { ...group.totals },
+    costCny: roundMoney(group.costCny),
+    peak: { requests: group.peak.requests, costCny: roundMoney(group.peak.costCny) },
+    offPeak: { requests: group.offPeak.requests, costCny: roundMoney(group.offPeak.costCny) },
+  }));
+  groups.sort((a, b) => (Number(b.priced) - Number(a.priced)) || (b.totals.totalTokens - a.totals.totalTokens));
+  return {
+    version: 1,
+    pricingAsOf: PRICING_AS_OF,
+    currency: 'CNY',
+    requests: source.requests,
+    totals: { ...source.totals },
+    peak: { ...source.windows.peak, tokens: { ...source.windows.peak.tokens }, costCny: roundMoney(source.windows.peak.costCny) },
+    offPeak: { ...source.windows.offPeak, tokens: { ...source.windows.offPeak.tokens }, costCny: roundMoney(source.windows.offPeak.costCny) },
+    costCny: roundMoney(source.costCny),
+    pricedTokens: source.pricedTokens,
+    unpricedTokens: source.unpricedTokens,
+    groups,
+    lastModel: source.lastModel || '',
+    updatedAt: source.updatedAt,
+  };
+}
+
 function contentOfMessage(message) {
   if (!message || typeof message !== 'object') return '';
   if (Array.isArray(message.content)) return extractText(message.content);
@@ -544,6 +863,7 @@ function makeNode(rec, id, parentId, header, isRoot = false) {
     pendingDelegate: null,
     delegation: null,
     stats: { tools: 0, edits: 0, reads: 0, searches: 0, commands: 0, spawns: 0, messages: 0, web: 0 },
+    usageState: createUsageState(),
     colorIndex: rec.nodeIds.size,
   };
   rec.nodeIds.add(id);
@@ -1001,6 +1321,7 @@ export function apply(ctx) {
     const data = event.data || {};
     const time = Number(event.time) || Date.now();
     touch(rec, node, time);
+    applyUsageEvent(node.usageState, event);
 
     if (type === 'turn/start') {
       node.status = 'running';
@@ -1333,6 +1654,7 @@ export function apply(ctx) {
         updatedAt: cur.updatedAt || node.updatedAt,
       },
       stats: node.stats,
+      usage: serializeUsage(node.usageState),
       createdAt: node.createdAt,
       updatedAt: node.updatedAt,
       startedAt: node.startedAt,
@@ -1380,6 +1702,8 @@ export function apply(ctx) {
       } : null,
       projects,
       agents,
+      pricing: pricingMeta(),
+      peakNow: isPeakAt(Date.now()),
       interactions: rec ? rec.interactions.slice(-50) : [],
       feed: rec ? rec.feed.slice(-28) : [],
     };
@@ -1496,4 +1820,6 @@ export function apply(ctx) {
 export const __test = {
   cleanText, extractText, extractPlainText, stripAgentEnvelope, describeToolArgs, toolGroup,
   toolMeaning, buildHistory,
+  normalizeUsage, usageFromEvent, usageModelOfEvent, applyUsageEvent, createUsageState, serializeUsage,
+  isPeakAt, canonicalModelId, pricingMeta, PRICING_AS_OF,
 };
